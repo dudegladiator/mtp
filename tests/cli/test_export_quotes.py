@@ -54,3 +54,29 @@ def test_export_rejects_invalid_parameters_without_creating_results(tmp_path, ar
     assert result.returncode != 0
     assert message in result.stderr
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "arguments, message",
+    [
+        (
+            ("--alpha", "-2", "--beta", "2e-307", "--reference-price", "1.7e308"),
+            "quoted prices",
+        ),
+        (("--alpha", "-2", "--beta", "2e-308"), "plot range"),
+    ],
+)
+def test_export_rejects_unrepresentable_results_before_overwriting_files(
+    tmp_path, arguments, message
+):
+    summary = tmp_path / "quote-summary.json"
+    summary.write_text('{"previous": "export"}\n')
+    previous = {path.name: path.read_bytes() for path in tmp_path.iterdir()}
+
+    result = run_export(tmp_path, *arguments)
+
+    assert result.returncode == 2, result.stderr
+    assert message in result.stderr
+    assert "Traceback" not in result.stderr
+    assert "RuntimeWarning" not in result.stderr
+    assert {path.name: path.read_bytes() for path in tmp_path.iterdir()} == previous

@@ -29,10 +29,17 @@ def main() -> None:
         optimal = model.optimal_offset()
         if not math.isfinite(args.reference_price):
             raise ValueError("reference price must be finite")
+        bid = args.reference_price - optimal
+        ask = args.reference_price + optimal
+        if not math.isfinite(bid) or not math.isfinite(ask):
+            raise ValueError("quoted prices are outside the representable float range")
+        plot_upper = 3 * optimal
+        if not math.isfinite(plot_upper):
+            raise ValueError("plot range is outside the representable float range")
     except ValueError as error:
         parser.error(str(error))
 
-    offsets = np.linspace(0, 3 * optimal, 301)
+    offsets = np.linspace(0, plot_upper, 301)
     probabilities = model.fill_probability(offsets)
     revenues = model.expected_revenue(offsets)
     summary = {
@@ -44,8 +51,8 @@ def main() -> None:
         "optimal_offset": optimal,
         "optimal_fill_probability": float(model.fill_probability(optimal)),
         "optimal_expected_revenue": float(model.expected_revenue(optimal)),
-        "dealer_bid": args.reference_price - optimal,
-        "dealer_ask": args.reference_price + optimal,
+        "dealer_bid": bid,
+        "dealer_ask": ask,
         "environment": {
             "python": platform.python_version(),
             "numpy": np.__version__,

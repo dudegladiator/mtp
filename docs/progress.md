@@ -4,7 +4,7 @@ The target is a complete, reproducible MTP research system with paper reproducti
 
 ## Current state
 
-The [planning PR #1](https://github.com/dudegladiator/mtp/pull/1) is merged. The [foundations PR #2](https://github.com/dudegladiator/mtp/pull/2) is open. It contains the model contract, source audit, static quote calculation, and exported curves. The code and research artifacts use descriptive names. See [foundations verification](reviews/foundations.md).
+The [planning PR #1](https://github.com/dudegladiator/mtp/pull/1) is merged. The [foundations implementation in PR #2](https://github.com/dudegladiator/mtp/pull/2) contains the model contract, source audit, static quote calculation, and exported curves. The code and research artifacts use descriptive names. See [foundations verification](reviews/foundations.md).
 
 | Capability | Status | Evidence or completion criterion |
 | --- | --- | --- |
