@@ -121,3 +121,19 @@ def test_figures_select_an_admissible_size_when_the_first_bucket_cannot_trade():
     cases = {"small": dict(errors=dict(max_quote_error=0.1, occupied_quote_rmse=0.01))}
     _, accuracy = _figures(reference, quadratic, cases, units)
     assert "Size-1" in accuracy.axes[0].get_title()
+
+
+def test_zero_arrival_study_exports_undefined_occupied_quote_error(tmp_path):
+    scenario, study = inputs(tmp_path)
+    config = json.loads(scenario.read_text())
+    config["market"]["sizes"][0]["rate_per_side"] = 0
+    scenario.write_text(json.dumps(config))
+    output = tmp_path / "output"
+    result = run_command(scenario, study, output)
+    assert result.returncode == 0, result.stderr
+    summary = json.loads((output / "summary.json").read_text())
+    case = summary["cases"]["baseline"]
+    assert case["errors"]["occupied_quote_rmse"] is None
+    assert (output / "accuracy.png").stat().st_size > 0
+    for policy in ("numerical_reference", "quadratic_approximation"):
+        assert case["forward"][policy]["fills"] == 0

@@ -1,4 +1,5 @@
 import math
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -136,3 +137,19 @@ def test_quadratic_forward_law_matches_static_in_zero_risk_case_and_greedy_quote
     )
     rate = 2 * float(model.sizes[0].fill_model.fill_probability(delta))
     assert actual.probabilities[1, 3] / h == pytest.approx(rate, rel=0.03)
+
+
+def test_quadratic_forward_law_is_invariant_to_inventory_independent_value_shifts():
+    model = MarketConfig((SizeBucket(1, 2),), (Flow("standard", 1),))
+    dealer = DealerConfig(2)
+    solution = solve_quadratic(model, ControlConfig(2, risk_aversion=1, time_steps=40))
+    shifted = solution.coefficients.copy()
+    shifted[:, 2] += 1e16
+    shifted_solution = replace(solution, coefficients=shifted)
+    assert shifted_solution.quote(0, 0, "bid", 1, "standard") == solution.quote(
+        0, 0, "bid", 1, "standard"
+    )
+    reference = evaluate_policy(model, QuadraticPolicy(solution), dealer, risk_aversion=1)
+    actual = evaluate_policy(model, QuadraticPolicy(shifted_solution), dealer, risk_aversion=1)
+    np.testing.assert_allclose(actual.probabilities, reference.probabilities, atol=1e-12)
+    np.testing.assert_allclose(actual.totals, reference.totals, atol=1e-12)

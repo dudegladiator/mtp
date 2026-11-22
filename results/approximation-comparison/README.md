@@ -32,8 +32,8 @@ The baseline numerical initial value is 28.932662 and the proxy value is 29.4971
 
 | Saved baseline measurement | Numerical reference | Quadratic approximation |
 | --- | --- | --- |
-| Median solve time (seconds) | 0.491991 | 0.002013 |
-| Median 128-query batch (seconds) | 0.004866 | 0.004560 |
+| Median solve time (seconds) | 0.502849 | 0.002340 |
+| Median 128-query batch (seconds) | 0.005329 | 0.004208 |
 | Stored value/coefficient array bytes | 1555848 | 57624 |
 
 Timing uses one warm-up and seven repetitions on the recorded platform. These observed durations are not performance guarantees. The coefficient solve and per-quote batch are measured separately. Stored arrays have 81 inventory values versus three coefficients at each of 2401 time points; array bytes are not process memory. The full query list, measurement range, source fingerprint, and machine information are in `timings.json`.

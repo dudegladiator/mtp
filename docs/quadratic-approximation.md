@@ -65,7 +65,7 @@ $$
 p^b=c_\tau+A(2q+z)+B,\qquad p^a=c_\tau+A(-2q+z)-B.
 $$
 
-It uses current time, inventory, request size, and flow. The replay contract rejects horizon/fill-model mismatches and supplies no future price or execution draw. The forward evaluator explicitly supports the new concrete policy type and independently evaluates its value differences. Overriding subclasses remain unsupported.
+It uses current time, inventory, request size, and flow. The replay contract rejects horizon/fill-model mismatches and supplies no future price or execution draw. The forward evaluator explicitly supports the new concrete policy type and independently forms its algebraic value differences from $A$ and $B$. Cancelling the inventory-independent $C$ before floating-point evaluation prevents large common value totals from changing the evaluated policy. Overriding subclasses remain unsupported.
 
 BEGV derives the quadratic equations after discarding the inventory-boundary indicators. The value proxy therefore omits hard-cap capacity effects. Both replay policies nevertheless enforce the same cap and admissible request sizes. Comparing their policy objectives is a matched execution experiment; comparing their value functions also measures the approximation's boundary assumption.
 
@@ -93,7 +93,7 @@ uv run --locked python -m mtp.cli.compare_approximation --seed 42 --output-dir /
 
 The effective market, dealer, and control configuration is saved for every case. Each case has its own numerical-reference refinement from 1200 to 2400 steps. Both policies reuse the same RFQ tape within every seed. Common seed numbers across different cases do not turn those cases into independent experiments.
 
-Error metrics use all reference time/inventory points and every admissible side/size/flow. Uniform RMSE gives each configured mark and admissible grid point equal weight. Reference-occupation-weighted value RMSE integrates $\sum_q m_q(t)(\widehat\theta-\theta)^2/T$. For quotes, the squared-error integral is weighted by $m_q(t)\lambda_z\pi_\tau$ and divided by the corresponding admissible opportunity-rate integral. A zero arrival rate makes that weighted quote metric undefined. The occupation law must share the reference lattice.
+Error metrics use all reference time/inventory points and every admissible side/size/flow. Uniform RMSE gives each configured mark and admissible grid point equal weight. Reference-occupation-weighted value RMSE integrates $\sum_q m_q(t)(\widehat\theta-\theta)^2/T$. For quotes, the squared-error integral is weighted by $m_q(t)\lambda_z\pi_\tau$ and divided by the corresponding admissible opportunity-rate integral. A zero arrival rate makes that weighted quote metric undefined: exports retain `null` and the plot labels the missing bar `N/A`. The occupation law must share the reference lattice.
 
 The report also records maxima for source inventory $|q|\le Q/2$, source inventory $|q|\ge0.75Q$, and times $t\ge0.9T$, plus the exact query producing the overall maximum. The interior classification describes the source inventory: a large request can still reach the cap from an interior state.
 

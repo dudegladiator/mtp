@@ -260,12 +260,16 @@ def _figures(reference, quadratic, cases, units):
         (-0.18, "max_quote_error", "maximum"),
         (0.18, "occupied_quote_rmse", "occupation-weighted RMSE"),
     ):
+        errors = [cases[name]["errors"][key] for name in names]
         bar_axis.bar(
             positions + shift,
-            [cases[name]["errors"][key] for name in names],
+            [np.nan if error is None else error for error in errors],
             width=0.36,
             label=label,
         )
+        for position, error in zip(positions, errors):
+            if error is None:
+                bar_axis.text(position + shift, 0, "N/A", ha="center", va="bottom", fontsize=8)
     bar_axis.set_xticks(positions, [name.replace("_", "\n") for name in names])
     bar_axis.set_ylabel(f"Offset error ({units['price']})")
     bar_axis.legend(fontsize=8)

@@ -8,14 +8,14 @@ Verified on 22 November 2026 using the locked Python 3.12.14 environment. This c
 uv run --locked pytest -q
 uv run --locked ruff check src tests
 uv run --locked ruff format --check src tests
-uv build --out-dir /tmp/mtp-quadratic-dist
+uv build --out-dir /tmp/mtp-quadratic-reviewed-dist
 uv run --locked python -m mtp.cli.compare_approximation
 uv run --locked python -m mtp.cli.validate_baseline
 uv run --locked python -m mtp.cli.solve_inventory
 uv run --locked python -m mtp.cli.simulate
 ```
 
-All **192 tests pass**, Ruff checks pass, all 37 Python files are formatted, and wheel/source builds pass. The built wheel was unpacked and the full four-case command run from `/tmp` with explicit input paths and the locked runtime dependencies. All nine deterministic outputs matched the repository run byte for byte. `timings.json` is intentionally measured separately. This checks package imports/execution, not a clean-machine dependency installation.
+All **194 tests pass**, Ruff checks pass, all 37 Python files are formatted, and wheel/source builds pass. The built wheel was unpacked and the full four-case command run from `/tmp` with explicit input paths and the locked runtime dependencies. All nine deterministic outputs matched the repository run byte for byte. `timings.json` is intentionally measured separately. This checks package imports/execution, not a clean-machine dependency installation.
 
 The existing simulation, inventory-control, and baseline-validation exports were regenerated with the new package fingerprint. No packages were added. All four PDF hashes continue to match the pinned manifest. The three new research plots were visually inspected.
 
@@ -31,9 +31,20 @@ The derivative tests first failed at missing Hamiltonian derivatives. The quadra
 | Shape and signs | Symmetric values/quotes mirror across zero; positive drift tightens bids and widens asks; curvature is nonnegative. |
 | Contract | Terminal coefficients are zero; nonzero absolute terminal cost is rejected; time, lattice, request-size, and boundary rules are checked; arrays have no mutable aliases. |
 | Replay | The quadratic policy uses the common horizon/fill-model checks, and seeded replay cash/PnL reconciles. |
-| Forward law | Zero-risk quadratic quoting matches the static law. Initial transition rates agree with direct greedy quotes. Mismatched configurations and overriding unsupported subclasses remain rejected. |
+| Forward law | Zero-risk quadratic quoting matches the static law. Initial transition rates agree with direct greedy quotes. A large inventory-independent value shift preserves the probability law and every reward total. Mismatched configurations and overriding unsupported subclasses remain rejected. |
 | Error diagnostics | Exact analytic values produce zero errors; a constant value shift changes value error without changing quotes; probability weighting, regions, worst-query coordinates, and lattice/configuration parity are checked. |
-| CLI | Effective configurations, zero terminal cost, paired samples, forward diagnostics, separate timings, sampled tables, complete file sets, deterministic repeatability, and invalid-input preservation are verified. A larger first size that cannot trade no longer prevents plotting an admissible size. |
+| CLI | Effective configurations, zero terminal cost, paired samples, forward diagnostics, separate timings, sampled tables, complete file sets, deterministic repeatability, and invalid-input preservation are verified. A larger first size that cannot trade no longer prevents plotting an admissible size. A zero-arrival study exports its undefined weighted quote error without failing. |
+
+## Final pull-request review
+
+The review covered the coefficient derivation, execution/forward agreement, comparison weights and boundaries, CLI validation and exports, timing claims, package execution, saved outputs, and source attribution. Two findings were reproduced with failing regression tests before their corrections:
+
+| Finding | Trigger and consequence | Correction and verification |
+| --- | --- | --- |
+| P2: cancellation changes the evaluated quadratic policy | Adding $10^{16}$ to every $C$ coefficient leaves direct quotes unchanged, but subtracting the rounded full values changes forward probabilities by up to 0.051723 in the regression case. | Form value differences algebraically from $A$ and $B$ so $C$ cancels before evaluation. The regression preserves all probabilities and reward totals to $10^{-12}$ absolute tolerance. |
+| P2: zero-arrival comparison cannot render | All arrival rates zero makes occupation-weighted quote RMSE undefined. Passing its `None` value to the bar plot aborts an otherwise valid CLI run. | Preserve JSON `null`, omit the undefined bar, and label it `N/A`. The end-to-end regression verifies successful export, undefined error, and zero forward fills. |
+
+Both findings are resolved. The full suite, lint, formatting, and package build were rerun after the fixes. No additional blocking findings remain; the scientific scope and limitations below still apply.
 
 ## Observed findings
 
@@ -49,6 +60,6 @@ Each case records numerical reference refinement from 1200 to 2400 steps. Maximu
 
 The coefficient equations map to BEGV Section 3 with the project's per-unit Hamiltonian normalization, symmetric side arrivals, size/flow weights, and drift convention. The zero terminal condition is explicit. The numerical reference and actual execution enforce finite caps; the polynomial derivation follows the source's unbounded-inventory approximation. The four cases are independently specified synthetic experiments, not a reproduction of the paper's two-asset figures.
 
-Shared quote-context validation was factored only after introducing a second value-based policy. The forward evaluator still accepts only explicit concrete policy types, independently derives transitions from their values, and preserves probability diagnostics. Core calculations, the experiment CLI, and responsibility-based tests remain separate. No network calls, credentials, permissions, external services, or global mutable state were added. Export validation and rendering complete before writes; filesystem write failures remain nontransactional.
+Shared quote-context validation was factored only after introducing a second value-based policy. The forward evaluator still accepts only explicit concrete policy types, independently derives transitions from numerical values or quadratic coefficients, and preserves probability diagnostics. Core calculations, the experiment CLI, and responsibility-based tests remain separate. No network calls, credentials, permissions, external services, or global mutable state were added. Export validation and rendering complete before writes; filesystem write failures remain nontransactional.
 
 Remaining work includes the two-bond covariance benchmark, published multi-asset figure comparisons, service-target methods, a broader robustness study, and the final Streamlit integration.

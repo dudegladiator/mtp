@@ -92,7 +92,7 @@
   "scenario": "single-bond-synthetic",
   "scope": "Independently specified synthetic RFQ scenario",
   "seed": 2026,
-  "source_sha256": "cc9a5c200b575088a392773388f2ac201c3a494d5cb25072260decf664843b91",
+  "source_sha256": "4c37816224bf714dc1825a5ce1ec3473380e449d36a2525ab83e28ba28360e53",
   "tape_sha256": "f144a3880f482833ec16bc0b78a765750d4b6ea8135f7db966977b4833c4713b",
   "terminal_price": 100.44694365314415,
   "units": {

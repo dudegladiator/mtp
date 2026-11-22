@@ -135,7 +135,7 @@ def evaluate_policy(
             weight = (time - solution.times[i]) / (solution.times[i + 1] - solution.times[i])
             theta = (1 - weight) * solution.values[i] + weight * solution.values[i + 1]
         elif isinstance(policy, QuadraticPolicy):
-            theta = policy.solution.value_at(time, inventories)
+            a, b, _ = policy.solution.coefficients_at(time)
         for bucket, jump in zip(market.sizes, jumps):
             if bucket.rate_per_side == 0:
                 continue
@@ -150,6 +150,14 @@ def evaluate_policy(
                 for flow in market.flows:
                     if isinstance(policy, FixedSpread):
                         offsets = np.full(len(source), policy.offset)
+                    elif isinstance(policy, QuadraticPolicy):
+                        # Cancel C algebraically, before rounding full value totals.
+                        slopes = (
+                            flow.cost_per_unit
+                            + a * (2 * sign * inventories[source] + bucket.size)
+                            + sign * b
+                        )
+                        offsets = bucket.fill_model.optimal_offset(slopes)
                     elif theta is None:
                         offsets = np.full(len(source), bucket.fill_model.optimal_offset())
                     else:
