@@ -1,6 +1,7 @@
 """Policy-independent RFQ opportunities and arithmetic Brownian reference prices."""
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -39,14 +40,16 @@ class SizeBucket:
 
 @dataclass(frozen=True)
 class MarketConfig:
-    sizes: tuple[SizeBucket, ...]
-    flows: tuple[Flow, ...]
+    sizes: Sequence[SizeBucket]
+    flows: Sequence[Flow]
     horizon: float = 1
     initial_price: float = 100
     drift: float = 0
     volatility: float = 1
 
     def __post_init__(self):
+        object.__setattr__(self, "sizes", tuple(self.sizes))
+        object.__setattr__(self, "flows", tuple(self.flows))
         if not all(
             math.isfinite(value)
             for value in (self.horizon, self.initial_price, self.drift, self.volatility)
@@ -101,10 +104,11 @@ class Opportunity:
 class EventTape:
     market: MarketConfig
     seed: int
-    opportunities: tuple[Opportunity, ...]
+    opportunities: Sequence[Opportunity]
     terminal_price: float
 
     def __post_init__(self):
+        object.__setattr__(self, "opportunities", tuple(self.opportunities))
         previous_time = 0.0
         sizes = {bucket.size for bucket in self.market.sizes}
         flows = {flow.name for flow in self.market.flows}

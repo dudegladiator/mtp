@@ -153,3 +153,44 @@ def test_unrepresentable_quote_price_is_rejected_before_any_trade():
     events = tape([(0.5, "ask", 1, 1.7e308, 0)], initial_price=1.7e308, terminal_price=1.7e308)
     with pytest.raises(ValueError, match="quote price"):
         run_simulation(events, FixedSpread(1e307), DealerConfig(5))
+
+
+@pytest.mark.parametrize("side, initial", [("bid", 0.1), ("ask", -0.1)])
+@pytest.mark.parametrize("size, fills", [(0.2, 1), (0.21, 0)])
+def test_fractional_inventory_limits_accept_exact_fills_and_block_real_overshoots(
+    side, initial, size, fills
+):
+    market = MarketConfig(sizes=(SizeBucket(size, 0),), flows=(Flow("standard", 1),))
+    events = EventTape(market, 0, (Opportunity(RFQ(0.5, side, size, "standard", 100), 0),), 100)
+
+    result = run_simulation(
+        events, FixedSpread(0.1), DealerConfig(0.3, initial_inventory=initial, initial_cash=100)
+    )
+
+    assert result.summary()["fills"] == fills
+    expected = (0.3 if side == "bid" else -0.3) if fills else initial
+    assert result.ledger[-1].state.inventory == expected
+    assert abs(result.ledger[-1].state.inventory) <= 0.3
+    assert result.summary()["pnl_reconciliation_error"] == pytest.approx(0, abs=1e-12)
+
+
+def test_repeated_decimal_fills_reach_the_limit_without_accumulating_position_error():
+    market = MarketConfig(sizes=(SizeBucket(0.01, 0),), flows=(Flow("standard", 1),))
+    events = tuple(
+        Opportunity(RFQ(i / 101, "bid", 0.01, "standard", 100), 0) for i in range(1, 101)
+    )
+    result = run_simulation(EventTape(market, 0, events, 100), FixedSpread(0), DealerConfig(1))
+
+    assert result.summary()["fills"] == 100
+    assert result.ledger[-1].state.inventory == 1
+
+
+def test_one_unit_cannot_bypass_a_large_integer_inventory_limit():
+    result = run_simulation(
+        tape([(0.5, "bid", 1, 100, 0)]),
+        FixedSpread(0),
+        DealerConfig(1e20, initial_inventory=1e20),
+    )
+
+    assert result.summary()["fills"] == 0
+    assert result.summary()["inventory_blocked"] == 1

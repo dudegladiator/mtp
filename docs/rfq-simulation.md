@@ -55,6 +55,8 @@ $$
 
 NumPy `SeedSequence` creates three random streams: opportunities and marks, price innovations, and execution uniforms. Changing volatility leaves request identities and execution draws unchanged. Both policies receive the identical immutable tape. The configuration, seed, package versions, source-file fingerprint, and tape checksum identify the run. Exact byte reproducibility is verified in the locked environment on this machine.
 
+Market configurations and event tapes copy supplied sequences into tuples before validation. Subsequent edits to caller-owned lists cannot change a constructed scenario or tape.
+
 A `QuoteContext` contains only the current RFQ, dealer balances, known horizon, and configured fill model. It contains neither the execution draw nor future prices. The engine reveals execution draws only in the completed event log. Custom policies must themselves be deterministic for deterministic replay.
 
 ## Policies and execution
@@ -62,6 +64,8 @@ A `QuoteContext` contains only the current RFQ, dealer balances, known horizon, 
 `FixedSpread` returns the configured constant offset. `static_quote` reuses the [single-request optimizer](static-quoting.md) separately for each size bucket. That optimizer assumes zero inventory and flow costs. Applying it here is a baseline policy, and carries no claim of optimal dynamic control under costs or inventory limits.
 
 For an admissible request, execution occurs exactly when the saved uniform draw is strictly less than the logistic fill probability. Fills execute the full request size. A request that would leave the hard inventory domain is blocked before invoking the policy. Its quote is blank, effective execution probability is zero, balances are unchanged, and its requested volume remains in the service denominator.
+
+Boundary checks and trade posting share one position projection. It adds the decimal representations of the current position and signed quantity using rational arithmetic. Integral results remain Python integers, and fractional results are converted to floats. This avoids rejecting an intended $0.1+0.2=0.3$ boundary fill and preserves unit changes in large integer positions. Genuine overshoots are rejected. Prices, cash, and PnL retain floating-point arithmetic and their reconciliation checks.
 
 ## Ledger and reconciliation
 

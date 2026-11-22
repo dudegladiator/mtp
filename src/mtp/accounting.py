@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Literal
 
 
@@ -29,6 +30,12 @@ def inventory_change(side: Literal["bid", "ask"], size: float) -> float:
     return size if side == "bid" else -size
 
 
+def project_inventory(inventory: float, change: float) -> float:
+    """Add declared decimal quantities, retaining integer positions exactly."""
+    position = Fraction(str(inventory)) + Fraction(str(change))
+    return position.numerator if position.denominator == 1 else float(position)
+
+
 def execute_trade(
     state: DealerState,
     *,
@@ -46,6 +53,6 @@ def execute_trade(
         raise ValueError("cost per unit must be nonnegative")
     price = reference_price - offset if side == "bid" else reference_price + offset
     return DealerState(
-        inventory=state.inventory + quantity,
+        inventory=project_inventory(state.inventory, quantity),
         cash=state.cash - quantity * price - size * cost_per_unit,
     )

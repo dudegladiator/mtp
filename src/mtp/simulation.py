@@ -3,7 +3,7 @@
 import math
 from dataclasses import dataclass, replace
 
-from mtp.accounting import DealerState, execute_trade, inventory_change
+from mtp.accounting import DealerState, execute_trade, inventory_change, project_inventory
 from mtp.events import EventTape, Opportunity
 from mtp.policies import Policy, QuoteContext
 
@@ -110,7 +110,9 @@ def run_simulation(tape: EventTape, policy: Policy, dealer: DealerConfig) -> Sim
         request = event.request
         exposure += state.inventory**2 * (request.time - previous_time)
         price_pnl += state.inventory * (request.reference_price - previous_price)
-        next_inventory = state.inventory + inventory_change(request.side, request.size)
+        next_inventory = project_inventory(
+            state.inventory, inventory_change(request.side, request.size)
+        )
         offset, probability = None, 0.0
         if abs(next_inventory) > dealer.inventory_limit:
             outcome = "inventory_blocked"

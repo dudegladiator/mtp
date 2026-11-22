@@ -6,13 +6,13 @@ The target is a complete, reproducible MTP research system with paper reproducti
 
 The [planning PR #1](https://github.com/dudegladiator/mtp/pull/1) is merged. The [foundations implementation in PR #2](https://github.com/dudegladiator/mtp/pull/2) contains the model contract, source audit, static quote calculation, and exported curves. The code and research artifacts use descriptive names. See [foundations verification](reviews/foundations.md).
 
-The RFQ simulation implementation adds seeded opportunities, two baseline policies, reconciled accounting, and an end-to-end export command. Its [verification record](reviews/rfq-simulation.md) and [saved scenario](../results/single-bond/README.md) are prepared for review.
+The [RFQ simulation implementation in PR #3](https://github.com/dudegladiator/mtp/pull/3) adds seeded opportunities, two baseline policies, reconciled accounting, and an end-to-end export command. Its [verification record](reviews/rfq-simulation.md) and [saved scenario](../results/single-bond/README.md) document the behavior and reproducibility checks.
 
 | Capability | Status | Evidence or completion criterion |
 | --- | --- | --- |
 | Paper collection and source mapping | Available, with documented gaps | [Paper index](../papers/README.md), [source audit](source-audit.md) |
 | Static logistic quoting | Implemented and verified | [Derivation](static-quoting.md), tests, [exports](../results/static-quotes/README.md) |
-| RFQ event engine and accounting | Implemented and verified, pending review | [Model and commands](rfq-simulation.md), repeatable tape, two policy ledgers, and [exports](../results/single-bond/README.md) |
+| RFQ event engine and accounting | Implemented and verified | [Model and commands](rfq-simulation.md), repeatable tape, two policy ledgers, and [exports](../results/single-bond/README.md) |
 | Inventory-aware reference control | Pending | Refined HJB solution and verified quote behavior |
 | Baseline reproduction | Pending | Source-based quote comparisons and forward-law/Monte Carlo agreement |
 | Quadratic approximation and two-bond case | Pending | Accuracy, covariance effects, and runtime comparisons |

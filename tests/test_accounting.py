@@ -74,3 +74,9 @@ def test_dealer_state_requires_finite_balances(inventory, cash):
 def test_marked_wealth_rejects_unrepresentable_values():
     with pytest.raises(ValueError, match="wealth"):
         DealerState(1e308, 0).wealth(1e308)
+
+
+def test_integer_quantity_is_preserved_when_the_initial_position_is_a_large_float():
+    state = execute_trade(DealerState(1e20, 0), side="bid", size=1, reference_price=0, offset=0)
+
+    assert state.inventory == 100000000000000000001

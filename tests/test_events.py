@@ -115,3 +115,27 @@ def test_unrepresentable_price_path_is_rejected_without_numpy_overflow():
 
     with np.errstate(all="raise"), pytest.raises(ValueError, match="price path"):
         generate_tape(config, seed=0)
+
+
+def test_market_copies_caller_owned_collections():
+    sizes = [SizeBucket(1, 20)]
+    flows = [Flow("standard", 1)]
+    config = MarketConfig(sizes=sizes, flows=flows, volatility=0)
+    first = generate_tape(config, seed=7)
+
+    sizes.append(SizeBucket(5, 10))
+    flows[0] = Flow("standard", 1, 0.5)
+
+    assert config.total_rate == 40
+    assert config.flows[0].cost_per_unit == 0
+    assert generate_tape(config, seed=7) == first
+
+
+def test_tape_copies_caller_owned_opportunity_lists():
+    event = Opportunity(RFQ(0.5, "bid", 1, "standard", 100), 0.5)
+    opportunities = [event]
+    saved = EventTape(market(), seed=0, opportunities=opportunities, terminal_price=100)
+
+    opportunities.clear()
+
+    assert saved.opportunities == (event,)
