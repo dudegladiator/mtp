@@ -1,6 +1,6 @@
 # Common model contract
 
-This contract fixes the conventions for the upcoming simulator and solvers. Week 1 implements only the static fill curve and quote calculation. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
+This contract fixes the conventions for the upcoming simulator and solvers. The current implementation covers the static fill curve and quote calculation. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
 
 ## State, prices, and units
 
@@ -22,7 +22,7 @@ This contract fixes the conventions for the upcoming simulator and solvers. Week
 
 An asset unit can represent a bond or one unit of face notional. Declare the choice in each scenario. If one bond has face value $F$, its face notional is $Fz$, while its marked value is $S_tz$. A price expressed per 100 face requires division by 100 before multiplication by face notional. A basis point is $10^{-4}$ of the stated base. Yield-spread basis points require a duration or pricing conversion to obtain cash-price units.
 
-The Week 1 example uses generic price units and a generic asset unit. Its default $\beta=2$ has inverse-price units. It has no empirical calibration or bond-duration assumption.
+The static quote example uses generic price units and a generic asset unit. Its default $\beta=2$ has inverse-price units. It has no empirical calibration or bond-duration assumption.
 
 ## Dealer sides and accounting
 
@@ -57,4 +57,4 @@ Quality-weighted service inserts $w_j$ in both sums. The original opportunity de
 
 A policy may observe the current price, time, inventory, request information, and configured flow-cost estimates. Future price increments and execution uniforms are unavailable at quote time. Synthetic generating costs and policy estimates will be recorded separately.
 
-At inventory boundaries, suppress fills that would leave the declared domain. The simulator and numerical reference must use the same rule. Week 2 will implement these accounting and information rules with hand-worked event tests.
+At inventory boundaries, suppress fills that would leave the declared domain. The simulator and numerical reference must use the same rule. The RFQ event engine will implement these accounting and information rules with hand-worked event tests.

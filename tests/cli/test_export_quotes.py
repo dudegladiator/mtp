@@ -8,7 +8,7 @@ import pytest
 
 def run_export(directory, *arguments):
     return subprocess.run(
-        [sys.executable, "-m", "mtp.week1", "--output-dir", str(directory), *arguments],
+        [sys.executable, "-m", "mtp.cli.export_quotes", "--output-dir", str(directory), *arguments],
         capture_output=True,
         text=True,
         timeout=30,

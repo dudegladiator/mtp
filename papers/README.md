@@ -25,7 +25,7 @@ BEGV2021's filename records the 2022 arXiv revision to avoid confusing it with t
 
 Read the model setup, the inventory-penalty objective, the reduced HJB, and its numerical examples. The paper covers several formulations; the initial project selects the linear-wealth inventory-penalty case. Derive its cash/inventory transitions and quote optimality conditions before extending the objective.
 
-Proposed evidence is a single-bond quote-versus-inventory comparison, symmetry and sign checks, and consistency between simulation and a fixed-policy forward law. The Week 1 audit selects the IG Model B markers in Figures 8 and 9 and records their inputs. [Source](https://arxiv.org/abs/1605.01862v5)
+Proposed evidence is a single-bond quote-versus-inventory comparison, symmetry and sign checks, and consistency between simulation and a fixed-policy forward law. The source audit selects the IG Model B markers in Figures 8 and 9 and records their inputs. [Source](https://arxiv.org/abs/1605.01862v5)
 
 ### BEGV2021
 
@@ -37,7 +37,7 @@ The selected implementation will derive the coefficient equations, compare quote
 
 Read Section 2 for the service objective, reduced HJB, dual variable, and approximation; use Section 3 for numerical reproduction targets. The paper models an instantaneous expected service penalty. Its numerical examples provide the starting point for the raw-target implementation.
 
-Proposed targets are Figures 1 to 5, including quote curves, weighted service, dual behavior, and penalty sensitivity. Audit unspecified numerical details in Week 1. Zero target strength should recover the corresponding risk-only model. [Source](https://arxiv.org/abs/2604.20406v2)
+Proposed targets are Figures 1 to 5, including quote curves, weighted service, dual behavior, and penalty sensitivity. Audit unspecified numerical details in the source audit. Zero target strength should recover the corresponding risk-only model. [Source](https://arxiv.org/abs/2604.20406v2)
 
 ### N2026
 
@@ -47,15 +47,15 @@ Reconstruct a small, fully specified two-flow example first. Proposed checks inc
 
 ## Reproduction checklist
 
-The [Week 1 source audit](../docs/source-audit.md) records equations, parameter values, units, reference availability, and unresolved numerical inputs.
+The [Source audit](../docs/source-audit.md) records equations, parameter values, units, reference availability, and unresolved numerical inputs.
 
 | Target | Planned stage | Status |
 | --- | --- | --- |
-| G2017 Figures 8 and 9, single-bond IG Model B markers | Weeks 3 to 4 | Target selected, terminal-cost confirmation and numerical matching pending |
-| BEGV2021 Section 6 numerical/approximate comparison | Weeks 5 to 6 | Implementation pending |
-| BC2026 Figures 1 to 5 | Weeks 7 to 8 | Volatility, units, grid, time step, and stationary interpretation require resolution |
-| N2026 small synthetic mechanism | Weeks 9 to 10 | Independently specified configuration planned |
-| N2026 larger frontier/tables | Week 10, conditional on complete inputs | Generator and exact-match feasibility unresolved |
+| G2017 Figures 8 and 9, single-bond IG Model B markers | Reference control and baseline validation | Target selected, terminal-cost confirmation and numerical matching pending |
+| BEGV2021 Section 6 numerical/approximate comparison | Approximation and two-bond benchmark | Implementation pending |
+| BC2026 Figures 1 to 5 | Raw-target implementation and reproduction | Volatility, units, grid, time step, and stationary interpretation require resolution |
+| N2026 small synthetic mechanism | Quality-target implementation and comparison | Independently specified configuration planned |
+| N2026 larger frontier/tables | Comparison study, conditional on complete inputs | Generator and exact-match feasibility unresolved |
 
 For each completed target, record the source PDF checksum, configuration, command, expected result, observed result, error/tolerance, and any chosen assumptions. Distinguish a numerical match from a qualitative reconstruction.
 

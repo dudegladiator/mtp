@@ -1,4 +1,4 @@
-# Week 1: static logistic quoting
+# Static logistic quoting
 
 ## Question and assumptions
 
@@ -52,11 +52,11 @@ The independent reference minimizes the negative objective written directly with
 Choose $\alpha=-2,\beta=1,S=100$. Since $W_0(e)=1$, the optimum is $\delta^*=2$. The fill probability is $1/2$, and expected revenue is one price unit per requested unit. Symmetric dealer quotes are bid 98 and ask 102. At a size of 10 units, expected spread revenue per opportunity is 10 currency units on either side.
 
 ```bash
-uv run --locked python -m mtp.week1 --alpha -2 --beta 1 --reference-price 100 --output-dir /tmp/mtp-hand-example
+uv run --locked python -m mtp.cli.export_quotes --alpha -2 --beta 1 --reference-price 100 --output-dir /tmp/mtp-hand-example
 ```
 
 The committed default export uses $\alpha=2,\beta=2,S=100$ in generic price units. It gives $\delta^*\approx0.5237392455$, fill probability $0.0453264591$, and expected revenue $0.0237392455$. This is our static example. Source-paper numerical figures remain future reproduction targets.
 
 ## Connection to the papers
 
-The logistic Hamiltonian in N2026, Section 6, equations (25) to (28), admits a quote map with an inventory/cost argument $p$. Week 1 derives its $p=0$ special case directly. BC2026's riskless logistic pricing component is another connection. The [source audit](source-audit.md) records the broader objectives and reproduction inputs. Inventory-sensitive quotes require the later value-function calculation.
+The logistic Hamiltonian in N2026, Section 6, equations (25) to (28), admits a quote map with an inventory/cost argument $p$. The static implementation derives its $p=0$ special case directly. BC2026's riskless logistic pricing component is another connection. The [source audit](source-audit.md) records the broader objectives and reproduction inputs. Inventory-sensitive quotes require the later value-function calculation.

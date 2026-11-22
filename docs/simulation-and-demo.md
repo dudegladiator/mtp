@@ -63,7 +63,7 @@ Choose Monte Carlo path counts from pilot variation and the desired precision. R
 
 ## Proposed code layout
 
-Introduce directories as their implementation week requires them.
+Introduce directories when the implemented functionality needs them.
 
 | Location | Responsibility |
 | --- | --- |
@@ -73,24 +73,24 @@ Introduce directories as their implementation week requires them.
 | `experiments/` | Command-line experiment entry points sharing the core implementation. |
 | `results/` | Small reviewable summaries, figures, and run metadata; large raw tapes have an explicit export location. |
 | `app.py` | Streamlit entry point consuming the shared implementation. |
-| `docs/` | Derivations, reproduction ledger, weekly evidence, and report. |
+| `docs/` | Derivations, reproduction ledger, verification evidence, and report. |
 
-Week 1 uses NumPy and SciPy for numerical methods and Matplotlib for export figures. Introduce additional table and UI packages when needed. The working environment is pinned in `uv.lock`. Integrate Streamlit in Week 11, using the same model functions and saved result files as the experiment commands.
+The implementation uses NumPy and SciPy for numerical methods and Matplotlib for export figures. Introduce additional table and UI packages when needed. The working environment is pinned in `uv.lock`. Integrate the final Streamlit demonstration after the models and comparisons are stable, using the same model functions and saved result files as the experiment commands.
 
 ## Presentation demonstration
 
-Weekly review evidence uses exported plots and event logs. All interactive views below are assembled in Week 11 for one final demonstration. The final column identifies when the underlying research result becomes available.
+Build the final interactive demonstration from verified calculations, saved experiments, and event logs. Each view below depends on an implemented research capability. The demonstration and batch experiments share the same model code.
 
-| View | User action | What the professor sees | Research week |
+| View | User action | What the professor sees | Required capability |
 | --- | --- | --- | --- |
-| Quote explanation | Change spread and inspect the fill curve | The margin versus execution trade-off | 1 |
-| RFQ replay | Step, pause, or replay a seeded scenario | Requests, dealer quotes, fills, inventory, and PnL | 2 |
-| Inventory control | Change inventory and risk penalty | How bid/ask skew responds to risk | 3 |
-| Approximation comparison | Overlay reference and approximate curves | Accuracy and computational cost | 5 |
-| Two-bond inventory | Change correlation or the second position | Cross-inventory risk effects | 6 |
-| Service target | Change target and penalty strength | Changes in pricing, attained service, and profit | 7 |
-| Flow quality | Compare the same tape under raw and quality targets | Service allocation and residual-cost effects | 9 |
-| Research results | Select a saved scenario or sensitivity slice | Frontiers, confidence intervals, and reproduction status | 10 |
+| Quote explanation | Change spread and inspect the fill curve | The margin versus execution trade-off | Static quoting |
+| RFQ replay | Step, pause, or replay a seeded scenario | Requests, dealer quotes, fills, inventory, and PnL | Event engine and accounting |
+| Inventory control | Change inventory and risk penalty | How bid/ask skew responds to risk | Inventory control |
+| Approximation comparison | Overlay reference and approximate curves | Accuracy and computational cost | Quadratic approximation |
+| Two-bond inventory | Change correlation or the second position | Cross-inventory risk effects | Two-bond benchmark |
+| Service target | Change target and penalty strength | Changes in pricing, attained service, and profit | Raw service target |
+| Flow quality | Compare the same tape under raw and quality targets | Service allocation and residual-cost effects | Quality target |
+| Research results | Select a saved scenario or sensitivity slice | Frontiers, confidence intervals, and reproduction status | Comparison study |
 
 Changing a control edits a pending configuration. A Run button starts the calculation and records the configuration and seed. Clearly show whether a chart comes from a short illustrative run or the saved research batch. Display units and source/scenario attribution beside results. Offer small CSV tables and downloadable figures for discussion.
 
@@ -98,7 +98,7 @@ The replay can use precomputed event paths with a playback cursor. Scientific re
 
 ## Final presentation script
 
-The proposed slot is 12 to 15 minutes, followed by questions. Adapt it to the department's actual format during Week 11.
+The proposed slot is 12 to 15 minutes, followed by questions. Adapt it to the department's actual format during final integration.
 
 1. Explain an RFQ, the dealer's inventory, and the research question using one trade.
 2. Show the source-paper progression and identify the implemented objectives.

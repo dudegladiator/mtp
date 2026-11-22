@@ -1,9 +1,9 @@
-# Week 1 static quote export
+# Static quote exports
 
 Regenerate from the repository root:
 
 ```bash
-uv run --locked python -m mtp.week1
+uv run --locked python -m mtp.cli.export_quotes
 ```
 
 The example has zero inventory risk, residual costs, transaction costs, and service penalties. Parameters are $\alpha=2$, $\beta=2$ inverse-price units, and reference price 100. All prices use generic price units per asset unit. This is an independently specified static example.
@@ -20,4 +20,4 @@ The example has zero inventory risk, residual costs, transaction costs, and serv
 
 ![Fill probability and expected revenue](pricing-curves.png)
 
-See the [derivation](../../docs/week-01-mathematics.md) and [source audit](../../docs/source-audit.md). Published numerical-figure reproduction starts in later milestones.
+See the [derivation](../../docs/static-quoting.md) and [source audit](../../docs/source-audit.md). Published numerical-figure reproduction starts in later milestones.

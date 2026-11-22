@@ -1,4 +1,4 @@
-"""Export the Week 1 static quoting example and its pricing curves."""
+"""Export static logistic quotes, pricing curves, and run metadata."""
 
 import argparse
 import csv
@@ -21,7 +21,7 @@ def main() -> None:
     parser.add_argument("--alpha", type=float, default=2.0)
     parser.add_argument("--beta", type=float, default=2.0)
     parser.add_argument("--reference-price", type=float, default=100.0)
-    parser.add_argument("--output-dir", type=Path, default=Path("results/week-01"))
+    parser.add_argument("--output-dir", type=Path, default=Path("results/static-quotes"))
     args = parser.parse_args()
 
     try:
