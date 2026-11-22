@@ -1,6 +1,6 @@
 # Common model contract
 
-This contract fixes the conventions for the upcoming simulator and solvers. The current implementation covers the static fill curve and quote calculation. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
+This contract fixes the conventions for the simulator and upcoming solvers. The implementation covers static quoting, RFQ generation, policy replay, and cash/inventory accounting. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
 
 ## State, prices, and units
 
@@ -57,4 +57,4 @@ Quality-weighted service inserts $w_j$ in both sums. The original opportunity de
 
 A policy may observe the current price, time, inventory, request information, and configured flow-cost estimates. Future price increments and execution uniforms are unavailable at quote time. Synthetic generating costs and policy estimates will be recorded separately.
 
-At inventory boundaries, suppress fills that would leave the declared domain. The simulator and numerical reference must use the same rule. The RFQ event engine will implement these accounting and information rules with hand-worked event tests.
+At inventory boundaries, suppress fills that would leave the declared domain. The simulator and future numerical reference must use the same rule. The RFQ event engine and its hand-worked tests enforce these accounting and information rules. The [simulation notes](rfq-simulation.md) specify execution, terminal marking, and PnL attribution.
