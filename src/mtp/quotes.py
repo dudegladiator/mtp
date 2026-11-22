@@ -64,3 +64,13 @@ class LogisticQuoteModel:
         if not np.all(np.isfinite(value)):
             raise ValueError("Hamiltonian is outside the representable float range")
         return float(value) if value.ndim == 0 else value
+
+    def hamiltonian_derivatives(self, value_slope: ArrayLike):
+        """Return first and second derivatives of the per-unit Hamiltonian."""
+        omega = self._omega(value_slope)
+        inverse = 1.0 / (1.0 + omega)
+        first = -omega * inverse
+        second = -self.beta * first * inverse**2
+        if first.ndim == 0:
+            return float(first), float(second)
+        return first, second

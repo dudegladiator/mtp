@@ -17,7 +17,8 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | RFQ event engine and accounting | Implemented and verified | [Model and commands](rfq-simulation.md), repeatable tape, two policy ledgers, and [exports](../results/single-bond/README.md) |
 | Inventory-aware reference control | Implemented and verified on a declared synthetic case | Analytic and independent ODE checks, time refinement, hard boundaries, and three-policy replay |
 | Baseline validation and G2017 graphical comparison | Implemented with a declared source-input assumption | [Forward/Monte Carlo study](baseline-validation.md), 512 paired seeds, confidence intervals, and 16 Model B circles; terminal cost declared rather than recovered |
-| Quadratic approximation and two-bond case | Pending | Accuracy, covariance effects, and runtime comparisons |
+| Single-bond quadratic approximation | Implemented and verified | [Derivation and study](quadratic-approximation.md), coefficient identities, quote/value errors, forward objectives, paired replay, and timings |
+| Two-bond benchmark | Pending | Correlation-aware numerical reference and approximation comparisons |
 | Raw hit-ratio targeting | Pending | Verified dual solve and BC2026 reproduction or declared reconstruction |
 | Heterogeneous-flow and quality targeting | Pending | N2026 mechanism, reduction checks, and equally informed baselines |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
@@ -35,4 +36,4 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Next capability
 
-Derive and implement the compatible single-bond quadratic approximation. Compare its value and quote errors, objective, and runtime against the numerical reference over inventory and time. Retain the forward law for independent objective evaluation. G2017 graphical comparison remains labelled with its declared terminal-cost assumption.
+Extend the reference and approximation to a small two-bond covariance benchmark. Check the zero-correlation/separable reduction, cross-inventory quote effects, and BEGV2021 Section 6 source parameters. Declare nonlinear/reference solver tolerances and separate source-unit reproduction from the common synthetic study.
