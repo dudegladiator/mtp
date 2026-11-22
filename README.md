@@ -12,9 +12,11 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Static quote mathematics](docs/static-quoting.md) derives and verifies the static quote optimum.
 - [RFQ simulation](docs/rfq-simulation.md) explains the event engine, accounting, baseline policies, and reproducible run commands.
 - [Inventory control](docs/inventory-control.md) derives the finite-inventory HJB, quote extraction, and time-refinement checks.
+- [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
 - [Simulation verification](docs/reviews/rfq-simulation.md) records the test-first implementation and replay checks.
+- [Baseline verification](docs/reviews/baseline-validation.md) records independent probability, statistical, and paper-marker checks.
 - [Control verification](docs/reviews/inventory-control.md) records analytic, numerical, boundary, and integration checks.
 - [Research papers](papers/README.md) contains the reading order, version-pinned PDFs, and reproduction targets.
 - [Progress](docs/progress.md) records the accepted work and the next review.
@@ -25,7 +27,7 @@ The end result is a reproducible research system that runs the selected paper mo
 
 The implementation uses Python, NumPy, SciPy, Matplotlib, pytest, and Ruff. The dependency versions and artifact hashes are pinned in `uv.lock`. Additional packages will be introduced when their implementation milestone needs them.
 
-Model calculations live in `src/mtp/quotes.py`. Request generation, accounting, quote policies, and replay have separate modules under `src/mtp/`. Command-line entry points live in `src/mtp/cli/`, and tests follow the responsibilities they verify.
+Quote mathematics, control solvers, and validation calculations live under `src/mtp/`. Request generation, accounting, quote policies, and replay have separate modules under `src/mtp/`. Command-line entry points live in `src/mtp/cli/`, and tests follow the responsibilities they verify.
 
 ## Run the RFQ simulation
 
@@ -41,6 +43,14 @@ This runs both baseline policies on the same seeded opportunities and exports [t
 ```bash
 uv run --locked python -m mtp.cli.simulate --seed 42 --output-dir /tmp/mtp-rfq-example
 ```
+
+## Baseline validation
+
+```bash
+uv run --locked python -m mtp.cli.validate_baseline
+```
+
+This exports [the 512-path study, confidence intervals, probability laws, and G2017 marker comparison](results/baseline-validation/README.md). The paper benchmark retains its original units and records the terminal-cost assumption.
 
 ## Verification and static quote example
 
@@ -73,4 +83,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Published numerical reproductions, forward-law validation, the statistical comparison study, and the final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The quadratic approximation, service targets, broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.

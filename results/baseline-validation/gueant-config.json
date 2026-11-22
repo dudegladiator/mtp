@@ -1,0 +1,10 @@
+{
+  "arrival_scale": 0.00091,
+  "decay": 17900.0,
+  "horizon": 7200,
+  "inventory_limit": 200000000.0,
+  "risk_aversion": 6e-05,
+  "size": 50000000.0,
+  "terminal_cost_per_unit": 0,
+  "volatility": 5.83e-06
+}

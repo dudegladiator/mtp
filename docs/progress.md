@@ -16,16 +16,18 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | Static logistic quoting | Implemented and verified | [Derivation](static-quoting.md), tests, [exports](../results/static-quotes/README.md) |
 | RFQ event engine and accounting | Implemented and verified | [Model and commands](rfq-simulation.md), repeatable tape, two policy ledgers, and [exports](../results/single-bond/README.md) |
 | Inventory-aware reference control | Implemented and verified on a declared synthetic case | Analytic and independent ODE checks, time refinement, hard boundaries, and three-policy replay |
-| Baseline reproduction | Pending | Source-based quote comparisons and forward-law/Monte Carlo agreement |
+| Baseline validation and G2017 graphical comparison | Implemented with a declared source-input assumption | [Forward/Monte Carlo study](baseline-validation.md), 512 paired seeds, confidence intervals, and 16 Model B circles; terminal cost declared rather than recovered |
 | Quadratic approximation and two-bond case | Pending | Accuracy, covariance effects, and runtime comparisons |
 | Raw hit-ratio targeting | Pending | Verified dual solve and BC2026 reproduction or declared reconstruction |
 | Heterogeneous-flow and quality targeting | Pending | N2026 mechanism, reduction checks, and equally informed baselines |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
 | Final demonstration and research pack | Pending | Shared-code Streamlit app, report, figures, slides, and offline fallback |
 
+The [baseline validation](baseline-validation.md) independently checks replay expectations and adds a source-unit exponential-intensity solver for G2017 Figures 8 and 9. The [saved 512-path study](../results/baseline-validation/README.md) includes confidence intervals, paired differences, PDF marker provenance, and numerical/terminal-cost sensitivities.
+
 ## Open research inputs
 
-- Confirm G2017's numerical terminal cost and declare BEGV2021's solver tolerances before exact matching.
+- G2017's exact numerical terminal cost remains unconfirmed. Zero cost reproduces its selected graphical markers, and terminal sensitivity is recorded. Declare BEGV2021's solver tolerances before its reproduction.
 - Resolve BC2026's missing volatility, unit normalization, grid/time step, and stationary-policy interpretation.
 - Locate a complete generator for N2026's larger synthetic universe, or document an independently specified small reconstruction.
 - Establish numerical and statistical accuracy through pilot experiments.
@@ -33,4 +35,4 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 
 ## Next capability
 
-Validate policy expectations with a finite-state forward law and Monte Carlo on common seeds, including uncertainty. Add the source-specific exponential intensity model and resolve G2017's terminal-cost assumption before comparing its selected numerical figures. Retain the synthetic logistic reference for later approximation and service-target work.
+Derive and implement the compatible single-bond quadratic approximation. Compare its value and quote errors, objective, and runtime against the numerical reference over inventory and time. Retain the forward law for independent objective evaluation. G2017 graphical comparison remains labelled with its declared terminal-cost assumption.
