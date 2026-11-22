@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from mtp.cli.validate_baseline import _paper_figure
+
 
 def run_command(output, *args):
     return subprocess.run(
@@ -73,3 +75,32 @@ def test_invalid_path_count_preserves_existing_exports(tmp_path, value):
     assert result.returncode == 2
     assert "Traceback" not in result.stderr
     assert {p.name: p.read_text() for p in output.iterdir()} == {"previous.txt": "original"}
+
+
+@pytest.mark.parametrize("lots,side", [(-6, "bid"), (5, "ask"), (0, "invalid")])
+def test_invalid_reference_markers_are_rejected_without_wrapping_indices_or_writing_files(
+    tmp_path, lots, side
+):
+    reference = tmp_path / "reference"
+    reference.mkdir()
+    (reference / "model-b-markers.csv").write_text(
+        f"inventory_lots,side,offset,uncertainty\n{lots},{side},0,0.00001\n"
+    )
+    (reference / "extraction.json").write_text("{}")
+    output = tmp_path / "results"
+    output.mkdir()
+    (output / "previous.txt").write_text("original")
+    result = run_command(output, "--reference-data", str(reference))
+    assert result.returncode == 2, result.stderr
+    assert "reference marker" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert {p.name: p.read_text() for p in output.iterdir()} == {"previous.txt": "original"}
+
+
+def test_paper_plot_displays_the_configured_terminal_cost():
+    rows = [
+        dict(side=side, inventory_lots=0, reference_offset=0, calculated_offset=0, uncertainty=0)
+        for side in ("bid", "ask")
+    ]
+    figure = _paper_figure(rows, terminal_cost_per_unit=0.01)
+    assert "0.01" in figure._suptitle.get_text()

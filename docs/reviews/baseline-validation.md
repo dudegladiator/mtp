@@ -14,7 +14,7 @@ uv run --locked python -m mtp.cli.solve_inventory
 uv run --locked python -m mtp.cli.simulate
 ```
 
-All **166 tests pass**, Ruff checks pass, all 31 Python files are formatted, and source/wheel builds pass. The validation command also ran from `/tmp` against the unpacked built wheel, with explicit paths to all research inputs and the same locked runtime dependencies. All nine outputs matched the repository command byte for byte. This checks packaged imports and execution, not a clean-machine dependency installation.
+All **172 tests pass** after the full PR review, Ruff checks pass, all 31 Python files are formatted, and source/wheel builds pass. The validation command also ran from `/tmp` against the unpacked built wheel, with explicit paths to all research inputs and the same locked runtime dependencies. All nine outputs matched the repository command byte for byte. This checks packaged imports and execution, not a clean-machine dependency installation.
 
 The existing simulator and control exports were regenerated for the new package fingerprint. Their numerical results are retained. All four PDF hashes still match the manifest. The source pages and both new result plots were inspected visually.
 
@@ -49,3 +49,26 @@ The forward generator is assembled independently of the simulator and HJB update
 The exponential benchmark uses a separate execution-intensity model in source units. It is not treated as a bounded RFQ probability. Graphical coordinates, calibration, uncertainty, and PDF hash are retained with the reference data. The chosen terminal cost is an explicit assumption, and close agreement does not recover the author's undocumented convention.
 
 No new dependencies, credentials, network calls, external services, or permissions were added to runtime execution. Research inputs are read as configuration/data, with output validation/rendering before file writes. There is no new application or weekly demo structure. The next capability is the single-bond quadratic approximation and its error/runtime study.
+
+## Full PR review before merge
+
+Reviewed every production addition against PR #5's base, the published-source mapping, documented contracts, actual test assertions, generated artifacts, and package conventions. The workflow adds offline research validation and a source-unit benchmark. Existing replay behavior is retained; earlier saved summaries carry the current package fingerprint. GitHub has no configured check runs for this head, so the verification evidence is local.
+
+| ID | Severity | Confirmed trigger, outcome, and correction | Regression evidence |
+| --- | --- | --- | --- |
+| R1 | Medium | `exponential_control.py:70`: integer-valued notionals above the int64 squaring range overflowed before solution arrays were converted to float. A no-arrival cap of four billion produced +122.337 instead of the analytic -800 risk correction. Construct the grid as float before arithmetic. | Integer/float inputs now produce the same table and the endpoint matches -800. |
+| R2 | Medium | `forward.py:95`: accepting subclasses with `isinstance` allowed an overridden price-dependent policy, while the forward generator silently evaluated the parent's built-in formula. Require concrete supported policy types. | An overriding spread subclass is rejected before integration. |
+| R3 | Medium | `cli/validate_baseline.py:204`: a negative reference index could wrap to another inventory, an excessive positive index raised a traceback, and an unknown side was treated as an ask. Validate side, index, and quote admissibility before comparison. | Both out-of-domain directions and an invalid side return a clear CLI error without overwriting existing outputs. |
+| R4 | Low | `cli/validate_baseline.py:100`: a custom nonzero terminal-cost configuration still produced a plot claiming zero terminal cost. Pass the actual configured cost to the title. | A plot configured with 0.01 displays 0.01. |
+
+All four findings were observed as failing regressions before their fixes and re-read against the corrected code. No further blocking findings were confirmed.
+
+| Review area | Evidence and outcome |
+| --- | --- |
+| Mathematics and correctness | Forward transition/reward factors, boundary treatment, drift expectation, risk/terminal charges, Student intervals, pairing, exponential Hamiltonian, and source-unit mapping were traced end to end. Existing analytic, ODE, sampling, and marker checks remain controls. |
+| Architecture and performance | Numerical calculations remain in domain modules; the CLI composes runs and exports. No new dependencies, process-global mutable state, network work, cache invalidation, or material performance regression is introduced by the fixes. |
+| Test quality | `test_forward.py` checks probability/reward identities, supported policies, HJB convergence, and seeded replay; `test_statistics.py` checks a hand-worked interval; `test_exponential_control.py` checks optimization, terminal conditions, numeric types, and source markers; CLI tests check provenance, outputs, repeatability, and preservation on rejection. |
+| Repository conventions | Domain-based names, core/CLI separation, responsibility-based tests, source attribution, explicit assumptions, pinned inputs, saved results, and progress documentation are present. Ruff enforces imports, error checks, formatting, and line length. |
+| Security and permissions | Runtime reads declared local inputs and writes the selected output directory. No credentials, external service calls, permission bypasses, or shared user state were added. Input values are not executed. Filesystem failures during export writes remain nontransactional, as before. |
+
+The default synthetic statistics and G2017 marker errors are unchanged by these corrections. The source plot now states the effective terminal cost, and regenerated summaries retain the updated source fingerprint. The missing author-specific terminal convention remains a documented research limitation.

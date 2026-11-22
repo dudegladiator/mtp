@@ -56,6 +56,14 @@ def test_no_arrivals_solution_terminal_condition_and_symmetry():
     assert np.isnan(actual.ask_offsets[:, 0]).all()
 
 
+def test_large_integer_notionals_match_float_inputs_without_squared_inventory_overflow():
+    config = ExponentialConfig(0, 1, 1_000_000_000, 4_000_000_000, 1e-5, 1e-6, 1)
+    integer_solution = solve_exponential(config)
+    float_solution = solve_exponential(replace(config, size=float(config.size)))
+    np.testing.assert_allclose(integer_solution.values, float_solution.values, atol=1e-10)
+    assert integer_solution.values[0, -1] == pytest.approx(-800)
+
+
 @pytest.mark.parametrize(
     "changes",
     [{"decay": 0}, {"size": 0}, {"inventory_limit": 3}, {"arrival_scale": -1}, {"horizon": 0}],

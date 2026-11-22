@@ -84,6 +84,15 @@ def test_forward_rejects_price_or_cash_dependent_policies_and_mismatched_models(
         evaluate_policy(model, FixedSpread(0.5), DealerConfig(2, initial_inventory=0.5))
 
 
+def test_forward_rejects_subclasses_that_can_override_the_supported_policy_behavior():
+    class PriceDependentSpread(FixedSpread):
+        def __call__(self, context):
+            return context.request.reference_price / 100
+
+    with pytest.raises(ValueError, match="unsupported policy"):
+        evaluate_policy(market(), PriceDependentSpread(0.5), DealerConfig(2))
+
+
 def test_seeded_replay_means_agree_with_forward_expectations_with_sampling_error():
     model = market(drift=0.2, volatility=1)
     policy = FixedSpread(0.5)

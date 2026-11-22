@@ -75,7 +75,7 @@ def _validation_figure(policies: dict, paths: int) -> Figure:
     return figure
 
 
-def _paper_figure(rows: list[dict]) -> Figure:
+def _paper_figure(rows: list[dict], *, terminal_cost_per_unit: float) -> Figure:
     figure = Figure(figsize=(10, 4))
     FigureCanvasAgg(figure)
     for axis, side in zip(figure.subplots(1, 2), ("bid", "ask")):
@@ -96,7 +96,9 @@ def _paper_figure(rows: list[dict]) -> Figure:
         axis.set_ylabel("Offset (dollars per dollar face)")
         axis.grid(alpha=0.25)
         axis.legend(fontsize=8)
-    figure.suptitle("Published-parameter reconstruction, declared zero terminal cost")
+    figure.suptitle(
+        f"Published-parameter reconstruction, terminal cost = {terminal_cost_per_unit:g} per unit"
+    )
     figure.tight_layout()
     return figure
 
@@ -200,7 +202,11 @@ def main() -> None:
         for row in markers:
             lots = int(row["inventory_lots"])
             index = lots + len(paper.inventories) // 2
+            if row["side"] not in ("bid", "ask") or not 0 <= index < len(paper.inventories):
+                raise ValueError("reference marker must specify a valid side and inventory")
             actual = (paper.bid_offsets if row["side"] == "bid" else paper.ask_offsets)[0, index]
+            if not np.isfinite(actual):
+                raise ValueError("reference marker requests an inadmissible boundary quote")
             paper_rows.append(
                 dict(
                     side=row["side"],
@@ -266,7 +272,12 @@ def main() -> None:
         exports["forward.npz"] = archive.getvalue()
         for filename, figure in (
             ("validation.png", _validation_figure(comparison, args.paths)),
-            ("gueant-model-b.png", _paper_figure(paper_rows)),
+            (
+                "gueant-model-b.png",
+                _paper_figure(
+                    paper_rows, terminal_cost_per_unit=paper_config.terminal_cost_per_unit
+                ),
+            ),
         ):
             image = io.BytesIO()
             figure.savefig(image, format="png", dpi=150)

@@ -20,7 +20,7 @@ The implementation assembles incoming/outgoing probability flux directly. Inadmi
 
 Integrate reward rates alongside the law. Spread revenue is $\sum_q m_q\sum_{q'}a_{q,q'}z\delta$, execution cost is the corresponding $zc_\tau$ rate, and inventory exposure is $\sum_qm_qq^2$. Expected price PnL is $\mu\sum_qm_qq$ because these policies are independent of Brownian price innovations. Expected terminal cost is $\nu\sum_qm_q(T)|q|$. Net PnL subtracts execution and terminal costs; the penalized objective additionally subtracts $\gamma\sigma^2/2$ times exposure.
 
-This inventory-only law supports the built-in fixed, static, and inventory policies. An arbitrary callable could observe cash or price, so it is rejected rather than evaluated at a fabricated state. The inventory policy's market, cap, lattice, and terminal cost must match the forward configuration. Value tables are interpolated in time independently of the replay implementation, giving a useful check on the quote/HJB wiring.
+This inventory-only law supports the built-in fixed, static, and inventory policies. An arbitrary callable or an overriding subclass could observe cash or price. Only the concrete built-in policy types are accepted; others require an explicit forward-law implementation rather than silently substituting a built-in quote formula. The inventory policy's market, cap, lattice, and terminal cost must match the forward configuration. Value tables are interpolated in time independently of the replay implementation, giving a useful check on the quote/HJB wiring.
 
 `evaluate_policy` uses adaptive DOP853 with relative/absolute tolerances $10^{-8}/10^{-10}$ and a maximum step of $T/60$ in the saved experiment. A second solve uses $T/120$ and $10^{-9}/10^{-11}$. The tests also compare a two-state law against closed-form probabilities, drift, fills, costs, and risk. A 256-seed replay check uses five-standard-error tolerances for stable regression coverage.
 
@@ -57,7 +57,7 @@ uv run --locked python -m mtp.cli.validate_baseline
 uv run --locked python -m mtp.cli.validate_baseline --paths 1024 --seed 42 --output-dir /tmp/mtp-baseline-validation
 ```
 
-The CLI accepts explicit scenario, control, G2017 configuration, and reference-data paths. Validation and plot rendering complete before export writes. [Saved results](../results/baseline-validation/README.md) contain all path metrics, the full forward law, confidence intervals, paired comparisons, source marker errors, refinements, and terminal sensitivity. Repeated commands in one locked environment reproduce output bytes.
+The CLI accepts explicit scenario, control, G2017 configuration, and reference-data paths. Reference markers must name a valid dealer side and an admissible inventory quote; invalid indices are rejected before array lookup. The paper plot displays the configured terminal cost. Validation and plot rendering complete before export writes. [Saved results](../results/baseline-validation/README.md) contain all path metrics, the full forward law, confidence intervals, paired comparisons, source marker errors, refinements, and terminal sensitivity. Repeated commands in one locked environment reproduce output bytes.
 
 ## Five-minute explanation
 

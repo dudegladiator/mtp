@@ -92,7 +92,7 @@ def evaluate_policy(
     )
     if not np.isfinite(rtol) or not np.isfinite(atol) or min(rtol, atol) <= 0:
         raise ValueError("forward tolerances must be finite and positive")
-    if not (isinstance(policy, (FixedSpread, InventoryPolicy)) or policy is static_quote):
+    if not (type(policy) in (FixedSpread, InventoryPolicy) or policy is static_quote):
         raise ValueError("unsupported policy: use fixed, static, or inventory control")
     if isinstance(policy, InventoryPolicy) and (
         policy.solution.market != market

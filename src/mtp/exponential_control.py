@@ -67,7 +67,7 @@ def solve_exponential(
     if not all(math.isfinite(v) and v > 0 for v in (rtol, atol)):
         raise ValueError("tolerances must be finite and positive")
     half = int(Fraction(str(config.inventory_limit)) / Fraction(str(config.size)))
-    inventories = np.arange(-half, half + 1) * config.size
+    inventories = np.arange(-half, half + 1, dtype=float) * config.size
     running = -0.5 * config.risk_aversion * config.volatility**2 * inventories**2
 
     def rhs(time, theta):
