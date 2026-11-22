@@ -194,3 +194,21 @@ def test_one_unit_cannot_bypass_a_large_integer_inventory_limit():
 
     assert result.summary()["fills"] == 0
     assert result.summary()["inventory_blocked"] == 1
+
+
+def test_objective_subtracts_inventory_risk_once():
+    from mtp.events import EventTape, Flow, MarketConfig, SizeBucket
+
+    market = MarketConfig((SizeBucket(1, 0),), (Flow("standard", 1),), volatility=2)
+    tape = EventTape(market, 0, (), 100)
+    result = run_simulation(
+        tape, FixedSpread(1), DealerConfig(4, initial_inventory=2, terminal_cost_per_unit=0.3)
+    )
+    summary = result.summary(risk_aversion=0.5)
+    assert summary["inventory_risk_cost"] == 4
+    assert summary["pnl"] == pytest.approx(-0.6)
+    assert summary["objective"] == pytest.approx(-4.6)
+    assert result.summary()["objective"] == summary["pnl"]
+    for risk in (-1, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="risk aversion"):
+            result.summary(risk_aversion=risk)

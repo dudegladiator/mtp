@@ -1,6 +1,6 @@
 # Common model contract
 
-This contract fixes the conventions for the simulator and upcoming solvers. The implementation covers static quoting, RFQ generation, policy replay, and cash/inventory accounting. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
+This contract fixes the conventions for the simulator and solvers. The implementation covers static quoting, RFQ generation, inventory-aware control, policy replay, and cash/inventory accounting. The paper-specific scenarios retain their published units, with explicit conversions before any common comparison.
 
 ## State, prices, and units
 
@@ -36,7 +36,7 @@ For example, start with $X=3000,q=0,S=100$. A client sells 10 units at the deale
 
 With a synthetic cost $c$ per filled unit, subtract $zc$ once from cash. Marked wealth is $X+q^\top S$. Economic PnL is the change in marked wealth after declared execution and terminal costs. A running inventory penalty belongs in the control objective and is reported separately from cash PnL.
 
-For the future risk-only model, use
+For the inventory-risk control model, use
 
 $$
 \mathbb E\left[X_T+q_T^\top S_T-\ell(q_T)
@@ -57,4 +57,4 @@ Quality-weighted service inserts $w_j$ in both sums. The original opportunity de
 
 A policy may observe the current price, time, inventory, request information, and configured flow-cost estimates. Future price increments and execution uniforms are unavailable at quote time. Synthetic generating costs and policy estimates will be recorded separately.
 
-At inventory boundaries, suppress fills that would leave the declared domain. The simulator and future numerical reference must use the same rule. The RFQ event engine and its hand-worked tests enforce these accounting and information rules. The [simulation notes](rfq-simulation.md) specify execution, terminal marking, and PnL attribution.
+At inventory boundaries, suppress fills that would leave the declared domain. The simulator and numerical reference use the same rule. The RFQ event engine and its hand-worked tests enforce these accounting and information rules. The [simulation notes](rfq-simulation.md) specify execution, terminal marking, and PnL attribution. The [control notes](inventory-control.md) map the objective to the finite-state HJB and quote offsets.

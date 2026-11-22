@@ -70,8 +70,13 @@ class SimulationResult:
     dealer: DealerConfig
     ledger: tuple[LedgerEntry, ...]
 
-    def summary(self) -> dict:
+    def summary(self, risk_aversion: float = 0) -> dict:
+        if not math.isfinite(risk_aversion) or risk_aversion < 0:
+            raise ValueError("risk aversion must be finite and nonnegative")
         final = self.ledger[-1]
+        risk_cost = 0.5 * risk_aversion * self.tape.market.volatility**2 * final.inventory_exposure
+        if not math.isfinite(risk_cost):
+            raise ValueError("inventory risk cost is outside the representable float range")
         events = self.ledger[1:-1]
         attributed = final.spread_revenue - final.flow_cost + final.price_pnl - final.terminal_cost
         return {
@@ -83,6 +88,8 @@ class SimulationResult:
             "terminal_cost": final.terminal_cost,
             "pnl_reconciliation_error": final.pnl - attributed,
             "inventory_exposure": final.inventory_exposure,
+            "inventory_risk_cost": risk_cost,
+            "objective": final.pnl - risk_cost,
             "final_inventory": final.state.inventory,
             "final_cash": final.state.cash,
             "terminal_marked_wealth": final.state.wealth(final.reference_price),

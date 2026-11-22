@@ -33,9 +33,28 @@ class LogisticQuoteModel:
         """Return spread revenue per unit requested for one RFQ opportunity."""
         return np.asarray(offset, dtype=float) * self.fill_probability(offset)
 
-    def optimal_offset(self) -> float:
-        """Maximize expected spread revenue with zero inventory and flow costs."""
-        offset = (1.0 + float(wrightomega(-self.alpha - 1.0))) / self.beta
-        if not math.isfinite(offset):
+    def _omega(self, value_slope: ArrayLike):
+        slopes = np.asarray(value_slope, dtype=float)
+        if not np.all(np.isfinite(slopes)):
+            raise ValueError("value slope must be finite")
+        with np.errstate(over="ignore", invalid="ignore"):
+            argument = -self.alpha - self.beta * slopes - 1.0
+        if not np.all(np.isfinite(argument)):
+            raise ValueError("value slope is outside the representable float range")
+        return wrightomega(argument)
+
+    def optimal_offset(self, value_slope: ArrayLike = 0.0):
+        """Maximize f(delta) * (delta - value_slope), per requested unit."""
+        with np.errstate(over="ignore", invalid="ignore"):
+            offset = np.asarray(value_slope) + (1.0 + self._omega(value_slope)) / self.beta
+        if not np.all(np.isfinite(offset)):
             raise ValueError("optimal offset is outside the representable float range")
-        return offset
+        return float(offset) if offset.ndim == 0 else offset
+
+    def hamiltonian(self, value_slope: ArrayLike):
+        """Return sup f(delta) * (delta - p), excluding arrival rate and size."""
+        with np.errstate(over="ignore"):
+            value = self._omega(value_slope) / self.beta
+        if not np.all(np.isfinite(value)):
+            raise ValueError("Hamiltonian is outside the representable float range")
+        return float(value) if value.ndim == 0 else value
