@@ -2,7 +2,7 @@
 
 This implements a one-dimensional specialization of BEGV2021, Section 3, equations (9) to (12), with the marked request sizes, drift, and per-unit execution costs used by this project. The extended framework is in Section 5. The collected source is [arXiv:1810.04383v5](https://arxiv.org/abs/1810.04383v5), a 2022 revision of the paper cited as 2021. The source PDF and checksum remain in [the paper collection](../papers/README.md).
 
-The comparison is an independently specified single-bond study. The source's two-asset numerical example and published approximation figures remain the next benchmark. The approximation method is attributed to BEGV; our deliverables are implementation, verification, controlled comparisons, and limitations.
+The comparison is an independently specified single-bond study. The [two-bond benchmark](two-bond-benchmark.md) now implements the source's two-asset example and selected published approximation-marker comparisons separately. The approximation method is attributed to BEGV; our deliverables are implementation, verification, controlled comparisons, and limitations.
 
 ## Hamiltonian expansion and coefficients
 
@@ -105,4 +105,4 @@ The first configured case is benchmarked on the same process/machine. Each measu
 
 All research outputs are deterministic under the locked environment except `timings.json`, which intentionally records measured durations. Timings are separate from `summary.json`. The [saved comparison pack](../results/approximation-comparison/README.md) contains quote curves, sampled value/coefficient tables, every path's metrics, error summaries, and plots. Numerical checks and repeatability are documented in [the verification record](reviews/quadratic-approximation.md).
 
-A faster coefficient solve does not establish faster end-to-end trading or per-quote evaluation. The saved measurements, accuracy gaps, and model assumptions must be reported together. The next stage extends the reference and approximation to a two-bond covariance benchmark.
+A faster coefficient solve does not establish faster end-to-end trading or per-quote evaluation. The saved measurements, accuracy gaps, and model assumptions must be reported together. The [two-bond benchmark](two-bond-benchmark.md) extends the reference and approximation to covariance-aware inventory control.

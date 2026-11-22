@@ -1,0 +1,130 @@
+{
+  "control": {
+    "inventory_limits": [
+      75000,
+      300000
+    ],
+    "inventory_steps": [
+      6250,
+      6250
+    ],
+    "risk_aversion": 8e-06,
+    "time_steps": 100
+  },
+  "correlations": [
+    0.5
+  ],
+  "market": {
+    "assets": [
+      {
+        "drift": 0.1,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "standard",
+            "probability": 1
+          }
+        ],
+        "horizon": 7,
+        "initial_price": 100,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 16.02,
+            "size": 6250
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 10.5,
+            "size": 12500
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 2.91,
+            "size": 18750
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 0.57,
+            "size": 25000
+          }
+        ],
+        "volatility": 1.2
+      },
+      {
+        "drift": -0.1,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "standard",
+            "probability": 1
+          }
+        ],
+        "horizon": 7,
+        "initial_price": 100,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 16.02,
+            "size": 6250
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 10.5,
+            "size": 12500
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 2.91,
+            "size": 18750
+          },
+          {
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            },
+            "rate_per_side": 0.57,
+            "size": 25000
+          }
+        ],
+        "volatility": 0.6
+      }
+    ],
+    "correlation": 0.5
+  },
+  "refinement_steps": [
+    200,
+    400
+  ],
+  "scenario": "begv-section-6-two-bond",
+  "scope": "BEGV2021 Section 6 source-unit reconstruction and selected graphical comparisons",
+  "source": "../data/begv-2021/extraction.json",
+  "timing_repeats": 3,
+  "units": {
+    "cash": "euro",
+    "price": "euro per asset",
+    "quantity": "assets",
+    "time": "day"
+  }
+}

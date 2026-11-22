@@ -1,0 +1,100 @@
+{
+  "scenario": "two-bond-correlation-synthetic",
+  "scope": "Independently specified two-bond covariance experiment",
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  },
+  "market": {
+    "assets": [
+      {
+        "sizes": [
+          {
+            "size": 1,
+            "rate_per_side": 4,
+            "fill_model": {
+              "alpha": 2,
+              "beta": 2
+            }
+          },
+          {
+            "size": 2,
+            "rate_per_side": 1,
+            "fill_model": {
+              "alpha": 1,
+              "beta": 1
+            }
+          }
+        ],
+        "flows": [
+          {
+            "name": "standard",
+            "probability": 1,
+            "cost_per_unit": 0
+          }
+        ],
+        "horizon": 1,
+        "initial_price": 100,
+        "drift": 0,
+        "volatility": 1
+      },
+      {
+        "sizes": [
+          {
+            "size": 1,
+            "rate_per_side": 4,
+            "fill_model": {
+              "alpha": 2,
+              "beta": 2
+            }
+          },
+          {
+            "size": 2,
+            "rate_per_side": 1,
+            "fill_model": {
+              "alpha": 1,
+              "beta": 1
+            }
+          }
+        ],
+        "flows": [
+          {
+            "name": "standard",
+            "probability": 1,
+            "cost_per_unit": 0
+          }
+        ],
+        "horizon": 1,
+        "initial_price": 100,
+        "drift": 0,
+        "volatility": 0.7
+      }
+    ],
+    "correlation": 0
+  },
+  "control": {
+    "inventory_limits": [
+      4,
+      4
+    ],
+    "inventory_steps": [
+      1,
+      1
+    ],
+    "risk_aversion": 0.3,
+    "time_steps": 80
+  },
+  "correlations": [
+    -0.5,
+    0,
+    0.5
+  ],
+  "refinement_steps": [
+    160,
+    320
+  ],
+  "timing_repeats": 3,
+  "source": null
+}

@@ -1,0 +1,370 @@
+{
+  "cases": [
+    {
+      "correlation": 0.5,
+      "covariance": [
+        [
+          1.44,
+          0.36
+        ],
+        [
+          0.36,
+          0.36
+        ]
+      ],
+      "errors": {
+        "max_quote_error": 0.29190887157356116,
+        "max_value_error": 34278.35454708457,
+        "uniform_quote_rmse": 0.044617002055546987,
+        "uniform_value_rmse": 7770.065634112394,
+        "worst_quote": {
+          "asset": 1,
+          "flow": "standard",
+          "inventory": [
+            75000.0,
+            293750.0
+          ],
+          "side": "bid",
+          "size": 6250,
+          "time": 0.0
+        }
+      },
+      "grid": [
+        101,
+        25,
+        97
+      ],
+      "max_additivity_error": 16765.310976326255,
+      "max_iterations_used": 4,
+      "max_scaled_residual": 0.957424814404355,
+      "refinement": [
+        {
+          "compared_to_steps": 100,
+          "max_initial_quote_change": 2.2415910239104164e-09,
+          "max_iterations_used": 3,
+          "max_scaled_residual": 0.8623865705792051,
+          "max_value_change": 1300.550771717244,
+          "time_steps": 200
+        },
+        {
+          "compared_to_steps": 200,
+          "max_initial_quote_change": 5.346315612442254e-10,
+          "max_iterations_used": 3,
+          "max_scaled_residual": 0.9584162198623968,
+          "max_value_change": 669.1370852949913,
+          "time_steps": 400
+        }
+      ]
+    }
+  ],
+  "coefficient_solver": {
+    "atol": 1e-12,
+    "method": "DOP853, lot-scaled coefficients",
+    "rtol": 1e-10
+  },
+  "configuration": {
+    "inventory_limits": [
+      75000,
+      300000
+    ],
+    "inventory_steps": [
+      6250,
+      6250
+    ],
+    "risk_aversion": 8e-06,
+    "time_steps": 100
+  },
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "numerical_solver": {
+    "atol": 1e-08,
+    "max_iterations": 30,
+    "method": "implicit Euler, damped sparse Newton",
+    "rtol": 1e-10
+  },
+  "scenario": "begv-section-6-two-bond",
+  "scope": "BEGV2021 Section 6 source-unit reconstruction and selected graphical comparisons",
+  "source": {
+    "calibrations": [
+      {
+        "figure": 8,
+        "pdf_page": 31,
+        "uncertainty_pdf_points": 1.5,
+        "x_range": [
+          -80000,
+          80000
+        ],
+        "x_tick_points": [
+          128.26919555664062,
+          172.06915283203125,
+          215.86911010742188,
+          259.6690673828125,
+          303.4690246582031,
+          347.2689514160156,
+          391.0689392089844,
+          434.8688659667969,
+          478.6688232421875
+        ],
+        "y_tick_points": [
+          162.5011444091797,
+          193.13958740234375,
+          223.77804565429688,
+          254.41647338867188,
+          285.054931640625,
+          315.6933898925781
+        ],
+        "y_tick_values": [
+          0.2,
+          0.15,
+          0.1,
+          0.05,
+          0,
+          -0.05
+        ]
+      },
+      {
+        "figure": 9,
+        "pdf_page": 31,
+        "uncertainty_pdf_points": 1.5,
+        "x_range": [
+          -300000,
+          300000
+        ],
+        "x_tick_points": [
+          139.21917724609375,
+          193.96914672851562,
+          248.71908569335938,
+          303.4690246582031,
+          358.2189636230469,
+          412.9689025878906,
+          467.7188415527344
+        ],
+        "y_tick_points": [
+          466.4139404296875,
+          498.6321105957031,
+          530.850341796875,
+          563.0684814453125,
+          595.2867431640625,
+          627.5049438476562
+        ],
+        "y_tick_values": [
+          0.2,
+          0.15,
+          0.1,
+          0.05,
+          0,
+          -0.05
+        ]
+      },
+      {
+        "figure": 10,
+        "pdf_page": 32,
+        "uncertainty_pdf_points": 1.5,
+        "x_range": [
+          -80000,
+          80000
+        ],
+        "x_tick_points": [
+          128.26919555664062,
+          172.06915283203125,
+          215.86911010742188,
+          259.6690673828125,
+          303.4690246582031,
+          347.2689514160156,
+          391.0689392089844,
+          434.8688659667969,
+          478.6688232421875
+        ],
+        "y_tick_points": [
+          172.60369873046875,
+          212.74868774414062,
+          252.8936767578125,
+          293.0386657714844,
+          333.18365478515625
+        ],
+        "y_tick_values": [
+          0.14,
+          0.12,
+          0.1,
+          0.08,
+          0.06
+        ]
+      },
+      {
+        "figure": 11,
+        "pdf_page": 32,
+        "uncertainty_pdf_points": 1.5,
+        "x_range": [
+          -300000,
+          300000
+        ],
+        "x_tick_points": [
+          139.21917724609375,
+          193.96914672851562,
+          248.71908569335938,
+          303.4690246582031,
+          358.2189636230469,
+          412.9689025878906,
+          467.7188415527344
+        ],
+        "y_tick_points": [
+          453.04583740234375,
+          475.9519958496094,
+          498.858154296875,
+          521.7642822265625,
+          544.6704711914062,
+          567.5765991210938,
+          590.4827880859375,
+          613.388916015625,
+          636.2950439453125
+        ],
+        "y_tick_values": [
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.2,
+          0.1,
+          0,
+          -0.1
+        ]
+      }
+    ],
+    "configuration": {
+      "control": {
+        "inventory_limits": [
+          75000,
+          300000
+        ],
+        "inventory_steps": [
+          6250,
+          6250
+        ],
+        "risk_aversion": 8e-06,
+        "time_steps": 100
+      },
+      "market": {
+        "assets": [
+          {
+            "drift": 0.1,
+            "flows": [
+              {
+                "cost_per_unit": 0,
+                "name": "standard",
+                "probability": 1
+              }
+            ],
+            "horizon": 7,
+            "initial_price": 100,
+            "sizes": [
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 16.02,
+                "size": 6250
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 10.5,
+                "size": 12500
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 2.91,
+                "size": 18750
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 0.57,
+                "size": 25000
+              }
+            ],
+            "volatility": 1.2
+          },
+          {
+            "drift": -0.1,
+            "flows": [
+              {
+                "cost_per_unit": 0,
+                "name": "standard",
+                "probability": 1
+              }
+            ],
+            "horizon": 7,
+            "initial_price": 100,
+            "sizes": [
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 16.02,
+                "size": 6250
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 10.5,
+                "size": 12500
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 2.91,
+                "size": 18750
+              },
+              {
+                "fill_model": {
+                  "alpha": 0.7,
+                  "beta": 30
+                },
+                "rate_per_side": 0.57,
+                "size": 25000
+              }
+            ],
+            "volatility": 0.6
+          }
+        ],
+        "correlation": 0.5
+      }
+    },
+    "markers": "quote-markers.csv",
+    "markers_sha256": "dfb38933ee2492e63bca6403ebecb7df4cd52a7e9f3b357e88f8fc96534bd5b0",
+    "method": "Centers of eight-Bezier circular vector paths (size 12500): black numerical-reference circles and gray approximation circles. Affine calibration from actual tick-line positions and labelled values. Selected three interior inventories per panel; all requests admissible.",
+    "sha256": "db121561778a409ffeceb9fb56ca13b61d69a61c7f1c09e512025e552ab0e6eb",
+    "source_pdf": "../../papers/bergault-et-al-2022-closed-form-approximations-v5.pdf",
+    "uncertainty_reason": "1.5 PDF points conservatively covers circle half-height, tick calibration, and graphical reading. It is graphical uncertainty, not a solver bound or source-parameter uncertainty."
+  },
+  "source_comparison": {
+    "max_absolute_error": 3.1973920990246985e-05,
+    "points": 24,
+    "within_graphical_uncertainty": 24
+  },
+  "source_sha256": "656573128a0155e60ad1eec49af2020d574a1ee848bc9f2d1e677d12e3870ebf",
+  "units": {
+    "cash": "euro",
+    "price": "euro per asset",
+    "quantity": "assets",
+    "time": "day"
+  }
+}

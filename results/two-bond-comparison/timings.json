@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "correlation": -0.5,
+      "solve_seconds": {
+        "numerical_reference": {
+          "maximum": 0.11556941399976495,
+          "median": 0.11545050499989884,
+          "minimum": 0.11308518700025161
+        },
+        "quadratic_approximation": {
+          "maximum": 0.005119732999446569,
+          "median": 0.0037910950013611,
+          "minimum": 0.003485714998532785
+        }
+      },
+      "stored_coefficient_bytes": 4536,
+      "stored_value_bytes": 52488
+    },
+    {
+      "correlation": 0,
+      "solve_seconds": {
+        "numerical_reference": {
+          "maximum": 0.12259324100159574,
+          "median": 0.12171969799965154,
+          "minimum": 0.12082611299774726
+        },
+        "quadratic_approximation": {
+          "maximum": 0.0030039689991099294,
+          "median": 0.0029043200011074077,
+          "minimum": 0.0027127009998366702
+        }
+      },
+      "stored_coefficient_bytes": 4536,
+      "stored_value_bytes": 52488
+    },
+    {
+      "correlation": 0.5,
+      "solve_seconds": {
+        "numerical_reference": {
+          "maximum": 0.13248727800237248,
+          "median": 0.12544790699757868,
+          "minimum": 0.12135800300166011
+        },
+        "quadratic_approximation": {
+          "maximum": 0.0043498749982973095,
+          "median": 0.004057174999616109,
+          "minimum": 0.00392542600093293
+        }
+      },
+      "stored_coefficient_bytes": 4536,
+      "stored_value_bytes": 52488
+    }
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "repeats": 3,
+  "source_sha256": "656573128a0155e60ad1eec49af2020d574a1ee848bc9f2d1e677d12e3870ebf",
+  "unit": "seconds",
+  "warmups": 1
+}

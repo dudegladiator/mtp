@@ -18,7 +18,7 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | Inventory-aware reference control | Implemented and verified on a declared synthetic case | Analytic and independent ODE checks, time refinement, hard boundaries, and three-policy replay |
 | Baseline validation and G2017 graphical comparison | Implemented with a declared source-input assumption | [Forward/Monte Carlo study](baseline-validation.md), 512 paired seeds, confidence intervals, and 16 Model B circles; terminal cost declared rather than recovered |
 | Single-bond quadratic approximation | Implemented and verified | [Derivation and study](quadratic-approximation.md), coefficient identities, quote/value errors, forward objectives, paired replay, and timings |
-| Two-bond benchmark | Pending | Correlation-aware numerical reference and approximation comparisons |
+| Two-bond benchmark | Implemented and verified on bounded two-asset problems | [Covariance reference and matrix approximation](two-bond-benchmark.md), separability, independent equation checks, correlation sweeps, time refinement, and 24 selected BEGV graphical markers |
 | Raw hit-ratio targeting | Pending | Verified dual solve and BC2026 reproduction or declared reconstruction |
 | Heterogeneous-flow and quality targeting | Pending | N2026 mechanism, reduction checks, and equally informed baselines |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
@@ -28,7 +28,7 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Open research inputs
 
-- G2017's exact numerical terminal cost remains unconfirmed. Zero cost reproduces its selected graphical markers, and terminal sensitivity is recorded. Declare BEGV2021's solver tolerances before its reproduction.
+- G2017's exact numerical terminal cost remains unconfirmed. Zero cost reproduces its selected graphical markers, and terminal sensitivity is recorded. BEGV's Newton tolerances, source grid, time refinement, and graphical extraction uncertainty are now declared in the two-bond benchmark; its Monte Carlo PnL figures remain outside that benchmark.
 - Resolve BC2026's missing volatility, unit normalization, grid/time step, and stationary-policy interpretation.
 - Locate a complete generator for N2026's larger synthetic universe, or document an independently specified small reconstruction.
 - Establish numerical and statistical accuracy through pilot experiments.
@@ -36,4 +36,4 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Next capability
 
-Extend the reference and approximation to a small two-bond covariance benchmark. Check the zero-correlation/separable reduction, cross-inventory quote effects, and BEGV2021 Section 6 source parameters. Declare nonlinear/reference solver tolerances and separate source-unit reproduction from the common synthetic study.
+Implement the BC2026 raw, size-weighted hit-ratio target and its scalar dual solve on the core single-bond model. Verify zero target-strength reduction and direct quote-space optimization. Resolve or explicitly declare the source's volatility normalization, inventory/time discretization, and stationary-policy interpretation before claiming a source-figure match.

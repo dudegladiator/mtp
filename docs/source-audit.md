@@ -1,6 +1,6 @@
 # Source-to-result audit
 
-The collected PDF versions and SHA-256 checksums in [the manifest](../papers/manifest.json) identify the source bytes. Page numbers below refer to the printed pages. This audit selects implementable targets and records inputs still needed before an exact numerical-match claim. G2017 Figures 8 and 9 now have a graphical comparison with a declared terminal-cost assumption. Other source-figure targets remain pending.
+The collected PDF versions and SHA-256 checksums in [the manifest](../papers/manifest.json) identify the source bytes. Page numbers below refer to the printed pages. This audit selects implementable targets and records inputs still needed before an exact numerical-match claim. G2017 Figures 8 and 9 have a graphical comparison with a declared terminal-cost assumption. Selected BEGV Figure 8 to 11 markers are compared on its published grid. The other source-figure targets remain pending.
 
 ## G2017: inventory-control foundation
 
@@ -23,9 +23,9 @@ This target uses exponential execution intensities. The logistic model is a shar
 | Price and risk | Section 6.1, pp. 25 and 26: initial prices 100 euros, drifts $(0.1,-0.1)$ euros/day, volatilities $(1.2,0.6)$ euros/square-root day, correlation 0.5, covariance $\left(\begin{smallmatrix}1.44&0.36\\0.36&0.36\end{smallmatrix}\right)$, $\gamma=8\times10^{-6}$ per euro, horizon 7 days, one tier, no transaction costs. |
 | Requests | Logistic opportunity rate 30/day per side and asset, intercept 0.7, slope 30/euro. Section 6.2 discretizes Gamma-distributed sizes into $(6250,12500,18750,25000)$ asset units with probabilities $(0.534,0.350,0.097,0.019)$. |
 | Numerical method | Section 6.2: inventory limits $(75000,300000)$, grid $101\times25\times97$ for time and the two inventories, monotone implicit Euler. Equation (22) gives $\theta(T,q)=0$. Enforce model inventory admissibility. |
-| Reference and status | Figure ordinates are graphical. Preserve published units and rounded size probabilities. Declare nonlinear solver tolerances in the implementation notes, then refine the reference grid. |
+| Reference and status | [The two-bond benchmark](two-bond-benchmark.md) preserves the published units and rounded size probabilities. Implicit Euler uses damped sparse Newton with relative/absolute residual tolerances $10^{-10}/10^{-8}$ and at most 30 updates. The source's 100 time steps are refined to 200 and 400. Twenty-four selected size-12500 circle centers from Figures 8 to 11 have checksum-pinned extraction data and graphical uncertainty. This does not reproduce all published ordinates or the Monte Carlo PnL figures. |
 
-The collected arXiv revision is from 2022, while the journal citation year is 2021. The [single-bond quadratic study](quadratic-approximation.md) implements the Section 3 method in a declared synthetic scenario, with zero terminal cost and explicit boundary limitations. The Section 6 two-asset figure reproduction remains pending.
+The collected arXiv revision is from 2022, while the journal citation year is 2021. The [single-bond quadratic study](quadratic-approximation.md) implements the Section 3 method in a declared synthetic scenario, with zero terminal cost and explicit boundary limitations. The [two-bond study](two-bond-benchmark.md) adds the matrix extension and selected Section 6 graphical comparisons, with the source and synthetic scenarios kept separate.
 
 ## BC2026: raw service target
 

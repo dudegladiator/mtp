@@ -1,0 +1,267 @@
+{
+  "source_pdf": "../../papers/bergault-et-al-2022-closed-form-approximations-v5.pdf",
+  "sha256": "db121561778a409ffeceb9fb56ca13b61d69a61c7f1c09e512025e552ab0e6eb",
+  "markers": "quote-markers.csv",
+  "markers_sha256": "dfb38933ee2492e63bca6403ebecb7df4cd52a7e9f3b357e88f8fc96534bd5b0",
+  "method": "Centers of eight-Bezier circular vector paths (size 12500): black numerical-reference circles and gray approximation circles. Affine calibration from actual tick-line positions and labelled values. Selected three interior inventories per panel; all requests admissible.",
+  "uncertainty_reason": "1.5 PDF points conservatively covers circle half-height, tick calibration, and graphical reading. It is graphical uncertainty, not a solver bound or source-parameter uncertainty.",
+  "configuration": {
+    "market": {
+      "assets": [
+        {
+          "sizes": [
+            {
+              "size": 6250,
+              "rate_per_side": 16.02,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 12500,
+              "rate_per_side": 10.5,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 18750,
+              "rate_per_side": 2.91,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 25000,
+              "rate_per_side": 0.57,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            }
+          ],
+          "flows": [
+            {
+              "name": "standard",
+              "probability": 1,
+              "cost_per_unit": 0
+            }
+          ],
+          "horizon": 7,
+          "initial_price": 100,
+          "drift": 0.1,
+          "volatility": 1.2
+        },
+        {
+          "sizes": [
+            {
+              "size": 6250,
+              "rate_per_side": 16.02,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 12500,
+              "rate_per_side": 10.5,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 18750,
+              "rate_per_side": 2.91,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            },
+            {
+              "size": 25000,
+              "rate_per_side": 0.57,
+              "fill_model": {
+                "alpha": 0.7,
+                "beta": 30
+              }
+            }
+          ],
+          "flows": [
+            {
+              "name": "standard",
+              "probability": 1,
+              "cost_per_unit": 0
+            }
+          ],
+          "horizon": 7,
+          "initial_price": 100,
+          "drift": -0.1,
+          "volatility": 0.6
+        }
+      ],
+      "correlation": 0.5
+    },
+    "control": {
+      "inventory_limits": [
+        75000,
+        300000
+      ],
+      "inventory_steps": [
+        6250,
+        6250
+      ],
+      "risk_aversion": 8e-06,
+      "time_steps": 100
+    }
+  },
+  "calibrations": [
+    {
+      "figure": 8,
+      "pdf_page": 31,
+      "x_tick_points": [
+        128.26919555664062,
+        172.06915283203125,
+        215.86911010742188,
+        259.6690673828125,
+        303.4690246582031,
+        347.2689514160156,
+        391.0689392089844,
+        434.8688659667969,
+        478.6688232421875
+      ],
+      "x_range": [
+        -80000,
+        80000
+      ],
+      "y_tick_points": [
+        162.5011444091797,
+        193.13958740234375,
+        223.77804565429688,
+        254.41647338867188,
+        285.054931640625,
+        315.6933898925781
+      ],
+      "y_tick_values": [
+        0.2,
+        0.15,
+        0.1,
+        0.05,
+        0,
+        -0.05
+      ],
+      "uncertainty_pdf_points": 1.5
+    },
+    {
+      "figure": 9,
+      "pdf_page": 31,
+      "x_tick_points": [
+        139.21917724609375,
+        193.96914672851562,
+        248.71908569335938,
+        303.4690246582031,
+        358.2189636230469,
+        412.9689025878906,
+        467.7188415527344
+      ],
+      "x_range": [
+        -300000,
+        300000
+      ],
+      "y_tick_points": [
+        466.4139404296875,
+        498.6321105957031,
+        530.850341796875,
+        563.0684814453125,
+        595.2867431640625,
+        627.5049438476562
+      ],
+      "y_tick_values": [
+        0.2,
+        0.15,
+        0.1,
+        0.05,
+        0,
+        -0.05
+      ],
+      "uncertainty_pdf_points": 1.5
+    },
+    {
+      "figure": 10,
+      "pdf_page": 32,
+      "x_tick_points": [
+        128.26919555664062,
+        172.06915283203125,
+        215.86911010742188,
+        259.6690673828125,
+        303.4690246582031,
+        347.2689514160156,
+        391.0689392089844,
+        434.8688659667969,
+        478.6688232421875
+      ],
+      "x_range": [
+        -80000,
+        80000
+      ],
+      "y_tick_points": [
+        172.60369873046875,
+        212.74868774414062,
+        252.8936767578125,
+        293.0386657714844,
+        333.18365478515625
+      ],
+      "y_tick_values": [
+        0.14,
+        0.12,
+        0.1,
+        0.08,
+        0.06
+      ],
+      "uncertainty_pdf_points": 1.5
+    },
+    {
+      "figure": 11,
+      "pdf_page": 32,
+      "x_tick_points": [
+        139.21917724609375,
+        193.96914672851562,
+        248.71908569335938,
+        303.4690246582031,
+        358.2189636230469,
+        412.9689025878906,
+        467.7188415527344
+      ],
+      "x_range": [
+        -300000,
+        300000
+      ],
+      "y_tick_points": [
+        453.04583740234375,
+        475.9519958496094,
+        498.858154296875,
+        521.7642822265625,
+        544.6704711914062,
+        567.5765991210938,
+        590.4827880859375,
+        613.388916015625,
+        636.2950439453125
+      ],
+      "y_tick_values": [
+        0.7,
+        0.6,
+        0.5,
+        0.4,
+        0.3,
+        0.2,
+        0.1,
+        0,
+        -0.1
+      ],
+      "uncertainty_pdf_points": 1.5
+    }
+  ]
+}

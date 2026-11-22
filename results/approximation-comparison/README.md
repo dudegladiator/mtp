@@ -32,8 +32,8 @@ The baseline numerical initial value is 28.932662 and the proxy value is 29.4971
 
 | Saved baseline measurement | Numerical reference | Quadratic approximation |
 | --- | --- | --- |
-| Median solve time (seconds) | 0.502849 | 0.002340 |
-| Median 128-query batch (seconds) | 0.005329 | 0.004208 |
+| Median solve time (seconds) | 0.493127 | 0.002156 |
+| Median 128-query batch (seconds) | 0.004428 | 0.004408 |
 | Stored value/coefficient array bytes | 1555848 | 57624 |
 
 Timing uses one warm-up and seven repetitions on the recorded platform. These observed durations are not performance guarantees. The coefficient solve and per-quote batch are measured separately. Stored arrays have 81 inventory values versus three coefficients at each of 2401 time points; array bytes are not process memory. The full query list, measurement range, source fingerprint, and machine information are in `timings.json`.
@@ -50,7 +50,7 @@ Timing uses one warm-up and seven repetitions on the recorded platform. These ob
 | `simulation.png` | One baseline shared-tape price, quote, inventory, cash, and PnL replay |
 | `timings.json` | Intentionally variable duration measurements and their protocol |
 
-The nine research outputs are deterministic in the locked environment. `timings.json` changes when measurements are repeated. The source two-bond approximation figures remain pending.
+The nine research outputs are deterministic in the locked environment. `timings.json` changes when measurements are repeated. The [two-bond benchmark](../begv-two-bond/README.md) compares selected source approximation markers separately.
 
 ![Value and quote comparison](comparison.png)
 
