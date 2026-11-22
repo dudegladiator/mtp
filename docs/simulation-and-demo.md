@@ -14,7 +14,7 @@ G2017 introduces the selected inventory-penalty control formulation. BEGV2021 de
 
 ## Synthetic event engine
 
-Generate an opportunity tape independently of the policy, with timestamps, sides, sizes, flow labels, reference-price innovations, and uniform fill draws. Draw Poisson inter-arrival times and price increments with the correct elapsed-time variance. Pass the current observable state to a quoting policy; accept a fill when its saved uniform draw is below that policy's fill probability.
+Generate an opportunity tape independently of the policy, with timestamps, sides, sizes, flow labels, reference-price innovations, and uniform fill draws. The implemented generator samples a Poisson count and ordered uniform times, an exact construction of the Poisson opportunity process. Price increments use the correct elapsed-time variance through the terminal horizon. Pass the current observable state to a quoting policy. Accept an admissible fill when its saved uniform draw is below that policy's fill probability. See the [implemented simulator](rfq-simulation.md).
 
 Reuse the same opportunity tape, price process, and uniforms across policies within a paired experiment. Repeat with independent path seeds to measure uncertainty. A single replay is an illustration; research conclusions use batches of paths and deterministic forward-law checks where tractable.
 
@@ -70,7 +70,7 @@ Introduce directories when the implemented functionality needs them.
 | `src/mtp/` | Model definitions, policies, solvers, event engine, accounting, and metrics. |
 | `tests/` | Meaningful mathematical, solver, and accounting checks. |
 | `configs/` | Small demo, paper reproductions, and research experiment configurations. |
-| `experiments/` | Command-line experiment entry points sharing the core implementation. |
+| `src/mtp/cli/` | Command-line exports and scenario comparisons sharing the core implementation. |
 | `results/` | Small reviewable summaries, figures, and run metadata; large raw tapes have an explicit export location. |
 | `app.py` | Streamlit entry point consuming the shared implementation. |
 | `docs/` | Derivations, reproduction ledger, verification evidence, and report. |

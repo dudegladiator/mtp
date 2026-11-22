@@ -1,0 +1,32 @@
+{
+  "scenario": "single-bond-synthetic",
+  "seed": 2026,
+  "units": {
+    "time": "day",
+    "quantity": "asset units",
+    "price": "currency per asset unit",
+    "cash": "currency"
+  },
+  "market": {
+    "horizon": 1.0,
+    "initial_price": 100.0,
+    "drift": 0.0,
+    "volatility": 1.0,
+    "sizes": [
+      {"size": 1, "rate_per_side": 50, "fill_model": {"alpha": 2.0, "beta": 2.0}},
+      {"size": 5, "rate_per_side": 20, "fill_model": {"alpha": 1.5, "beta": 1.5}},
+      {"size": 20, "rate_per_side": 5, "fill_model": {"alpha": 1.0, "beta": 1.0}}
+    ],
+    "flows": [
+      {"name": "standard", "probability": 0.7, "cost_per_unit": 0.0},
+      {"name": "costly", "probability": 0.3, "cost_per_unit": 0.02}
+    ]
+  },
+  "dealer": {
+    "inventory_limit": 40,
+    "initial_inventory": 0,
+    "initial_cash": 10000,
+    "terminal_cost_per_unit": 0.01
+  },
+  "fixed_offset": 0.5
+}

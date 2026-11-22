@@ -10,8 +10,10 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Simulation and demonstration design](docs/simulation-and-demo.md) specifies the model, experiments, Streamlit presentation, and verification approach.
 - [Model contract](docs/model-contract.md) fixes notation, units, dealer sides, and accounting.
 - [Static quote mathematics](docs/static-quoting.md) derives and verifies the static quote optimum.
+- [RFQ simulation](docs/rfq-simulation.md) explains the event engine, accounting, baseline policies, and reproducible run commands.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
+- [Simulation verification](docs/reviews/rfq-simulation.md) records the test-first implementation and replay checks.
 - [Research papers](papers/README.md) contains the reading order, version-pinned PDFs, and reproduction targets.
 - [Progress](docs/progress.md) records the accepted work and the next review.
 
@@ -21,14 +23,26 @@ The end result is a reproducible research system that runs the selected paper mo
 
 The implementation uses Python, NumPy, SciPy, Matplotlib, pytest, and Ruff. The dependency versions and artifact hashes are pinned in `uv.lock`. Additional packages will be introduced when their implementation milestone needs them.
 
-Model calculations live in `src/mtp/quotes.py`. Command-line entry points live in `src/mtp/cli/`, and tests follow the responsibilities they verify. New components are added as their functionality is implemented.
+Model calculations live in `src/mtp/quotes.py`. Request generation, accounting, quote policies, and replay have separate modules under `src/mtp/`. Command-line entry points live in `src/mtp/cli/`, and tests follow the responsibilities they verify.
 
-## Run the static quote export
+## Run the RFQ simulation
 
 Install Python 3.12 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run from the repository root:
 
 ```bash
 uv sync --locked
+uv run --locked python -m mtp.cli.simulate
+```
+
+This runs both baseline policies on the same seeded opportunities and exports [their ledgers, summary, and plot](results/single-bond/README.md). The supplied configuration declares its generic units and synthetic parameters. To change the seed:
+
+```bash
+uv run --locked python -m mtp.cli.simulate --seed 42 --output-dir /tmp/mtp-rfq-example
+```
+
+## Verification and static quote example
+
+```bash
 uv run --locked pytest -q
 uv run --locked ruff check src tests
 uv run --locked ruff format --check src tests
@@ -49,4 +63,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The foundations include the model contract, four-paper source audit, static logistic quote optimizer, and reproducible exports. The RFQ event engine, dynamic policies, numerical reproductions, comparison study, and final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, two baseline policies, reconciled ledgers, and reproducible exports. Inventory-aware control, published numerical reproductions, the statistical comparison study, and the final application remain to be implemented. Empirical validation would require suitable data.

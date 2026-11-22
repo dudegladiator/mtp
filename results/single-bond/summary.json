@@ -1,0 +1,100 @@
+{
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "policies": {
+    "fixed_spread": {
+      "by_flow": {
+        "costly": {
+          "event_hit_ratio": 0.05555555555555555,
+          "filled_volume": 11,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 54,
+          "requested_volume": 156,
+          "size_weighted_hit_ratio": 0.07051282051282051
+        },
+        "standard": {
+          "event_hit_ratio": 0.043478260869565216,
+          "filled_volume": 12,
+          "fills": 4,
+          "inventory_blocked": 0,
+          "opportunities": 92,
+          "requested_volume": 274,
+          "size_weighted_hit_ratio": 0.043795620437956206
+        }
+      },
+      "event_hit_ratio": 0.04794520547945205,
+      "filled_volume": 23,
+      "fills": 7,
+      "final_cash": 9905.956069017671,
+      "final_inventory": 1,
+      "flow_cost": 0.22000000000000003,
+      "inventory_blocked": 0,
+      "inventory_exposure": 18.90790866936546,
+      "opportunities": 146,
+      "pnl": 6.39301267081486,
+      "pnl_reconciliation_error": -7.087663789206999e-13,
+      "price_pnl": -4.876987329184431,
+      "requested_volume": 430,
+      "size_weighted_hit_ratio": 0.053488372093023255,
+      "spread_revenue": 11.5,
+      "terminal_cost": 0.01,
+      "terminal_marked_wealth": 10006.403012670815
+    },
+    "static_quote": {
+      "by_flow": {
+        "costly": {
+          "event_hit_ratio": 0.05555555555555555,
+          "filled_volume": 11,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 54,
+          "requested_volume": 156,
+          "size_weighted_hit_ratio": 0.07051282051282051
+        },
+        "standard": {
+          "event_hit_ratio": 0.03260869565217391,
+          "filled_volume": 7,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 92,
+          "requested_volume": 274,
+          "size_weighted_hit_ratio": 0.025547445255474453
+        }
+      },
+      "event_hit_ratio": 0.0410958904109589,
+      "filled_volume": 18,
+      "fills": 6,
+      "final_cash": 10410.148766591568,
+      "final_inventory": -4,
+      "flow_cost": 0.22000000000000003,
+      "inventory_blocked": 0,
+      "inventory_exposure": 13.085414845482966,
+      "opportunities": 146,
+      "pnl": 8.320991978992389,
+      "pnl_reconciliation_error": -2.6290081223123707e-12,
+      "price_pnl": -3.7509478916213084,
+      "requested_volume": 430,
+      "size_weighted_hit_ratio": 0.04186046511627907,
+      "spread_revenue": 12.331939870616326,
+      "terminal_cost": 0.04,
+      "terminal_marked_wealth": 10008.360991978992
+    }
+  },
+  "scenario": "single-bond-synthetic",
+  "scope": "Independently specified synthetic RFQ scenario",
+  "seed": 2026,
+  "source_sha256": "70d9c705fb59cc6343d8bf32684a2b5b8f2bec68a9091d58a80d5a3420ae0c6e",
+  "tape_sha256": "f144a3880f482833ec16bc0b78a765750d4b6ea8135f7db966977b4833c4713b",
+  "terminal_price": 100.44694365314415,
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}
