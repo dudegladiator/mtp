@@ -1,0 +1,5 @@
+{
+  "inventory_step": 1,
+  "risk_aversion": 0.1,
+  "time_steps": 600
+}

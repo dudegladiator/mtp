@@ -1,6 +1,6 @@
 # Source-to-result audit
 
-The collected PDF versions and SHA-256 checksums in [the manifest](../papers/manifest.json) identify the source bytes. Page numbers below refer to the printed pages. This audit selects implementable targets and records inputs still needed before an exact numerical-match claim. Published numerical-figure reproduction is pending.
+The collected PDF versions and SHA-256 checksums in [the manifest](../papers/manifest.json) identify the source bytes. Page numbers below refer to the printed pages. This audit selects implementable targets and records inputs still needed before an exact numerical-match claim. G2017 Figures 8 and 9 now have a graphical comparison with a declared terminal-cost assumption. Other source-figure targets remain pending.
 
 ## G2017: inventory-control foundation
 
@@ -11,7 +11,7 @@ The collected PDF versions and SHA-256 checksums in [the manifest](../papers/man
 | Published inputs | Section 6, p. 31: IG volatility $5.83\times10^{-6}$ dollars per square-root second, exponential fill intensity $Ae^{-k\delta}$, $A=9.10\times10^{-4}$ per second, $k=1.79\times10^4$ per dollar, request size 50 million dollars face, $\gamma=6\times10^{-5}$ per dollar, $Q/\Delta=4$, $T=7200$ seconds. |
 | Normalization | Price is upfront value per one dollar face. Retain seconds, face inventory, and upfront-price offsets in this scenario. Standard CDS spread quotes require an additional pricing conversion. |
 | Boundary and scheme | Hard inventory limits from the model. Section 6 describes an implicit scheme with Newton iteration. Time step, Newton tolerances, and numerical ordinate data are unavailable in the collected text. |
-| Reference and status | Digitized Model B markers can provide approximate visual reference values. A zero terminal cost needs explicit confirmation or declaration before reproduction. Grid/time refinement must precede comparison. |
+| Reference and status | Sixteen Model B circle centers were extracted from the version-pinned PDF. The published-parameter reconstruction declares zero terminal cost and agrees within graphical uncertainty; tightened integration and terminal sensitivity are recorded in [baseline validation](baseline-validation.md). The author's exact terminal convention remains unconfirmed. |
 
 This target uses exponential execution intensities. The logistic model is a shared RFQ building block for subsequent papers.
 

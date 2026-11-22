@@ -1,0 +1,25 @@
+{
+  "source_pdf": "papers/gueant-2017-optimal-market-making.pdf",
+  "sha256": "fb61c0cbb5532f35b47aa3aac119e8feaadf9d5926d62619f50a2a7a87cf079e",
+  "method": "Centers of unique four-Bezier circular vector paths; axes calibrated from PDF plot borders and displayed tick endpoints; Model B circles identified by figure captions.",
+  "x_left": 203.42636108398438,
+  "x_right": 404.48846435546875,
+  "bid_x_range": [
+    -4,
+    3
+  ],
+  "ask_x_range": [
+    -3,
+    4
+  ],
+  "y_range": [
+    -0.0002,
+    0.0003
+  ],
+  "bid_y_top": 426.852294921875,
+  "bid_y_bottom": 578.472900390625,
+  "ask_y_top": 95.27532196044922,
+  "ask_y_bottom": 246.89593505859375,
+  "uncertainty": 4.5e-06,
+  "uncertainty_reason": "Conservative half-marker-height tolerance, approximately 1.32 PDF points in a 151.62-point plot spanning 0.0005 price units; covers graphical extraction, not unknown model inputs."
+}
