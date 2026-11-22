@@ -164,7 +164,7 @@
   "scenario": "inventory-control-synthetic",
   "scope": "Independently specified synthetic RFQ scenario",
   "seed": 2026,
-  "source_sha256": "fe0eb7f68a8b2aa184bb56f2935eaf87d84ea81eb64d048a83a2d02d9b287150",
+  "source_sha256": "77449237f666d41f4e3488860f87ef05e7eec4225b0e59ab2bd489b17b7dadf1",
   "tape_sha256": "58ac549dffa0c4ad6dfbee021cf5b6e5af18a21f7f8b4d188cfbd10b3907b2e1",
   "terminal_price": 100.44694365314415,
   "units": {

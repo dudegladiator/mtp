@@ -149,6 +149,15 @@ def test_quote_and_hamiltonian_support_inventory_grid_arrays():
     assert model.hamiltonian(0) == 1
 
 
+@pytest.mark.parametrize("slope", [-1e3, -1e12, -1e20])
+def test_large_negative_slope_avoids_cancellation_in_the_optimal_quote(slope):
+    model = LogisticQuoteModel(0, 1)
+    offset = model.optimal_offset(slope)
+    omega = model.hamiltonian(slope)
+    assert offset == pytest.approx(-math.log(omega), abs=1e-12)
+    assert (offset - slope) * model.fill_probability(offset) == pytest.approx(omega, rel=1e-13)
+
+
 @pytest.mark.parametrize("slope", [math.nan, math.inf, -math.inf])
 def test_quote_and_hamiltonian_reject_nonfinite_value_slopes(slope):
     model = LogisticQuoteModel(0, 1)

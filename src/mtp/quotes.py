@@ -45,8 +45,14 @@ class LogisticQuoteModel:
 
     def optimal_offset(self, value_slope: ArrayLike = 0.0):
         """Maximize f(delta) * (delta - value_slope), per requested unit."""
+        omega = self._omega(value_slope)
         with np.errstate(over="ignore", invalid="ignore"):
-            offset = np.asarray(value_slope) + (1.0 + self._omega(value_slope)) / self.beta
+            # alpha + beta*delta = -log(omega) avoids cancellation for large omega.
+            offset = np.where(
+                omega > 1,
+                (-self.alpha - np.log(np.maximum(omega, 1.0))) / self.beta,
+                np.asarray(value_slope) + (1.0 + omega) / self.beta,
+            )
         if not np.all(np.isfinite(offset)):
             raise ValueError("optimal offset is outside the representable float range")
         return float(offset) if offset.ndim == 0 else offset

@@ -33,7 +33,7 @@ uv run --locked python -m mtp.cli.solve_inventory
 uv run --locked python -m mtp.cli.simulate
 ```
 
-Results: **142 tests passed**, Ruff checks passed, all 23 Python files were formatted, and both wheel and source distribution built. The wheel was unpacked into a separate directory and the full control command run from `/tmp`, with explicit scenario/control paths and the locked runtime dependencies. Its 11 generated files matched the repository command byte for byte. This verifies packaged imports and execution; it is not a clean-machine dependency installation.
+Results: **145 tests passed** after the full PR review, Ruff checks passed, all 23 Python files were formatted, and both wheel and source distribution built. The wheel was unpacked into a separate directory and the full control command run from `/tmp`, with explicit scenario/control paths and the locked runtime dependencies. Its 11 generated files matched the repository command byte for byte. This verifies packaged imports and execution; it is not a clean-machine dependency installation.
 
 All four paper PDF hashes match `papers/manifest.json`. The original two-policy scenario retains its numerical results; its summary gains zero-risk objective fields and the current package fingerprint. Both control figures were visually inspected.
 
@@ -69,3 +69,27 @@ On the saved common tape, inventory control reduces integrated squared inventory
 - Implement the exponential execution intensity needed for G2017's selected figures and resolve the source-specific terminal-cost choice.
 - Keep solver accuracy, capacity sensitivity, statistical uncertainty, and source-reproduction discrepancies distinct.
 - Add approximation and service-target methods before integrating the final Streamlit demonstration.
+
+## Full PR review before merge
+
+Reviewed all production changes against PR #4's base, the derivation, test assertions, package conventions, and exported results. The two existing CLI workflows retain their configuration and accounting contracts. There are no network calls, credentials, shared mutable caches, or new permissions in the implementation. Export validation runs before files are written; filesystem failures during the write phase are not transactional.
+
+| Finding | Severity | Evidence and resolution |
+| --- | --- | --- |
+| Large negative slopes lose quote precision | Medium | With alpha 0, beta 1, and slope -1e20, the old sum returned offset 0 and achieved only half the Hamiltonian. Added failing regression tests and evaluated the equivalent identity delta = (-alpha - log(omega))/beta when omega > 1. All three large-slope cases now agree with the Hamiltonian. |
+
+| Layer | Files | What the tests actually exercise |
+| --- | --- | --- |
+| Mathematics | `test_quotes.py`, `test_inventory_control.py` | Independent scalar objectives, analytic solution, independent ODE assembly, rate/size/cost factors, boundaries, refinement, lattice alignment, and ownership |
+| Replay | `test_accounting.py`, `test_events.py`, `test_policies.py`, `test_simulation.py` | Dealer sides, seeded randomness, no future information, matching quote models, cash/PnL attribution, and risk objective |
+| Exports | `test_reporting.py`, `cli/test_simulate.py`, `cli/test_solve_inventory.py` | Three plotted policies, complete output contents, provenance, repeatability, and invalid inputs preserving files |
+
+| Repository convention | Result | Evidence |
+| --- | --- | --- |
+| Domain-based modules and tests | Pass | Control, quotes, replay, reporting, and scenario loading have responsibility-based names |
+| Model code separate from entry points | Pass | HJB and quote formulas are in `src/mtp/`; CLIs orchestrate exports |
+| Small changes and existing style | Pass | Review fix changes the quote expression and adds one parametrized regression |
+| Sources, reproducibility, and progress | Pass | Derivation, configurations, hashes, refinement, saved outputs, and next validation are documented |
+| Verification before merge | Pass | Fresh 145-test suite and Ruff checks pass after the correction |
+
+No further blocking correctness, architecture, test-quality, convention, or security findings were confirmed. Remaining expected-value and published-figure validation is tracked as the next research capability, not claimed by this PR.
