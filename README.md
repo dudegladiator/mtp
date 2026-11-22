@@ -11,9 +11,11 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Model contract](docs/model-contract.md) fixes notation, units, dealer sides, and accounting.
 - [Static quote mathematics](docs/static-quoting.md) derives and verifies the static quote optimum.
 - [RFQ simulation](docs/rfq-simulation.md) explains the event engine, accounting, baseline policies, and reproducible run commands.
+- [Inventory control](docs/inventory-control.md) derives the finite-inventory HJB, quote extraction, and time-refinement checks.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
 - [Simulation verification](docs/reviews/rfq-simulation.md) records the test-first implementation and replay checks.
+- [Control verification](docs/reviews/inventory-control.md) records analytic, numerical, boundary, and integration checks.
 - [Research papers](papers/README.md) contains the reading order, version-pinned PDFs, and reproduction targets.
 - [Progress](docs/progress.md) records the accepted work and the next review.
 
@@ -42,6 +44,14 @@ uv run --locked python -m mtp.cli.simulate --seed 42 --output-dir /tmp/mtp-rfq-e
 
 ## Verification and static quote example
 
+To solve inventory control and compare all three policies on a shared tape:
+
+```bash
+uv run --locked python -m mtp.cli.solve_inventory
+```
+
+This exports [value tables, quote curves, refinement results, and replay ledgers](results/inventory-control/README.md). Its synthetic configuration isolates inventory risk with zero flow costs. The HJB module is independent of replay, and both command-line workflows share scenario loading and reporting.
+
 ```bash
 uv run --locked pytest -q
 uv run --locked ruff check src tests
@@ -63,4 +73,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, two baseline policies, reconciled ledgers, and reproducible exports. Inventory-aware control, published numerical reproductions, the statistical comparison study, and the final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Published numerical reproductions, forward-law validation, the statistical comparison study, and the final application remain to be implemented. Empirical validation would require suitable data.

@@ -3,9 +3,11 @@ from dataclasses import replace
 import pytest
 
 from mtp.accounting import DealerState
-from mtp.events import RFQ
-from mtp.policies import FixedSpread, QuoteContext, static_quote
+from mtp.events import RFQ, Flow, MarketConfig, SizeBucket, generate_tape
+from mtp.inventory_control import ControlConfig, solve_inventory
+from mtp.policies import FixedSpread, InventoryPolicy, QuoteContext, static_quote
 from mtp.quotes import LogisticQuoteModel
+from mtp.simulation import DealerConfig, run_simulation
 
 
 def context():
@@ -38,3 +40,16 @@ def test_policy_context_contains_no_execution_draw_or_future_prices():
 def test_fixed_spread_rejects_nonfinite_offsets():
     with pytest.raises(ValueError):
         FixedSpread(float("nan"))
+
+
+def test_inventory_policy_uses_only_current_information_and_reconciles_replay():
+    market = MarketConfig((SizeBucket(5, 4, LogisticQuoteModel(-2, 1)),), (Flow("standard", 1),))
+    solution = solve_inventory(market, ControlConfig(20, inventory_step=5))
+    policy = InventoryPolicy(solution)
+    assert policy(context()) == solution.quote(0.5, 0, "bid", 5, "standard")
+    result = run_simulation(generate_tape(market, 42), policy, DealerConfig(20))
+    assert result.summary()["pnl_reconciliation_error"] == pytest.approx(0, abs=1e-10)
+    with pytest.raises(ValueError, match="horizon"):
+        policy(replace(context(), horizon=2))
+    with pytest.raises(ValueError, match="fill model"):
+        policy(replace(context(), fill_model=LogisticQuoteModel(1, 1)))

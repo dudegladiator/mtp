@@ -1,0 +1,176 @@
+{
+  "control": {
+    "inventory_limit": 40,
+    "inventory_step": 1,
+    "risk_aversion": 0.1,
+    "terminal_cost_per_unit": 0.01,
+    "time_steps": 600
+  },
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "initial_value": 28.832629864525163,
+  "policies": {
+    "fixed_spread": {
+      "by_flow": {
+        "flow_a": {
+          "event_hit_ratio": 0.043478260869565216,
+          "filled_volume": 12,
+          "fills": 4,
+          "inventory_blocked": 0,
+          "opportunities": 92,
+          "requested_volume": 274,
+          "size_weighted_hit_ratio": 0.043795620437956206
+        },
+        "flow_b": {
+          "event_hit_ratio": 0.05555555555555555,
+          "filled_volume": 11,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 54,
+          "requested_volume": 156,
+          "size_weighted_hit_ratio": 0.07051282051282051
+        }
+      },
+      "event_hit_ratio": 0.04794520547945205,
+      "filled_volume": 23,
+      "fills": 7,
+      "final_cash": 9906.176069017672,
+      "final_inventory": 1,
+      "flow_cost": 0.0,
+      "inventory_blocked": 0,
+      "inventory_exposure": 18.90790866936546,
+      "inventory_risk_cost": 0.9453954334682731,
+      "objective": 5.667617237347751,
+      "opportunities": 146,
+      "pnl": 6.613012670816024,
+      "pnl_reconciliation_error": 4.547473508864641e-13,
+      "price_pnl": -4.876987329184431,
+      "requested_volume": 430,
+      "size_weighted_hit_ratio": 0.053488372093023255,
+      "spread_revenue": 11.5,
+      "terminal_cost": 0.01,
+      "terminal_marked_wealth": 10006.623012670816
+    },
+    "inventory_control": {
+      "by_flow": {
+        "flow_a": {
+          "event_hit_ratio": 0.010869565217391304,
+          "filled_volume": 5,
+          "fills": 1,
+          "inventory_blocked": 0,
+          "opportunities": 92,
+          "requested_volume": 274,
+          "size_weighted_hit_ratio": 0.01824817518248175
+        },
+        "flow_b": {
+          "event_hit_ratio": 0.05555555555555555,
+          "filled_volume": 11,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 54,
+          "requested_volume": 156,
+          "size_weighted_hit_ratio": 0.07051282051282051
+        }
+      },
+      "event_hit_ratio": 0.0273972602739726,
+      "filled_volume": 16,
+      "fills": 4,
+      "final_cash": 10409.90391199493,
+      "final_inventory": -4,
+      "flow_cost": 0.0,
+      "inventory_blocked": 0,
+      "inventory_exposure": 9.84006094256752,
+      "inventory_risk_cost": 0.49200304712837606,
+      "objective": 7.584134335225906,
+      "opportunities": 146,
+      "pnl": 8.076137382354283,
+      "pnl_reconciliation_error": 3.7836400679225335e-13,
+      "price_pnl": -3.394363415912366,
+      "requested_volume": 430,
+      "size_weighted_hit_ratio": 0.037209302325581395,
+      "spread_revenue": 11.51050079826627,
+      "terminal_cost": 0.04,
+      "terminal_marked_wealth": 10008.116137382354
+    },
+    "static_quote": {
+      "by_flow": {
+        "flow_a": {
+          "event_hit_ratio": 0.03260869565217391,
+          "filled_volume": 7,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 92,
+          "requested_volume": 274,
+          "size_weighted_hit_ratio": 0.025547445255474453
+        },
+        "flow_b": {
+          "event_hit_ratio": 0.05555555555555555,
+          "filled_volume": 11,
+          "fills": 3,
+          "inventory_blocked": 0,
+          "opportunities": 54,
+          "requested_volume": 156,
+          "size_weighted_hit_ratio": 0.07051282051282051
+        }
+      },
+      "event_hit_ratio": 0.0410958904109589,
+      "filled_volume": 18,
+      "fills": 6,
+      "final_cash": 10410.36876659157,
+      "final_inventory": -4,
+      "flow_cost": 0.0,
+      "inventory_blocked": 0,
+      "inventory_exposure": 13.085414845482966,
+      "inventory_risk_cost": 0.6542707422741483,
+      "objective": 7.886721236719405,
+      "opportunities": 146,
+      "pnl": 8.540991978993553,
+      "pnl_reconciliation_error": -1.4654943925052066e-12,
+      "price_pnl": -3.7509478916213084,
+      "requested_volume": 430,
+      "size_weighted_hit_ratio": 0.04186046511627907,
+      "spread_revenue": 12.331939870616326,
+      "terminal_cost": 0.04,
+      "terminal_marked_wealth": 10008.580991978994
+    }
+  },
+  "refinement": [
+    {
+      "dt_total_rate": 0.25,
+      "initial_value": 28.832629864525163,
+      "max_initial_quote_change": null,
+      "max_value_change": null,
+      "time_steps": 600
+    },
+    {
+      "dt_total_rate": 0.125,
+      "initial_value": 28.83057116710482,
+      "max_initial_quote_change": 0.00027278942466635314,
+      "max_value_change": 0.012703666433257155,
+      "time_steps": 1200
+    },
+    {
+      "dt_total_rate": 0.0625,
+      "initial_value": 28.829543218989155,
+      "max_initial_quote_change": 0.00013676529989092856,
+      "max_value_change": 0.0063456731349909035,
+      "time_steps": 2400
+    }
+  ],
+  "scenario": "inventory-control-synthetic",
+  "scope": "Independently specified synthetic RFQ scenario",
+  "seed": 2026,
+  "source_sha256": "77449237f666d41f4e3488860f87ef05e7eec4225b0e59ab2bd489b17b7dadf1",
+  "tape_sha256": "58ac549dffa0c4ad6dfbee021cf5b6e5af18a21f7f8b4d188cfbd10b3907b2e1",
+  "terminal_price": 100.44694365314415,
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}

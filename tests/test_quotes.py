@@ -115,3 +115,53 @@ def test_price_unit_conversion_preserves_probabilities_and_optimal_prices():
 def test_optimal_offset_rejects_an_unrepresentable_float_result():
     with pytest.raises(ValueError, match="representable"):
         LogisticQuoteModel(alpha=0.0, beta=1e-320).optimal_offset()
+
+
+@pytest.mark.parametrize("slope", [-5.0, -0.5, 0.0, 0.5, 5.0])
+def test_inventory_cost_quote_matches_independent_optimization(slope):
+    model = LogisticQuoteModel(alpha=2, beta=1.5)
+    reference = minimize_scalar(
+        lambda offset: -(offset - slope) / (1 + math.exp(2 + 1.5 * offset)),
+        bounds=(slope, slope + (max(0, -2 - 1.5 * slope) + 30) / 1.5),
+        method="bounded",
+        options={"xatol": 1e-11},
+    )
+
+    optimum = model.optimal_offset(slope)
+
+    assert reference.success
+    assert optimum == pytest.approx(reference.x, abs=1e-7)
+    assert model.hamiltonian(slope) == pytest.approx(-reference.fun, rel=1e-10)
+    assert model.hamiltonian(slope) == pytest.approx(
+        (optimum - slope) * model.fill_probability(optimum)
+    )
+
+
+def test_quote_and_hamiltonian_support_inventory_grid_arrays():
+    model = LogisticQuoteModel(alpha=-2, beta=1)
+    slopes = np.array([-1.0, 0.0, 1.0])
+
+    np.testing.assert_allclose(
+        model.optimal_offset(slopes), [model.optimal_offset(p) for p in slopes]
+    )
+    np.testing.assert_allclose(model.hamiltonian(slopes), [model.hamiltonian(p) for p in slopes])
+    assert model.optimal_offset(0) == model.optimal_offset() == 2
+    assert model.hamiltonian(0) == 1
+
+
+@pytest.mark.parametrize("slope", [-1e3, -1e12, -1e20])
+def test_large_negative_slope_avoids_cancellation_in_the_optimal_quote(slope):
+    model = LogisticQuoteModel(0, 1)
+    offset = model.optimal_offset(slope)
+    omega = model.hamiltonian(slope)
+    assert offset == pytest.approx(-math.log(omega), abs=1e-12)
+    assert (offset - slope) * model.fill_probability(offset) == pytest.approx(omega, rel=1e-13)
+
+
+@pytest.mark.parametrize("slope", [math.nan, math.inf, -math.inf])
+def test_quote_and_hamiltonian_reject_nonfinite_value_slopes(slope):
+    model = LogisticQuoteModel(0, 1)
+    with pytest.raises(ValueError, match="slope"):
+        model.optimal_offset(slope)
+    with pytest.raises(ValueError, match="slope"):
+        model.hamiltonian(slope)
