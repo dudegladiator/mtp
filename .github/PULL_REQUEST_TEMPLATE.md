@@ -1,6 +1,6 @@
 ## Research goal
 
-Describe the week's question and the relevant plan milestone.
+Describe the problem and the research capability this change provides.
 
 ## Work completed
 
@@ -20,7 +20,7 @@ Explain the result, discrepancies, assumptions, and open questions. Identify any
 
 ## Review checklist
 
-- [ ] Deliverables match the weekly plan or document an agreed scope revision.
+- [ ] Changes support the implementation roadmap or document an agreed scope revision.
 - [ ] Relevant checks have been run and their outcomes are recorded.
 - [ ] Sources, units, configuration, and seeds are included where applicable.
 - [ ] Progress is updated and the next milestone is stated.
