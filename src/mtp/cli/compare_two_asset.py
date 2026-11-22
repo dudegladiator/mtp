@@ -123,6 +123,16 @@ def _comparison_figure(rows, source, units):
             for r in rows
             if r["asset"] == asset and r["inventory_axis"] == axis and r["side"] == "bid"
         ]
+        panel.set(
+            xlabel=f"Inventory {axis + 1} ({units['quantity']})",
+            ylabel=f"Bond {asset + 1} bid offset ({units['price']})",
+        )
+        panel.grid(alpha=0.25)
+        if not selected:
+            panel.text(
+                0.5, 0.5, "No admissible bid on this slice", transform=panel.transAxes, ha="center"
+            )
+            continue
         flow = selected[0]["flow"]
         for color, size in enumerate(sorted({r["size"] for r in selected})):
             points = [r for r in selected if r["size"] == size and r["flow"] == flow]
@@ -149,11 +159,6 @@ def _comparison_figure(rows, source, units):
                     markersize=3,
                     capsize=2,
                 )
-        panel.set(
-            xlabel=f"Inventory {axis + 1} ({units['quantity']})",
-            ylabel=f"Bond {asset + 1} bid offset ({units['price']})",
-        )
-        panel.grid(alpha=0.25)
         panel.legend(fontsize=7, ncol=2)
     title = "Initial bid slices at zero inventory in the other coordinate"
     if source:
@@ -230,6 +235,8 @@ def _correlation_figure(cases, tables, units):
                 for r in rows
                 if r["asset"] == asset and r["inventory_axis"] == axis and r["side"] == "bid"
             ]
+            if not selected:
+                continue
             size, flow = selected[0]["size"], selected[0]["flow"]
             selected = [r for r in selected if r["size"] == size and r["flow"] == flow]
             for key, style, name in (
@@ -248,7 +255,12 @@ def _correlation_figure(cases, tables, units):
             ylabel=f"Bond {asset + 1} bid offset ({units['price']})",
         )
         panel.grid(alpha=0.25)
-        panel.legend(fontsize=8)
+        if panel.lines:
+            panel.legend(fontsize=8)
+        else:
+            panel.text(
+                0.5, 0.5, "No admissible bid on this slice", transform=panel.transAxes, ha="center"
+            )
     figure.suptitle("Cross-inventory quote effects at zero own inventory")
     figure.tight_layout()
     return figure

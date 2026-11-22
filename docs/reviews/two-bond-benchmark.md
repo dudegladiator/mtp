@@ -8,7 +8,7 @@ Verified on 22 November 2026 with the locked Python 3.12.14 environment, followi
 uv run --locked pytest -q
 uv run --locked ruff check src tests
 uv run --locked ruff format --check src tests
-uv build --out-dir /tmp/mtp-two-bond-dist
+uv build --out-dir /tmp/mtp-two-bond-reviewed-dist
 uv run --locked python -m mtp.cli.compare_two_asset
 uv run --locked python -m mtp.cli.compare_two_asset --config configs/begv-two-bond.json --output-dir results/begv-two-bond
 uv run --locked python -m mtp.cli.compare_approximation
@@ -17,7 +17,7 @@ uv run --locked python -m mtp.cli.solve_inventory
 uv run --locked python -m mtp.cli.simulate
 ```
 
-All **221 tests pass** after the final plot correction. Ruff checks pass and all 46 Python files are formatted. Wheel and source distribution builds pass. No dependencies were added. The single-bond solvers, policies, event engine, accounting, and public interfaces are unchanged.
+All **223 tests pass** after the final pull-request review correction. Ruff checks pass and all 46 Python files are formatted. Wheel and source distribution builds pass. No dependencies were added. The single-bond solvers, policies, event engine, accounting, and public interfaces are unchanged.
 
 The built wheel was unpacked outside the repository and both experiment commands were run with explicit configuration paths and the locked runtime dependencies. All eight deterministic files from each command matched the repository exports byte for byte. Timings were excluded intentionally. This verifies package imports and execution, not a clean-machine dependency installation. All six generated figures were inspected, including shared color scales and masked blocked bids.
 
@@ -38,9 +38,19 @@ The numerical and matrix tests first failed because the two-asset modules did no
 | Contracts | Time, asset, side, lattice, caps, and request validation are checked. Stored arrays cannot be mutated or have write permission re-enabled. Invalid Newton tolerances and deliberately insufficient iterations fail explicitly. |
 | Diagnostics | Analytic exact values have zero comparison errors. Shifting only $C$ changes value error without changing quote error. The reported worst quote coordinates reproduce the maximum error. |
 | CLI and source data | Effective settings, refinement grids, archive shapes, residuals, separate timings, and deterministic repeatability are checked. Source sizes/probabilities/rates/units/covariance are tested against published inputs. PDF/CSV checksums and configuration matching are required. A changed PDF is rejected without replacing prior exports. |
-| Presentation | Quote surfaces match direct quotes, blocked bids are masked, and each numerical/approximation pair shares a color scale. |
+| Presentation | Quote surfaces match direct quotes, blocked bids are masked, and each numerical/approximation pair shares a color scale. Empty admissible bid slices are labelled without inventing quotes, and valid large-request studies still export successfully. |
 
 The review checked rate/size normalization, dealer-side signs, covariance risk, source and synthetic units, implicit Jacobian signs, Newton convergence, finite-horizon matrix coefficients, boundary omission, error weighting, package imports, output provenance, and source attribution. No unresolved blocking findings remain.
+
+## Final pull-request findings
+
+| Severity | Confirmed trigger, outcome, and mechanism | Correction and regression evidence |
+| --- | --- | --- |
+| P2 | With cap 2 and size 3, requests are admissible from some nonzero states but no bid is admissible from zero. The comparison and correlation renderers index the first quote in an empty slice, aborting an otherwise valid study with `IndexError`. | Skip empty data selections, label those panels `No admissible bid on this slice`, and omit their empty legends. Both an end-to-end export test and a plot-content test failed before the fix and now pass. Valid own-inventory curves remain present; unavailable cross-inventory panels contain no invented quotes. |
+
+The fix is confined to rendering and its regression tests. Source observations were independently retraced to all 24 pinned PDF vector paths. The full suite, lint, formatting, package builds, saved experiments, and isolated wheel commands were checked again before merge. Existing numerical summaries are unchanged except for the package fingerprint; measured timing tables are refreshed separately.
+
+Regeneration preserves all six saved numerical summaries after excluding the package fingerprint. All fourteen other deterministic two-bond files, including the six existing figures, retain identical bytes. The newly available empty-slice panels were also visually inspected in the regression scenario.
 
 ## Scientific conclusions and limits
 

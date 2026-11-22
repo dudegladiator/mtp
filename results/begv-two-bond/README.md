@@ -29,7 +29,7 @@ The published grid has 101 time points and 25 by 97 inventory states. It is refi
 
 | Saved solve measurement | Numerical reference median (seconds) | Quadratic median (seconds) |
 | --- | --- | --- |
-| Correlation 0.5 | 6.468932 | 0.016883 |
+| Correlation 0.5 | 6.131671 | 0.015550 |
 
 Each solver has an initial same-grid solve before 3 timing repetitions. Timings exclude refinement, rendering, and startup. The saved platform, source fingerprint, and min/max durations are in `timings.json`. These are observed solve costs, not universal or per-quote speed guarantees.
 

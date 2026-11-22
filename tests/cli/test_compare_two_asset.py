@@ -7,9 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from mtp.cli.compare_two_asset import _load, _surface_figure
+from mtp.cli.compare_two_asset import (
+    _comparison_figure,
+    _correlation_figure,
+    _load,
+    _surface_figure,
+)
 from mtp.events import Flow, MarketConfig, SizeBucket
 from mtp.two_asset import TwoAssetConfig, TwoAssetMarket
+from mtp.two_asset_comparison import quote_slices
 from mtp.two_asset_control import solve_two_asset
 from mtp.two_asset_quadratic import solve_two_asset_quadratic
 
@@ -155,6 +161,40 @@ def test_two_asset_command_exports_repeatable_curves_refinement_and_separate_tim
     repeated = run_command(config, output)
     assert repeated.returncode == 0, repeated.stderr
     assert stable == {p.name: p.read_bytes() for p in output.iterdir() if p.name != "timings.json"}
+
+
+def test_large_requests_export_when_zero_inventory_quotes_are_blocked(tmp_path):
+    path = inputs(tmp_path)
+    config = json.loads(path.read_text())
+    config["correlations"] = [0]
+    for asset in config["market"]["assets"]:
+        bucket = asset["sizes"][0]
+        bucket["size"] = 3
+        asset["sizes"] = [bucket]
+    path.write_text(json.dumps(config))
+    output = tmp_path / "output"
+    result = run_command(path, output)
+    assert result.returncode == 0, result.stderr
+    assert (output / "comparison.png").stat().st_size > 0
+    assert (output / "correlation.png").stat().st_size > 0
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["cases"][0]["errors"]["max_quote_error"] is not None
+
+
+def test_blocked_slice_panels_are_labelled_without_invented_quotes():
+    asset = MarketConfig((SizeBucket(3, 2),), (Flow("standard", 1),))
+    market = TwoAssetMarket((asset, asset))
+    config = TwoAssetConfig((2, 2), time_steps=10)
+    reference = solve_two_asset(market, config)
+    quadratic = solve_two_asset_quadratic(market, config)
+    rows = quote_slices(reference, quadratic)
+    units = dict(quantity="units", price="currency/unit")
+    comparison = _comparison_figure(rows, [], units)
+    correlation = _correlation_figure([dict(correlation=0)], [rows], units)
+    assert comparison.axes[0].lines and comparison.axes[3].lines
+    for panel in (comparison.axes[1], comparison.axes[2], *correlation.axes):
+        assert not panel.lines
+        assert any("No admissible bid" in text.get_text() for text in panel.texts)
 
 
 @pytest.mark.parametrize("invalid", ["correlation", "refinement", "size", "source"])

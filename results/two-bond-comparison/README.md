@@ -20,9 +20,9 @@ Reference refinement from 80 to 160 to 320 steps halves initial quote changes: a
 
 | Saved solve measurement | Numerical reference median (seconds) | Quadratic median (seconds) |
 | --- | --- | --- |
-| Correlation -0.5 | 0.115451 | 0.003791 |
-| Correlation 0 | 0.121720 | 0.002904 |
-| Correlation 0.5 | 0.125448 | 0.004057 |
+| Correlation -0.5 | 0.119079 | 0.003353 |
+| Correlation 0 | 0.119538 | 0.002680 |
+| Correlation 0.5 | 0.114829 | 0.003553 |
 
 Each solver has an initial same-grid solve before 3 timing repetitions. Timings exclude refinement, rendering, and startup. The saved platform, source fingerprint, and min/max durations are in `timings.json`. These are observed solve costs, not universal or per-quote speed guarantees.
 

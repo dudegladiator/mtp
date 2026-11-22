@@ -4,14 +4,14 @@
       "correlation": -0.5,
       "solve_seconds": {
         "numerical_reference": {
-          "maximum": 0.11556941399976495,
-          "median": 0.11545050499989884,
-          "minimum": 0.11308518700025161
+          "maximum": 0.12151661200186936,
+          "median": 0.11907888199857553,
+          "minimum": 0.11799646299914457
         },
         "quadratic_approximation": {
-          "maximum": 0.005119732999446569,
-          "median": 0.0037910950013611,
-          "minimum": 0.003485714998532785
+          "maximum": 0.003624356002546847,
+          "median": 0.003353289001097437,
+          "minimum": 0.0033101129993156064
         }
       },
       "stored_coefficient_bytes": 4536,
@@ -21,14 +21,14 @@
       "correlation": 0,
       "solve_seconds": {
         "numerical_reference": {
-          "maximum": 0.12259324100159574,
-          "median": 0.12171969799965154,
-          "minimum": 0.12082611299774726
+          "maximum": 0.12080511000021943,
+          "median": 0.11953816400273354,
+          "minimum": 0.11683757699938724
         },
         "quadratic_approximation": {
-          "maximum": 0.0030039689991099294,
-          "median": 0.0029043200011074077,
-          "minimum": 0.0027127009998366702
+          "maximum": 0.002995639999426203,
+          "median": 0.0026795250014401972,
+          "minimum": 0.0026762889974634163
         }
       },
       "stored_coefficient_bytes": 4536,
@@ -38,14 +38,14 @@
       "correlation": 0.5,
       "solve_seconds": {
         "numerical_reference": {
-          "maximum": 0.13248727800237248,
-          "median": 0.12544790699757868,
-          "minimum": 0.12135800300166011
+          "maximum": 0.1156961480010068,
+          "median": 0.11482935399908456,
+          "minimum": 0.11351716799981659
         },
         "quadratic_approximation": {
-          "maximum": 0.0043498749982973095,
-          "median": 0.004057174999616109,
-          "minimum": 0.00392542600093293
+          "maximum": 0.0035947430005762726,
+          "median": 0.0035526589999790303,
+          "minimum": 0.0033975759979512077
         }
       },
       "stored_coefficient_bytes": 4536,
@@ -55,7 +55,7 @@
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "python": "3.12.14",
   "repeats": 3,
-  "source_sha256": "656573128a0155e60ad1eec49af2020d574a1ee848bc9f2d1e677d12e3870ebf",
+  "source_sha256": "cad2427c943de4a9f9371860e0a25ef1727cb52a6f84d732edf3ac1da2339b4e",
   "unit": "seconds",
   "warmups": 1
 }

@@ -2,14 +2,14 @@
   "machine": "x86_64",
   "numerical_reference": {
     "quote_batch_seconds": {
-      "maximum": 0.004850121,
-      "median": 0.004428136,
-      "minimum": 0.004402977
+      "maximum": 0.005096625,
+      "median": 0.004483543,
+      "minimum": 0.004433086
     },
     "solve_seconds": {
-      "maximum": 0.520317469,
-      "median": 0.49312687,
-      "minimum": 0.48168879
+      "maximum": 0.515485475,
+      "median": 0.488389752,
+      "minimum": 0.479996736
     },
     "stored_value_bytes": 1555848
   },
@@ -18,14 +18,14 @@
   "python": "3.12.14",
   "quadratic_approximation": {
     "quote_batch_seconds": {
-      "maximum": 0.004576509,
-      "median": 0.004408155,
-      "minimum": 0.004055845
+      "maximum": 0.004938237,
+      "median": 0.004637384,
+      "minimum": 0.00413038
     },
     "solve_seconds": {
-      "maximum": 0.002492472,
-      "median": 0.002155755,
-      "minimum": 0.002005589
+      "maximum": 0.002518192,
+      "median": 0.002350681,
+      "minimum": 0.002132732
     },
     "stored_value_bytes": 57624
   },
@@ -928,7 +928,7 @@
     ]
   ],
   "repeats": 7,
-  "source_sha256": "656573128a0155e60ad1eec49af2020d574a1ee848bc9f2d1e677d12e3870ebf",
+  "source_sha256": "cad2427c943de4a9f9371860e0a25ef1727cb52a6f84d732edf3ac1da2339b4e",
   "unit": "seconds",
   "warmups": 1
 }
