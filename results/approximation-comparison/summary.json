@@ -1,0 +1,1316 @@
+{
+  "cases": {
+    "baseline": {
+      "errors": {
+        "max_quote_error": 0.7023468322559346,
+        "max_quote_error_boundary": 0.24956162204236754,
+        "max_quote_error_interior": 0.7023468322559346,
+        "max_quote_error_late": 0.6482582310798548,
+        "max_value_error": 2.543102440996094,
+        "occupied_quote_rmse": 0.05170899965285921,
+        "occupied_value_rmse": 0.44108862301212076,
+        "uniform_quote_rmse": 0.0703280794576709,
+        "uniform_value_rmse": 1.3385336600919022,
+        "worst_quote": {
+          "flow": "flow_a",
+          "inventory": -20.0,
+          "side": "ask",
+          "size": 1,
+          "time": 0.8483333333333334
+        }
+      },
+      "forward": {
+        "numerical_reference": {
+          "filled_volume": 34.72898019583037,
+          "fills": 8.48092496930414,
+          "final_inventory": -1.205632815803881e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.27365599116122696,
+          "inventory_exposure": 87.61558238472374,
+          "inventory_risk_cost": 4.380779119236187,
+          "max_mass_error": 8.881784197001252e-16,
+          "minimum_probability": 0.0,
+          "objective": 28.93160260884249,
+          "opportunities": 150,
+          "pnl": 33.31238172807868,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.06945796039166073,
+          "requested_volume": 500,
+          "spread_revenue": 33.31238172807868,
+          "terminal_cost": 0.0
+        },
+        "quadratic_approximation": {
+          "filled_volume": 35.013765547840215,
+          "fills": 8.470344292257327,
+          "final_inventory": 3.859759734048396e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.33556423416517067,
+          "inventory_exposure": 93.08589701344847,
+          "inventory_risk_cost": 4.654294850672424,
+          "max_mass_error": 6.661338147750939e-16,
+          "minimum_probability": 0.0,
+          "objective": 28.88648058814186,
+          "opportunities": 150,
+          "pnl": 33.540775438814286,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07002753109568043,
+          "requested_volume": 500,
+          "spread_revenue": 33.540775438814286,
+          "terminal_cost": 0.0
+        }
+      },
+      "initial_value": {
+        "numerical_reference": 28.932661684097916,
+        "quadratic_approximation": 29.49717044109069
+      },
+      "monte_carlo": {
+        "numerical_reference": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 31.899109745308124,
+            "mean": 34.4140625,
+            "samples": 256,
+            "standard_error": 1.277072693964974,
+            "upper": 36.929015254691876
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 7.825290429595562,
+            "mean": 8.23046875,
+            "samples": 256,
+            "standard_error": 0.20574627821924824,
+            "upper": 8.635647070404438
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -2.6939853777708027,
+            "mean": -1.1328125,
+            "samples": 256,
+            "standard_error": 0.7927509767490938,
+            "upper": 0.42836037777080294
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 68.84328705065373,
+            "mean": 80.29757140955303,
+            "samples": 256,
+            "standard_error": 5.81639307393373,
+            "upper": 91.75185576845233
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 26.680287428459522,
+            "mean": 29.478446754168505,
+            "samples": 256,
+            "standard_error": 1.4208827030884688,
+            "upper": 32.27660607987749
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 30.37099029240985,
+            "mean": 33.49332532464616,
+            "samples": 256,
+            "standard_error": 1.5854965082903751,
+            "upper": 36.615660356882465
+          }
+        },
+        "quadratic_approximation": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 32.367286446131516,
+            "mean": 34.88671875,
+            "samples": 256,
+            "standard_error": 1.2793473728526947,
+            "upper": 37.406151053868484
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 7.859616260162833,
+            "mean": 8.2578125,
+            "samples": 256,
+            "standard_error": 0.20220083410587789,
+            "upper": 8.656008739837166
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -2.8133615541512476,
+            "mean": -1.22265625,
+            "samples": 256,
+            "standard_error": 0.8077473043129558,
+            "upper": 0.36804905415124756
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 73.1875434874994,
+            "mean": 85.44037515419163,
+            "samples": 256,
+            "standard_error": 6.221888946458199,
+            "upper": 97.69320682088386
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 26.780757122630355,
+            "mean": 29.56801546104804,
+            "samples": 256,
+            "standard_error": 1.415347269796133,
+            "upper": 32.35527379946573
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 30.746462737429074,
+            "mean": 33.84003421875762,
+            "samples": 256,
+            "standard_error": 1.5708906094808495,
+            "upper": 36.933605700086176
+          }
+        }
+      },
+      "numerical_refinement": {
+        "coarse_steps": 1200,
+        "fine_steps": 2400,
+        "max_initial_quote_change": 0.00013886715141220307,
+        "max_value_change": 0.006341948009119136
+      },
+      "paired_quadratic_minus_reference": {
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.7924625840088764,
+          "mean": 5.142803744638592,
+          "samples": 256,
+          "standard_error": 2.209068100904649,
+          "upper": 9.49314490526831
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.6049295338239464,
+          "mean": 0.08956870687953572,
+          "samples": 256,
+          "standard_error": 0.352660596726714,
+          "upper": 0.784066947583018
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.4212380929981223,
+          "mean": 0.3467088941114653,
+          "samples": 256,
+          "standard_error": 0.3899572768596524,
+          "upper": 1.114655881221053
+        }
+      },
+      "parameters": {
+        "control": {
+          "inventory_limit": 40,
+          "inventory_step": 1,
+          "risk_aversion": 0.1,
+          "terminal_cost_per_unit": 0,
+          "time_steps": 2400
+        },
+        "dealer": {
+          "initial_cash": 10000,
+          "initial_inventory": 0,
+          "inventory_limit": 40,
+          "terminal_cost_per_unit": 0
+        },
+        "market": {
+          "drift": 0,
+          "flows": [
+            {
+              "cost_per_unit": 0,
+              "name": "flow_a",
+              "probability": 0.7
+            },
+            {
+              "cost_per_unit": 0,
+              "name": "flow_b",
+              "probability": 0.3
+            }
+          ],
+          "horizon": 1,
+          "initial_price": 100.0,
+          "sizes": [
+            {
+              "fill_model": {
+                "alpha": 2.0,
+                "beta": 2.0
+              },
+              "rate_per_side": 50,
+              "size": 1
+            },
+            {
+              "fill_model": {
+                "alpha": 1.5,
+                "beta": 1.5
+              },
+              "rate_per_side": 20,
+              "size": 5
+            },
+            {
+              "fill_model": {
+                "alpha": 1.0,
+                "beta": 1.0
+              },
+              "rate_per_side": 5,
+              "size": 20
+            }
+          ],
+          "volatility": 1.0
+        }
+      }
+    },
+    "positive_drift": {
+      "errors": {
+        "max_quote_error": 0.7196935406637164,
+        "max_quote_error_boundary": 0.2558933525210547,
+        "max_quote_error_interior": 0.7196935406637164,
+        "max_quote_error_late": 0.6564647299751541,
+        "max_value_error": 2.7153512141380602,
+        "occupied_quote_rmse": 0.05276896269846678,
+        "occupied_value_rmse": 0.45047815087597076,
+        "uniform_quote_rmse": 0.07066090460384215,
+        "uniform_value_rmse": 1.3442058764489366,
+        "worst_quote": {
+          "flow": "flow_a",
+          "inventory": 20.0,
+          "side": "bid",
+          "size": 1,
+          "time": 0.8425
+        }
+      },
+      "forward": {
+        "numerical_reference": {
+          "filled_volume": 34.76554008017952,
+          "fills": 8.499476876647176,
+          "final_inventory": 1.271029181070324,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.27942566844324357,
+          "inventory_exposure": 88.58032505311026,
+          "inventory_risk_cost": 4.429016252655513,
+          "max_mass_error": 7.771561172376096e-16,
+          "minimum_probability": 0.0,
+          "objective": 29.02381477165614,
+          "opportunities": 150,
+          "pnl": 33.45283102431166,
+          "price_pnl": 0.18446385130744575,
+          "ratio_of_expected_volumes": 0.06953108016035904,
+          "requested_volume": 500,
+          "spread_revenue": 33.26836717300421,
+          "terminal_cost": 0.0
+        },
+        "quadratic_approximation": {
+          "filled_volume": 35.04731364725052,
+          "fills": 8.488207375576554,
+          "final_inventory": 1.361629154278263,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.34359161901133944,
+          "inventory_exposure": 94.17896456636285,
+          "inventory_risk_cost": 4.7089482283181425,
+          "max_mass_error": 6.661338147750939e-16,
+          "minimum_probability": 0.0,
+          "objective": 28.97684290036689,
+          "opportunities": 150,
+          "pnl": 33.68579112868503,
+          "price_pnl": 0.19453769002172222,
+          "ratio_of_expected_volumes": 0.07009462729450104,
+          "requested_volume": 500,
+          "spread_revenue": 33.49125343866331,
+          "terminal_cost": 0.0
+        }
+      },
+      "initial_value": {
+        "numerical_reference": 29.024864241881023,
+        "quadratic_approximation": 29.60434404312235
+      },
+      "monte_carlo": {
+        "numerical_reference": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 32.25527719225912,
+            "mean": 34.79296875,
+            "samples": 256,
+            "standard_error": 1.2886192744775293,
+            "upper": 37.33066030774088
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 7.923017419909692,
+            "mean": 8.328125,
+            "samples": 256,
+            "standard_error": 0.2057103568591471,
+            "upper": 8.733232580090307
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -1.2899025669098083,
+            "mean": 0.27734375,
+            "samples": 256,
+            "standard_error": 0.795835020084863,
+            "upper": 1.8445900669098083
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 70.37021200586305,
+            "mean": 82.24472756949305,
+            "samples": 256,
+            "standard_error": 6.029783085222166,
+            "upper": 94.11924313312305
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 26.720504032569664,
+            "mean": 29.52840827064974,
+            "samples": 256,
+            "standard_error": 1.4258310908746759,
+            "upper": 32.33631250872982
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 30.514007405019907,
+            "mean": 33.6406446491244,
+            "samples": 256,
+            "standard_error": 1.5876811367253467,
+            "upper": 36.76728189322888
+          }
+        },
+        "quadratic_approximation": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 32.294196118317736,
+            "mean": 34.77734375,
+            "samples": 256,
+            "standard_error": 1.2609223094108315,
+            "upper": 37.260491381682264
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 7.897602056656644,
+            "mean": 8.296875,
+            "samples": 256,
+            "standard_error": 0.20274757544910418,
+            "upper": 8.696147943343355
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -1.3545467410859056,
+            "mean": 0.22265625,
+            "samples": 256,
+            "standard_error": 0.8008909388051165,
+            "upper": 1.7998592410859056
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 73.46251179260075,
+            "mean": 85.96949321338818,
+            "samples": 256,
+            "standard_error": 6.350944138659074,
+            "upper": 98.4764746341756
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 26.508668003966942,
+            "mean": 29.228045280656815,
+            "samples": 256,
+            "standard_error": 1.3808778149691119,
+            "upper": 31.947422557346687
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 30.502000741961616,
+            "mean": 33.52651994132623,
+            "samples": 256,
+            "standard_error": 1.5358264184786137,
+            "upper": 36.55103914069084
+          }
+        }
+      },
+      "numerical_refinement": {
+        "coarse_steps": 1200,
+        "fine_steps": 2400,
+        "max_initial_quote_change": 0.0001437254214988748,
+        "max_value_change": 0.006967291660494368
+      },
+      "paired_quadratic_minus_reference": {
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.11848770146355969,
+          "mean": 3.724765643895132,
+          "samples": 256,
+          "standard_error": 1.8312388089738871,
+          "upper": 7.331043586326704
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.8139053258906754,
+          "mean": -0.30036298999292554,
+          "samples": 256,
+          "standard_error": 0.2607726499619094,
+          "upper": 0.21317934590482435
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.7462214941463909,
+          "mean": -0.11412470779816886,
+          "samples": 256,
+          "standard_error": 0.3209736422612144,
+          "upper": 0.5179720785500532
+        }
+      },
+      "parameters": {
+        "control": {
+          "inventory_limit": 40,
+          "inventory_step": 1,
+          "risk_aversion": 0.1,
+          "terminal_cost_per_unit": 0,
+          "time_steps": 2400
+        },
+        "dealer": {
+          "initial_cash": 10000,
+          "initial_inventory": 0,
+          "inventory_limit": 40,
+          "terminal_cost_per_unit": 0
+        },
+        "market": {
+          "drift": 0.2,
+          "flows": [
+            {
+              "cost_per_unit": 0,
+              "name": "flow_a",
+              "probability": 0.7
+            },
+            {
+              "cost_per_unit": 0,
+              "name": "flow_b",
+              "probability": 0.3
+            }
+          ],
+          "horizon": 1,
+          "initial_price": 100.0,
+          "sizes": [
+            {
+              "fill_model": {
+                "alpha": 2.0,
+                "beta": 2.0
+              },
+              "rate_per_side": 50,
+              "size": 1
+            },
+            {
+              "fill_model": {
+                "alpha": 1.5,
+                "beta": 1.5
+              },
+              "rate_per_side": 20,
+              "size": 5
+            },
+            {
+              "fill_model": {
+                "alpha": 1.0,
+                "beta": 1.0
+              },
+              "rate_per_side": 5,
+              "size": 20
+            }
+          ],
+          "volatility": 1.0
+        }
+      }
+    },
+    "short_horizon": {
+      "errors": {
+        "max_quote_error": 0.6472815359518522,
+        "max_quote_error_boundary": 0.24254206889784902,
+        "max_quote_error_interior": 0.6472815359518522,
+        "max_quote_error_late": 0.10892403097975745,
+        "max_value_error": 1.335740416090931,
+        "occupied_quote_rmse": 0.0394882388727603,
+        "occupied_value_rmse": 0.030348693924775554,
+        "uniform_quote_rmse": 0.0512852871602022,
+        "uniform_value_rmse": 0.4553767957424254,
+        "worst_quote": {
+          "flow": "flow_a",
+          "inventory": 20.0,
+          "side": "bid",
+          "size": 1,
+          "time": 0.0
+        }
+      },
+      "forward": {
+        "numerical_reference": {
+          "filled_volume": 3.879845033750136,
+          "fills": 0.8256737119047751,
+          "final_inventory": 2.419939248987646e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.007009499904662138,
+          "inventory_exposure": 2.3319466318070265,
+          "inventory_risk_cost": 0.11659733159035134,
+          "max_mass_error": 3.3306690738754696e-16,
+          "minimum_probability": 0.0,
+          "objective": 3.52135274064697,
+          "opportunities": 15.0,
+          "pnl": 3.637950072237321,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07759690067500272,
+          "requested_volume": 50.0,
+          "spread_revenue": 3.637950072237321,
+          "terminal_cost": 0.0
+        },
+        "quadratic_approximation": {
+          "filled_volume": 3.8947538045164083,
+          "fills": 0.8322683673223761,
+          "final_inventory": -2.1250362580715887e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 0.007764615568011155,
+          "inventory_exposure": 2.3532539292268586,
+          "inventory_risk_cost": 0.11766269646134293,
+          "max_mass_error": 4.440892098500626e-16,
+          "minimum_probability": 0.0,
+          "objective": 3.5204705300699337,
+          "opportunities": 15.0,
+          "pnl": 3.6381332265312767,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07789507609032817,
+          "requested_volume": 50.0,
+          "spread_revenue": 3.6381332265312767,
+          "terminal_cost": 0.0
+        }
+      },
+      "initial_value": {
+        "numerical_reference": 3.5214082485213765,
+        "quadratic_approximation": 3.530177093009646
+      },
+      "monte_carlo": {
+        "numerical_reference": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 2.8853678396365527,
+            "mean": 3.859375,
+            "samples": 256,
+            "standard_error": 0.494592968359327,
+            "upper": 4.833382160363447
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 0.579867991484525,
+            "mean": 0.6875,
+            "samples": 256,
+            "standard_error": 0.054654664512200385,
+            "upper": 0.795132008515475
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -0.769819999328081,
+            "mean": 0.15625,
+            "samples": 256,
+            "standard_error": 0.4702508652044036,
+            "upper": 1.082319999328081
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 1.4503779084471948,
+            "mean": 2.325355873985205,
+            "samples": 256,
+            "standard_error": 0.4443067431485486,
+            "upper": 3.2003338395232155
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 2.5454631183500176,
+            "mean": 3.6257392856233657,
+            "samples": 256,
+            "standard_error": 0.5485555116660444,
+            "upper": 4.706015452896714
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 2.626650311873195,
+            "mean": 3.742007079322626,
+            "samples": 256,
+            "standard_error": 0.5663691570672151,
+            "upper": 4.857363846772056
+          }
+        },
+        "quadratic_approximation": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 2.893590705104194,
+            "mean": 3.8671875,
+            "samples": 256,
+            "standard_error": 0.4943845880896407,
+            "upper": 4.840784294895806
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 0.5878919961069962,
+            "mean": 0.6953125,
+            "samples": 256,
+            "standard_error": 0.05454726417336638,
+            "upper": 0.8027330038930038
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -0.762051101038089,
+            "mean": 0.1640625,
+            "samples": 256,
+            "standard_error": 0.4702730058005471,
+            "upper": 1.090176101038089
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 1.4508584065884276,
+            "mean": 2.3258179344690912,
+            "samples": 256,
+            "standard_error": 0.44429738065508056,
+            "upper": 3.200777462349755
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 2.541196702918744,
+            "mean": 3.618116419656148,
+            "samples": 256,
+            "standard_error": 0.5468511331960709,
+            "upper": 4.695036136393552
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 2.622453395821335,
+            "mean": 3.7344073163796025,
+            "samples": 256,
+            "standard_error": 0.5646412189028337,
+            "upper": 4.84636123693787
+          }
+        }
+      },
+      "numerical_refinement": {
+        "coarse_steps": 1200,
+        "fine_steps": 2400,
+        "max_initial_quote_change": 0.00010837748612280151,
+        "max_value_change": 0.00018521033436691425
+      },
+      "paired_quadratic_minus_reference": {
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -0.00018376592560509367,
+          "mean": 0.00046206048388616836,
+          "samples": 256,
+          "standard_error": 0.0003279454339903811,
+          "upper": 0.0011078868933774304
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.01598346870000746,
+          "mean": -0.007622865967217642,
+          "samples": 256,
+          "standard_error": 0.004245446533822831,
+          "upper": 0.0007377367655721744
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.015983329395423646,
+          "mean": -0.007599762943023336,
+          "samples": 256,
+          "standard_error": 0.0042571073251485205,
+          "upper": 0.0007838035093769742
+        }
+      },
+      "parameters": {
+        "control": {
+          "inventory_limit": 40,
+          "inventory_step": 1,
+          "risk_aversion": 0.1,
+          "terminal_cost_per_unit": 0,
+          "time_steps": 2400
+        },
+        "dealer": {
+          "initial_cash": 10000,
+          "initial_inventory": 0,
+          "inventory_limit": 40,
+          "terminal_cost_per_unit": 0
+        },
+        "market": {
+          "drift": 0,
+          "flows": [
+            {
+              "cost_per_unit": 0,
+              "name": "flow_a",
+              "probability": 0.7
+            },
+            {
+              "cost_per_unit": 0,
+              "name": "flow_b",
+              "probability": 0.3
+            }
+          ],
+          "horizon": 0.1,
+          "initial_price": 100.0,
+          "sizes": [
+            {
+              "fill_model": {
+                "alpha": 2.0,
+                "beta": 2.0
+              },
+              "rate_per_side": 50,
+              "size": 1
+            },
+            {
+              "fill_model": {
+                "alpha": 1.5,
+                "beta": 1.5
+              },
+              "rate_per_side": 20,
+              "size": 5
+            },
+            {
+              "fill_model": {
+                "alpha": 1.0,
+                "beta": 1.0
+              },
+              "rate_per_side": 5,
+              "size": 20
+            }
+          ],
+          "volatility": 1.0
+        }
+      }
+    },
+    "tight_capacity": {
+      "errors": {
+        "max_quote_error": 0.9203517814216867,
+        "max_quote_error_boundary": 0.34253144639607336,
+        "max_quote_error_interior": 0.9203517814216867,
+        "max_quote_error_late": 0.6930281598330319,
+        "max_value_error": 7.423622268635301,
+        "occupied_quote_rmse": 0.5034622777727813,
+        "occupied_value_rmse": 3.7883328925522415,
+        "uniform_quote_rmse": 0.1581206205652843,
+        "uniform_value_rmse": 4.513830921730589,
+        "worst_quote": {
+          "flow": "flow_a",
+          "inventory": 0.0,
+          "side": "bid",
+          "size": 1,
+          "time": 0.6937500000000001
+        }
+      },
+      "forward": {
+        "numerical_reference": {
+          "filled_volume": 27.50820925025932,
+          "fills": 6.248789247680787,
+          "final_inventory": 1.249000902703301e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 6.054014258108041,
+          "inventory_exposure": 58.61425920582352,
+          "inventory_risk_cost": 2.930712960291176,
+          "max_mass_error": 3.3306690738754696e-16,
+          "minimum_probability": 0.0,
+          "objective": 23.852331004753886,
+          "opportunities": 150,
+          "pnl": 26.78304396504506,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.05501641850051864,
+          "requested_volume": 500,
+          "spread_revenue": 26.78304396504506,
+          "terminal_cost": 0.0
+        },
+        "quadratic_approximation": {
+          "filled_volume": 28.631815167542896,
+          "fills": 7.893674384112184,
+          "final_inventory": -3.5388358909926865e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 6.194669437415396,
+          "inventory_exposure": 54.42682125633149,
+          "inventory_risk_cost": 2.721341062816575,
+          "max_mass_error": 3.3306690738754696e-16,
+          "minimum_probability": 0.0,
+          "objective": 22.724352351884793,
+          "opportunities": 150,
+          "pnl": 25.445693414701367,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.057263630335085795,
+          "requested_volume": 500,
+          "spread_revenue": 25.445693414701367,
+          "terminal_cost": 0.0
+        }
+      },
+      "initial_value": {
+        "numerical_reference": 23.85291001289831,
+        "quadratic_approximation": 29.49717044109069
+      },
+      "monte_carlo": {
+        "numerical_reference": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 26.256241761963754,
+            "mean": 28.6484375,
+            "samples": 256,
+            "standard_error": 1.2147376724934802,
+            "upper": 31.040633238036246
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 6.07839579517758,
+            "mean": 6.5,
+            "samples": 256,
+            "standard_error": 0.2140872096444188,
+            "upper": 6.92160420482242
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -2.025022211069812,
+            "mean": -0.875,
+            "samples": 256,
+            "standard_error": 0.5839719893228831,
+            "upper": 0.2750222110698122
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 46.007091393637204,
+            "mean": 52.887259249439516,
+            "samples": 256,
+            "standard_error": 3.4936936616994867,
+            "upper": 59.76742710524183
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 22.858138326992773,
+            "mean": 25.485789294804146,
+            "samples": 256,
+            "standard_error": 1.3342999362521488,
+            "upper": 28.11344026261552
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 25.319169982035127,
+            "mean": 28.130152257276123,
+            "samples": 256,
+            "standard_error": 1.4273940932817324,
+            "upper": 30.94113453251712
+          }
+        },
+        "quadratic_approximation": {
+          "filled_volume": {
+            "confidence": 0.95,
+            "lower": 26.197752734410333,
+            "mean": 28.38671875,
+            "samples": 256,
+            "standard_error": 1.1115392610503978,
+            "upper": 30.575684765589667
+          },
+          "fills": {
+            "confidence": 0.95,
+            "lower": 7.293843902709258,
+            "mean": 7.6640625,
+            "samples": 256,
+            "standard_error": 0.1879940132139564,
+            "upper": 8.03428109729074
+          },
+          "final_inventory": {
+            "confidence": 0.95,
+            "lower": -1.9470590414381965,
+            "mean": -0.83203125,
+            "samples": 256,
+            "standard_error": 0.5662021057060581,
+            "upper": 0.2829965414381965
+          },
+          "inventory_exposure": {
+            "confidence": 0.95,
+            "lower": 43.35557490018566,
+            "mean": 49.950072458431514,
+            "samples": 256,
+            "standard_error": 3.3486325921403894,
+            "upper": 56.54457001667737
+          },
+          "objective": {
+            "confidence": 0.95,
+            "lower": 20.811716625005758,
+            "mean": 23.242292357987154,
+            "samples": 256,
+            "standard_error": 1.2342267239070794,
+            "upper": 25.67286809096855
+          },
+          "pnl": {
+            "confidence": 0.95,
+            "lower": 23.1501902622935,
+            "mean": 25.73979598090873,
+            "samples": 256,
+            "standard_error": 1.314980866025942,
+            "upper": 28.329401699523963
+          }
+        }
+      },
+      "numerical_refinement": {
+        "coarse_steps": 1200,
+        "fine_steps": 2400,
+        "max_initial_quote_change": 9.311131316303012e-05,
+        "max_value_change": 0.0014398714601187024
+      },
+      "paired_quadratic_minus_reference": {
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -7.789989737180002,
+          "mean": -2.9371867910079965,
+          "samples": 256,
+          "standard_error": 2.4642141369006842,
+          "upper": 1.9156161551640087
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -3.5259811367698184,
+          "mean": -2.2434969368169924,
+          "samples": 256,
+          "standard_error": 0.651235117298229,
+          "upper": -0.9610127368641666
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -3.8120638252721566,
+          "mean": -2.390356276367392,
+          "samples": 256,
+          "standard_error": 0.7219316093007843,
+          "upper": -0.968648727462627
+        }
+      },
+      "parameters": {
+        "control": {
+          "inventory_limit": 20,
+          "inventory_step": 1,
+          "risk_aversion": 0.1,
+          "terminal_cost_per_unit": 0,
+          "time_steps": 2400
+        },
+        "dealer": {
+          "initial_cash": 10000,
+          "initial_inventory": 0,
+          "inventory_limit": 20,
+          "terminal_cost_per_unit": 0
+        },
+        "market": {
+          "drift": 0,
+          "flows": [
+            {
+              "cost_per_unit": 0,
+              "name": "flow_a",
+              "probability": 0.7
+            },
+            {
+              "cost_per_unit": 0,
+              "name": "flow_b",
+              "probability": 0.3
+            }
+          ],
+          "horizon": 1,
+          "initial_price": 100.0,
+          "sizes": [
+            {
+              "fill_model": {
+                "alpha": 2.0,
+                "beta": 2.0
+              },
+              "rate_per_side": 50,
+              "size": 1
+            },
+            {
+              "fill_model": {
+                "alpha": 1.5,
+                "beta": 1.5
+              },
+              "rate_per_side": 20,
+              "size": 5
+            },
+            {
+              "fill_model": {
+                "alpha": 1.0,
+                "beta": 1.0
+              },
+              "rate_per_side": 5,
+              "size": 20
+            }
+          ],
+          "volatility": 1.0
+        }
+      }
+    }
+  },
+  "coefficient_solver": {
+    "atol": 1e-12,
+    "method": "DOP853",
+    "rtol": 1e-10
+  },
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "forward_solver": {
+    "atol": 1e-10,
+    "method": "DOP853",
+    "rtol": 1e-08,
+    "time_steps": 60
+  },
+  "scope": "Independently specified single-bond adaptation of BEGV Model B",
+  "seed": 2026,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072,
+    2073,
+    2074,
+    2075,
+    2076,
+    2077,
+    2078,
+    2079,
+    2080,
+    2081,
+    2082,
+    2083,
+    2084,
+    2085,
+    2086,
+    2087,
+    2088,
+    2089,
+    2090,
+    2091,
+    2092,
+    2093,
+    2094,
+    2095,
+    2096,
+    2097,
+    2098,
+    2099,
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118,
+    2119,
+    2120,
+    2121,
+    2122,
+    2123,
+    2124,
+    2125,
+    2126,
+    2127,
+    2128,
+    2129,
+    2130,
+    2131,
+    2132,
+    2133,
+    2134,
+    2135,
+    2136,
+    2137,
+    2138,
+    2139,
+    2140,
+    2141,
+    2142,
+    2143,
+    2144,
+    2145,
+    2146,
+    2147,
+    2148,
+    2149,
+    2150,
+    2151,
+    2152,
+    2153,
+    2154,
+    2155,
+    2156,
+    2157,
+    2158,
+    2159,
+    2160,
+    2161,
+    2162,
+    2163,
+    2164,
+    2165,
+    2166,
+    2167,
+    2168,
+    2169,
+    2170,
+    2171,
+    2172,
+    2173,
+    2174,
+    2175,
+    2176,
+    2177,
+    2178,
+    2179,
+    2180,
+    2181,
+    2182,
+    2183,
+    2184,
+    2185,
+    2186,
+    2187,
+    2188,
+    2189,
+    2190,
+    2191,
+    2192,
+    2193,
+    2194,
+    2195,
+    2196,
+    2197,
+    2198,
+    2199,
+    2200,
+    2201,
+    2202,
+    2203,
+    2204,
+    2205,
+    2206,
+    2207,
+    2208,
+    2209,
+    2210,
+    2211,
+    2212,
+    2213,
+    2214,
+    2215,
+    2216,
+    2217,
+    2218,
+    2219,
+    2220,
+    2221,
+    2222,
+    2223,
+    2224,
+    2225,
+    2226,
+    2227,
+    2228,
+    2229,
+    2230,
+    2231,
+    2232,
+    2233,
+    2234,
+    2235,
+    2236,
+    2237,
+    2238,
+    2239,
+    2240,
+    2241,
+    2242,
+    2243,
+    2244,
+    2245,
+    2246,
+    2247,
+    2248,
+    2249,
+    2250,
+    2251,
+    2252,
+    2253,
+    2254,
+    2255,
+    2256,
+    2257,
+    2258,
+    2259,
+    2260,
+    2261,
+    2262,
+    2263,
+    2264,
+    2265,
+    2266,
+    2267,
+    2268,
+    2269,
+    2270,
+    2271,
+    2272,
+    2273,
+    2274,
+    2275,
+    2276,
+    2277,
+    2278,
+    2279,
+    2280,
+    2281
+  ],
+  "source_sha256": "4c37816224bf714dc1825a5ce1ec3473380e449d36a2525ab83e28ba28360e53",
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}

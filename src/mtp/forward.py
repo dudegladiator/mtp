@@ -1,4 +1,4 @@
-"""Independent forward inventory law for the three price-independent RFQ policies."""
+"""Independent forward inventory law for the built-in price-independent RFQ policies."""
 
 from dataclasses import dataclass
 from fractions import Fraction
@@ -8,7 +8,7 @@ from scipy.integrate import solve_ivp
 
 from mtp.events import MarketConfig
 from mtp.inventory_control import ControlConfig
-from mtp.policies import FixedSpread, InventoryPolicy, static_quote
+from mtp.policies import FixedSpread, InventoryPolicy, QuadraticPolicy, static_quote
 from mtp.simulation import DealerConfig
 
 _REWARDS = (
@@ -92,9 +92,11 @@ def evaluate_policy(
     )
     if not np.isfinite(rtol) or not np.isfinite(atol) or min(rtol, atol) <= 0:
         raise ValueError("forward tolerances must be finite and positive")
-    if not (type(policy) in (FixedSpread, InventoryPolicy) or policy is static_quote):
-        raise ValueError("unsupported policy: use fixed, static, or inventory control")
-    if isinstance(policy, InventoryPolicy) and (
+    if not (
+        type(policy) in (FixedSpread, InventoryPolicy, QuadraticPolicy) or policy is static_quote
+    ):
+        raise ValueError("unsupported policy: use a built-in price-independent policy")
+    if isinstance(policy, (InventoryPolicy, QuadraticPolicy)) and (
         policy.solution.market != market
         or policy.solution.config.inventory_limit != dealer.inventory_limit
         or policy.solution.config.inventory_step != inventory_step
@@ -132,6 +134,8 @@ def evaluate_policy(
             )
             weight = (time - solution.times[i]) / (solution.times[i + 1] - solution.times[i])
             theta = (1 - weight) * solution.values[i] + weight * solution.values[i + 1]
+        elif isinstance(policy, QuadraticPolicy):
+            a, b, _ = policy.solution.coefficients_at(time)
         for bucket, jump in zip(market.sizes, jumps):
             if bucket.rate_per_side == 0:
                 continue
@@ -146,6 +150,14 @@ def evaluate_policy(
                 for flow in market.flows:
                     if isinstance(policy, FixedSpread):
                         offsets = np.full(len(source), policy.offset)
+                    elif isinstance(policy, QuadraticPolicy):
+                        # Cancel C algebraically, before rounding full value totals.
+                        slopes = (
+                            flow.cost_per_unit
+                            + a * (2 * sign * inventories[source] + bucket.size)
+                            + sign * b
+                        )
+                        offsets = bucket.fill_model.optimal_offset(slopes)
                     elif theta is None:
                         offsets = np.full(len(source), bucket.fill_model.optimal_offset())
                     else:

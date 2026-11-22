@@ -1,0 +1,33 @@
+{
+  "risk_aversion": 0.1,
+  "inventory_step": 1,
+  "time_steps": 2400,
+  "paths": 256,
+  "timing_repeats": 7,
+  "cases": [
+    {
+      "name": "baseline",
+      "inventory_limit": 40,
+      "horizon": 1,
+      "drift": 0
+    },
+    {
+      "name": "tight_capacity",
+      "inventory_limit": 20,
+      "horizon": 1,
+      "drift": 0
+    },
+    {
+      "name": "short_horizon",
+      "inventory_limit": 40,
+      "horizon": 0.1,
+      "drift": 0
+    },
+    {
+      "name": "positive_drift",
+      "inventory_limit": 40,
+      "horizon": 1,
+      "drift": 0.2
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import math
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -6,7 +7,8 @@ import pytest
 from mtp.events import Flow, MarketConfig, SizeBucket, generate_tape
 from mtp.forward import evaluate_policy
 from mtp.inventory_control import ControlConfig, solve_inventory
-from mtp.policies import FixedSpread, InventoryPolicy, static_quote
+from mtp.policies import FixedSpread, InventoryPolicy, QuadraticPolicy, static_quote
+from mtp.quadratic_control import solve_quadratic
 from mtp.quotes import LogisticQuoteModel
 from mtp.simulation import DealerConfig, run_simulation
 
@@ -107,3 +109,47 @@ def test_seeded_replay_means_agree_with_forward_expectations_with_sampling_error
         error = abs(values.mean() - expected[key])
         standard_error = values.std(ddof=1) / np.sqrt(len(values))
         assert error < 5 * standard_error + 1e-8
+
+
+def test_quadratic_forward_law_matches_static_in_zero_risk_case_and_greedy_quotes():
+    model = MarketConfig((SizeBucket(1, 2, LogisticQuoteModel(0, 1)),), (Flow("standard", 1),))
+    dealer = DealerConfig(2)
+    solution = solve_quadratic(model, ControlConfig(2, risk_aversion=0))
+    approximate = evaluate_policy(model, QuadraticPolicy(solution), dealer)
+    reference = evaluate_policy(model, static_quote, dealer)
+    np.testing.assert_allclose(approximate.probabilities, reference.probabilities, atol=1e-12)
+    assert approximate.summary()["pnl"] == pytest.approx(reference.summary()["pnl"])
+    with pytest.raises(ValueError, match="configuration"):
+        evaluate_policy(model, QuadraticPolicy(solution), DealerConfig(4))
+    risky = solve_quadratic(model, ControlConfig(2, risk_aversion=0.3))
+    actual = evaluate_policy(model, QuadraticPolicy(risky), dealer, risk_aversion=0.3)
+    from mtp.accounting import DealerState
+    from mtp.events import RFQ
+    from mtp.policies import QuoteContext
+
+    policy = QuadraticPolicy(risky)
+    # At t=0 mass is at q=0: the initial derivative is lambda*f(delta*) on either side.
+    h = actual.times[1]
+    delta = policy(
+        QuoteContext(
+            RFQ(0, "bid", 1, "standard", 100), DealerState(0, 0), 1, model.sizes[0].fill_model
+        )
+    )
+    rate = 2 * float(model.sizes[0].fill_model.fill_probability(delta))
+    assert actual.probabilities[1, 3] / h == pytest.approx(rate, rel=0.03)
+
+
+def test_quadratic_forward_law_is_invariant_to_inventory_independent_value_shifts():
+    model = MarketConfig((SizeBucket(1, 2),), (Flow("standard", 1),))
+    dealer = DealerConfig(2)
+    solution = solve_quadratic(model, ControlConfig(2, risk_aversion=1, time_steps=40))
+    shifted = solution.coefficients.copy()
+    shifted[:, 2] += 1e16
+    shifted_solution = replace(solution, coefficients=shifted)
+    assert shifted_solution.quote(0, 0, "bid", 1, "standard") == solution.quote(
+        0, 0, "bid", 1, "standard"
+    )
+    reference = evaluate_policy(model, QuadraticPolicy(solution), dealer, risk_aversion=1)
+    actual = evaluate_policy(model, QuadraticPolicy(shifted_solution), dealer, risk_aversion=1)
+    np.testing.assert_allclose(actual.probabilities, reference.probabilities, atol=1e-12)
+    np.testing.assert_allclose(actual.totals, reference.totals, atol=1e-12)

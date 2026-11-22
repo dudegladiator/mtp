@@ -12,6 +12,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Static quote mathematics](docs/static-quoting.md) derives and verifies the static quote optimum.
 - [RFQ simulation](docs/rfq-simulation.md) explains the event engine, accounting, baseline policies, and reproducible run commands.
 - [Inventory control](docs/inventory-control.md) derives the finite-inventory HJB, quote extraction, and time-refinement checks.
+- [Quadratic approximation](docs/quadratic-approximation.md) derives and evaluates the single-bond BEGV policy.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -52,6 +53,14 @@ uv run --locked python -m mtp.cli.validate_baseline
 
 This exports [the 512-path study, confidence intervals, probability laws, and G2017 marker comparison](results/baseline-validation/README.md). The paper benchmark retains its original units and records the terminal-cost assumption.
 
+## Quadratic approximation study
+
+```bash
+uv run --locked python -m mtp.cli.compare_approximation
+```
+
+This compares the quadratic policy with a refined numerical reference in four declared regimes and exports [errors, objectives, paired simulations, and timings](results/approximation-comparison/README.md). Both use zero terminal cost and the same execution limits. Timing measurements are kept separate from deterministic research outputs.
+
 ## Verification and static quote example
 
 To solve inventory control and compare all three policies on a shared tape:
@@ -83,4 +92,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The quadratic approximation, service targets, broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic approximation and its accuracy/runtime study are available. The two-bond benchmark, service targets, broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.

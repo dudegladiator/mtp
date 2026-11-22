@@ -25,7 +25,7 @@ This target uses exponential execution intensities. The logistic model is a shar
 | Numerical method | Section 6.2: inventory limits $(75000,300000)$, grid $101\times25\times97$ for time and the two inventories, monotone implicit Euler. Equation (22) gives $\theta(T,q)=0$. Enforce model inventory admissibility. |
 | Reference and status | Figure ordinates are graphical. Preserve published units and rounded size probabilities. Declare nonlinear solver tolerances in the implementation notes, then refine the reference grid. |
 
-The collected arXiv revision is from 2022, while the journal citation year is 2021.
+The collected arXiv revision is from 2022, while the journal citation year is 2021. The [single-bond quadratic study](quadratic-approximation.md) implements the Section 3 method in a declared synthetic scenario, with zero terminal cost and explicit boundary limitations. The Section 6 two-asset figure reproduction remains pending.
 
 ## BC2026: raw service target
 

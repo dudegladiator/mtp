@@ -165,3 +165,24 @@ def test_quote_and_hamiltonian_reject_nonfinite_value_slopes(slope):
         model.optimal_offset(slope)
     with pytest.raises(ValueError, match="slope"):
         model.hamiltonian(slope)
+
+
+@pytest.mark.parametrize("slope", [-2.0, 0.0, 2.0])
+def test_hamiltonian_derivatives_match_independent_finite_differences(slope):
+    model = LogisticQuoteModel(2, 1.5)
+    first, second = model.hamiltonian_derivatives(slope)
+    h = 1e-4
+    center = model.hamiltonian(slope)
+    left, right = model.hamiltonian(slope - h), model.hamiltonian(slope + h)
+    assert first == pytest.approx((right - left) / (2 * h), rel=1e-7)
+    assert second == pytest.approx((right - 2 * center + left) / h**2, rel=1e-6)
+    assert first < 0 < second
+
+
+def test_hamiltonian_derivatives_have_exact_hand_case_and_vector_support():
+    model = LogisticQuoteModel(-2, 1)
+    assert model.hamiltonian_derivatives(0) == (-0.5, 0.125)
+    slopes = np.array([-1, 0, 1])
+    first, second = model.hamiltonian_derivatives(slopes)
+    np.testing.assert_allclose(first, [model.hamiltonian_derivatives(p)[0] for p in slopes])
+    np.testing.assert_allclose(second, [model.hamiltonian_derivatives(p)[1] for p in slopes])
