@@ -1,0 +1,73 @@
+{
+  "retrieved_at_utc": "2026-11-22T13:03:27.489518+00:00",
+  "papers": [
+    {
+      "key": "G2017",
+      "filename": "gueant-2017-optimal-market-making.pdf",
+      "title": "Optimal market making",
+      "authors": [
+        "Olivier Guéant"
+      ],
+      "citation_year": 2017,
+      "arxiv_version": "1605.01862v5",
+      "source_url": "https://arxiv.org/abs/1605.01862v5",
+      "pdf_url": "https://arxiv.org/pdf/1605.01862v5",
+      "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "size_bytes": 2253530,
+      "pages": 43,
+      "sha256": "fb61c0cbb5532f35b47aa3aac119e8feaadf9d5926d62619f50a2a7a87cf079e"
+    },
+    {
+      "key": "BEGV2021",
+      "filename": "bergault-et-al-2022-closed-form-approximations-v5.pdf",
+      "title": "Closed-form approximations in multi-asset market making",
+      "authors": [
+        "Philippe Bergault",
+        "David Evangelista",
+        "Olivier Guéant",
+        "Douglas Vieira"
+      ],
+      "citation_year": 2021,
+      "arxiv_version": "1810.04383v5",
+      "source_url": "https://arxiv.org/abs/1810.04383v5",
+      "pdf_url": "https://arxiv.org/pdf/1810.04383v5",
+      "license_url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "size_bytes": 1271280,
+      "pages": 36,
+      "sha256": "db121561778a409ffeceb9fb56ca13b61d69a61c7f1c09e512025e552ab0e6eb"
+    },
+    {
+      "key": "BC2026",
+      "filename": "barzykin-ciceri-2026-hit-ratio-target-v2.pdf",
+      "title": "Bond Market Making with a Hit-Ratio Target",
+      "authors": [
+        "Alexander Barzykin",
+        "Axel Ciceri"
+      ],
+      "citation_year": 2026,
+      "arxiv_version": "2604.20406v2",
+      "source_url": "https://arxiv.org/abs/2604.20406v2",
+      "pdf_url": "https://arxiv.org/pdf/2604.20406v2",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "size_bytes": 692330,
+      "pages": 17,
+      "sha256": "755a47768aac190d7574520f92623f87259ca20bf58f7fa8336b8da7d31beb82"
+    },
+    {
+      "key": "N2026",
+      "filename": "niang-2026-quality-adjusted-hit-ratio-v1.pdf",
+      "title": "Quality-Adjusted Hit-Ratio Targeting in Corporate Bond Market Making",
+      "authors": [
+        "Bouna Niang"
+      ],
+      "citation_year": 2026,
+      "arxiv_version": "2605.30643v1",
+      "source_url": "https://arxiv.org/abs/2605.30643v1",
+      "pdf_url": "https://arxiv.org/pdf/2605.30643v1",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "size_bytes": 2953643,
+      "pages": 37,
+      "sha256": "3138baef98758fe3693caacf80059165896b3f56162bbefc62a0ab2bb9951c37"
+    }
+  ]
+}
