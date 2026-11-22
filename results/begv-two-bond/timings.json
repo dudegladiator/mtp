@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "correlation": 0.5,
+      "solve_seconds": {
+        "numerical_reference": {
+          "maximum": 6.233691615998396,
+          "median": 6.131671197999822,
+          "minimum": 6.114036879000196
+        },
+        "quadratic_approximation": {
+          "maximum": 0.015678997999202693,
+          "median": 0.015550304000498727,
+          "minimum": 0.01521890499861911
+        }
+      },
+      "stored_coefficient_bytes": 5656,
+      "stored_value_bytes": 1959400
+    }
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "repeats": 3,
+  "source_sha256": "cad2427c943de4a9f9371860e0a25ef1727cb52a6f84d732edf3ac1da2339b4e",
+  "unit": "seconds",
+  "warmups": 1
+}

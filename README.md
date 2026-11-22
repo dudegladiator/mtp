@@ -13,6 +13,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [RFQ simulation](docs/rfq-simulation.md) explains the event engine, accounting, baseline policies, and reproducible run commands.
 - [Inventory control](docs/inventory-control.md) derives the finite-inventory HJB, quote extraction, and time-refinement checks.
 - [Quadratic approximation](docs/quadratic-approximation.md) derives and evaluates the single-bond BEGV policy.
+- [Two-bond benchmark](docs/two-bond-benchmark.md) explains covariance-aware control, matrix approximation, and BEGV graphical comparisons.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -61,6 +62,15 @@ uv run --locked python -m mtp.cli.compare_approximation
 
 This compares the quadratic policy with a refined numerical reference in four declared regimes and exports [errors, objectives, paired simulations, and timings](results/approximation-comparison/README.md). Both use zero terminal cost and the same execution limits. Timing measurements are kept separate from deterministic research outputs.
 
+## Two-bond benchmark
+
+```bash
+uv run --locked python -m mtp.cli.compare_two_asset
+uv run --locked python -m mtp.cli.compare_two_asset --config configs/begv-two-bond.json --output-dir results/begv-two-bond
+```
+
+The first command exports [the synthetic correlation study](results/two-bond-comparison/README.md). The second preserves BEGV Section 6's units and grid and exports [selected published quote-marker comparisons](results/begv-two-bond/README.md), reference refinement, and quote/value surfaces. Timings are recorded separately.
+
 ## Verification and static quote example
 
 To solve inventory control and compare all three policies on a shared tape:
@@ -92,4 +102,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic approximation and its accuracy/runtime study are available. The two-bond benchmark, service targets, broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark are available, including selected BEGV graphical comparisons. Service targets, the broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.

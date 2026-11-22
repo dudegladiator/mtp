@@ -1,0 +1,130 @@
+{
+  "scenario": "begv-section-6-two-bond",
+  "scope": "BEGV2021 Section 6 source-unit reconstruction and selected graphical comparisons",
+  "units": {
+    "cash": "euro",
+    "price": "euro per asset",
+    "quantity": "assets",
+    "time": "day"
+  },
+  "market": {
+    "assets": [
+      {
+        "sizes": [
+          {
+            "size": 6250,
+            "rate_per_side": 16.02,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 12500,
+            "rate_per_side": 10.5,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 18750,
+            "rate_per_side": 2.91,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 25000,
+            "rate_per_side": 0.57,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          }
+        ],
+        "flows": [
+          {
+            "name": "standard",
+            "probability": 1,
+            "cost_per_unit": 0
+          }
+        ],
+        "horizon": 7,
+        "initial_price": 100,
+        "drift": 0.1,
+        "volatility": 1.2
+      },
+      {
+        "sizes": [
+          {
+            "size": 6250,
+            "rate_per_side": 16.02,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 12500,
+            "rate_per_side": 10.5,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 18750,
+            "rate_per_side": 2.91,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          },
+          {
+            "size": 25000,
+            "rate_per_side": 0.57,
+            "fill_model": {
+              "alpha": 0.7,
+              "beta": 30
+            }
+          }
+        ],
+        "flows": [
+          {
+            "name": "standard",
+            "probability": 1,
+            "cost_per_unit": 0
+          }
+        ],
+        "horizon": 7,
+        "initial_price": 100,
+        "drift": -0.1,
+        "volatility": 0.6
+      }
+    ],
+    "correlation": 0.5
+  },
+  "control": {
+    "inventory_limits": [
+      75000,
+      300000
+    ],
+    "inventory_steps": [
+      6250,
+      6250
+    ],
+    "risk_aversion": 8e-06,
+    "time_steps": 100
+  },
+  "correlations": [
+    0.5
+  ],
+  "refinement_steps": [
+    200,
+    400
+  ],
+  "timing_repeats": 3,
+  "source": "../data/begv-2021/extraction.json"
+}

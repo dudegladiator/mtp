@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "correlation": -0.5,
+      "covariance": [
+        [
+          1.0,
+          -0.35
+        ],
+        [
+          -0.35,
+          0.48999999999999994
+        ]
+      ],
+      "errors": {
+        "max_quote_error": 0.1680464265739242,
+        "max_value_error": 0.44181399831134627,
+        "uniform_quote_rmse": 0.03939762075682801,
+        "uniform_value_rmse": 0.12621421640401764,
+        "worst_quote": {
+          "asset": 1,
+          "flow": "standard",
+          "inventory": [
+            -4.0,
+            -2.0
+          ],
+          "side": "ask",
+          "size": 1,
+          "time": 0.0
+        }
+      },
+      "grid": [
+        81,
+        9,
+        9
+      ],
+      "max_additivity_error": 1.3850511782473311,
+      "max_iterations_used": 2,
+      "max_scaled_residual": 7.171719330912542e-07,
+      "refinement": [
+        {
+          "compared_to_steps": 80,
+          "max_initial_quote_change": 0.0014512407427458296,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.6927639575988223e-08,
+          "max_value_change": 0.004500473957065321,
+          "time_steps": 160
+        },
+        {
+          "compared_to_steps": 160,
+          "max_initial_quote_change": 0.0007270191576640439,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.2018319967191418e-08,
+          "max_value_change": 0.002253746296047243,
+          "time_steps": 320
+        }
+      ]
+    },
+    {
+      "correlation": 0,
+      "covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.48999999999999994
+        ]
+      ],
+      "errors": {
+        "max_quote_error": 0.13381246254993073,
+        "max_value_error": 0.35762246227566363,
+        "uniform_quote_rmse": 0.03854520532644007,
+        "uniform_value_rmse": 0.12413990762131431,
+        "worst_quote": {
+          "asset": 1,
+          "flow": "standard",
+          "inventory": [
+            -4.0,
+            2.0
+          ],
+          "side": "bid",
+          "size": 1,
+          "time": 0.0
+        }
+      },
+      "grid": [
+        81,
+        9,
+        9
+      ],
+      "max_additivity_error": 8.881784197001252e-16,
+      "max_iterations_used": 2,
+      "max_scaled_residual": 1.4033563444435826e-07,
+      "refinement": [
+        {
+          "compared_to_steps": 80,
+          "max_initial_quote_change": 0.0009350017377267594,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.2271913692379416e-08,
+          "max_value_change": 0.0026105595230512257,
+          "time_steps": 160
+        },
+        {
+          "compared_to_steps": 160,
+          "max_initial_quote_change": 0.0004681365594731979,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.1214877904157063e-08,
+          "max_value_change": 0.0013067538129685197,
+          "time_steps": 320
+        }
+      ]
+    },
+    {
+      "correlation": 0.5,
+      "covariance": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          0.48999999999999994
+        ]
+      ],
+      "errors": {
+        "max_quote_error": 0.1680464265739242,
+        "max_value_error": 0.44181399831134627,
+        "uniform_quote_rmse": 0.03939762075682801,
+        "uniform_value_rmse": 0.12621421640401764,
+        "worst_quote": {
+          "asset": 1,
+          "flow": "standard",
+          "inventory": [
+            4.0,
+            -2.0
+          ],
+          "side": "ask",
+          "size": 1,
+          "time": 0.0
+        }
+      },
+      "grid": [
+        81,
+        9,
+        9
+      ],
+      "max_additivity_error": 1.3850511782473311,
+      "max_iterations_used": 2,
+      "max_scaled_residual": 7.171719330912542e-07,
+      "refinement": [
+        {
+          "compared_to_steps": 80,
+          "max_initial_quote_change": 0.0014512407427458296,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.6927639575988223e-08,
+          "max_value_change": 0.004500473957065321,
+          "time_steps": 160
+        },
+        {
+          "compared_to_steps": 160,
+          "max_initial_quote_change": 0.0007270191576640439,
+          "max_iterations_used": 2,
+          "max_scaled_residual": 2.2018319967191418e-08,
+          "max_value_change": 0.002253746296047243,
+          "time_steps": 320
+        }
+      ]
+    }
+  ],
+  "coefficient_solver": {
+    "atol": 1e-12,
+    "method": "DOP853, lot-scaled coefficients",
+    "rtol": 1e-10
+  },
+  "configuration": {
+    "inventory_limits": [
+      4,
+      4
+    ],
+    "inventory_steps": [
+      1,
+      1
+    ],
+    "risk_aversion": 0.3,
+    "time_steps": 80
+  },
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scipy": "1.18.1"
+  },
+  "numerical_solver": {
+    "atol": 1e-08,
+    "max_iterations": 30,
+    "method": "implicit Euler, damped sparse Newton",
+    "rtol": 1e-10
+  },
+  "scenario": "two-bond-correlation-synthetic",
+  "scope": "Independently specified two-bond covariance experiment",
+  "source": null,
+  "source_comparison": {
+    "max_absolute_error": null,
+    "points": 0,
+    "within_graphical_uncertainty": 0
+  },
+  "source_sha256": "cad2427c943de4a9f9371860e0a25ef1727cb52a6f84d732edf3ac1da2339b4e",
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}
