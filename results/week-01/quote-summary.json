@@ -1,0 +1,18 @@
+{
+  "scope": "Static logistic quoting with zero inventory and flow costs",
+  "price_unit": "price units per unit asset",
+  "alpha": 2.0,
+  "beta": 2.0,
+  "reference_price": 100.0,
+  "optimal_offset": 0.5237392455124328,
+  "optimal_fill_probability": 0.04532645914133468,
+  "optimal_expected_revenue": 0.023739245512432738,
+  "dealer_bid": 99.47626075448757,
+  "dealer_ask": 100.52373924551243,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

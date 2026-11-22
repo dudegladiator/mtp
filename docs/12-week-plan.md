@@ -4,7 +4,7 @@
 
 Build and explain a reproducible study of inventory-aware RFQ quoting, raw hit-ratio targeting, and quality-adjusted targeting. The final submission will contain mathematical derivations, verified implementations, a comparison study, a report, and a Streamlit demonstration.
 
-The planning assumption is approximately 15 to 20 hours of project work per week. Weeks start after the preceding review and merge. The schedule reserves the final two weeks for consolidation and presentation. Harsh can revise the workload and scope during planning review.
+The planning assumption is approximately 15 to 20 hours of project work per week. Weeks start after the preceding review and merge. Weekly evidence consists of mathematical notes, tests, tables, and exported plots. Streamlit integration starts in Week 11, followed by presentation verification in Week 12. Harsh can revise the workload and scope during review.
 
 The core scope is one bond, two synthetic flow types, and three request sizes. A two-bond numerical benchmark is included in Week 6. Larger portfolios and joint acquisition-and-quoting control are possible continuations after the core results have been evaluated.
 
@@ -27,7 +27,7 @@ For each weekly PR, provide the research question, changed files, derivation or 
 
 ## Weekly overview
 
-| Week | Focus | Main deliverable | Demonstration |
+| Week | Focus | Main deliverable | Review evidence |
 | --- | --- | --- | --- |
 | 1 | Model contract and reproducibility audit | Notation, units, paper targets, environment, static quote calculation | Explain a single quote and its fill probability |
 | 2 | RFQ simulation and accounting | Deterministic event replay and policy interface | Watch requests, fills, inventory, and cash evolve |
@@ -39,23 +39,23 @@ For each weekly PR, provide the research question, changed files, derivation or 
 | 8 | Raw-target reproduction and limitation study | BC2026 plots and controlled heterogeneous-flow experiments | Show the profit/service/flow-cost trade-off |
 | 9 | Quality-adjusted targeting | N2026 weighted target and reduction checks | Compare service allocation across flows |
 | 10 | Matched comparisons and robustness | Main comparison dataset and error analysis | Explore attained-service frontiers |
-| 11 | Research synthesis and MTP-2 direction | Complete report draft and reproducible result pack | Rehearse results and explain limitations |
+| 11 | Streamlit integration, synthesis, and MTP-2 direction | Final demo, report draft, and reproducible result pack | Rehearse results and explain limitations |
 | 12 | Final review and presentation | Verified release candidate, slides, and demo guide | Full presentation with offline fallback |
 
 ## Week 1. Model contract and source audit
 
 Read G2017's inventory-penalty model, BC2026's setup and numerical section, and N2026's relation-to-literature section. Write a common notation and units table covering reference price, dealer-side bid/ask offsets, inventory, notional, cash, covariance, RFQ opportunities, fills, and residual-cost proxy.
 
-Create a source-to-result checklist. For each proposed reproduction, identify the PDF version, printed section/equation or figure, parameters, normalization, boundary treatment, numerical scheme, and available reference values. Resolve BC2026's volatility normalization, inventory spacing, time step, and interpretation of stationary plots. Record any input that must be chosen independently.
+Create a source-to-result checklist. For each proposed reproduction, identify the PDF version, printed section/equation or figure, parameters, normalization, boundary treatment, numerical scheme, and available reference values. Audit BC2026's volatility normalization, inventory spacing, time step, and interpretation of stationary plots. Record unresolved inputs and what must be confirmed or chosen independently before reproduction.
 
-Set up a minimal Python project with dependencies, a lock or equivalent reproducible environment record, and documented local commands. Derive and implement a static logistic-fill quote optimizer, including the zero-inventory-risk case. Compare its result with an independently evaluated numerical objective. Add the initial Streamlit explanation and quote/fill-probability plot.
+Set up a minimal Python project with dependencies, a lock or equivalent reproducible environment record, and documented local commands. Derive and implement a static logistic-fill quote optimizer for zero inventory risk and flow costs. Compare its result with an independently evaluated numerical objective. Export the quote/fill-probability plot and its CSV data.
 
 **Acceptance evidence**
 
 - A source audit covers all four core papers and identifies implementable reproduction targets.
 - Sign conventions and dimensions are explicit. Cash changes and inventory directions are explained using one hand-worked RFQ.
 - The static optimum satisfies the numerical first-order check and matches an independent optimization within a documented tolerance.
-- A fresh environment can run the checks and open the initial demonstration using the documented commands.
+- A fresh environment can run the checks and regenerate the plot, CSV, and JSON summary using the documented commands.
 
 ## Week 2. Synthetic event engine and accounting
 
@@ -68,7 +68,7 @@ Implement a fixed-spread baseline, inventory and cash updates, hard inventory li
 - Hand-worked buy, sell, reject, and end-of-horizon examples agree with the ledger.
 - The same configuration and seed reproduce the same tape and results.
 - Opportunity and fill counts remain separate. An inventory-blocked RFQ remains an opportunity in the service denominator.
-- A short Streamlit replay shows price, quotes, fill decisions, inventory, and cumulative profit.
+- A short event log and exported plots show price, quotes, fill decisions, inventory, and cumulative profit.
 
 ## Week 3. Inventory-aware control
 
@@ -118,7 +118,7 @@ Vary correlation and inspect cross-inventory quote effects. Bound the grid and t
 - Diagonal covariance and independent opportunities recover the corresponding separable case.
 - Source-based figures and quote surfaces are compared where feasible.
 - Report accuracy and runtime for the selected two-bond problem.
-- The Streamlit demonstration can vary the second inventory and correlation.
+- Exported quote curves show variations in the second inventory and correlation.
 
 ## Week 7. Raw hit-ratio target
 
@@ -129,7 +129,7 @@ Implement BC2026's size-weighted instantaneous target penalty and scalar dual so
 - Zero target-penalty weight recovers the matching risk-only model.
 - The scalar solve agrees with a direct quote-space optimization for selected small states.
 - Report attained expected service, realized service, and the target parameter as separate quantities.
-- Target and penalty controls in the demonstration expose the resulting changes in quotes and risk.
+- Saved target and penalty sweeps expose the resulting changes in quotes and risk.
 
 ## Week 8. Raw-target reproduction and flow heterogeneity
 
@@ -170,15 +170,16 @@ Vary flow-cost separation, service strength, volatility, order-size mix, and est
 - Sensitivity results include neutral or adverse outcomes.
 - Tables and report figures can be regenerated from the saved result pack.
 
-## Week 11. Synthesis, report, and MTP-2 proposal
+## Week 11. Streamlit integration, synthesis, and MTP-2 proposal
 
-Complete the report draft, paper-comparison table, derivations, results, and limitations. Resolve open review findings and identify a focused MTP-2 question.
+Build the final Streamlit presentation using the verified model functions and saved results from Weeks 1 to 10. Add deterministic RFQ replay, parameter controls, source labels, and figure/table downloads. Keep batch research runs outside the app. Complete the report draft, paper-comparison table, derivations, results, and limitations. Resolve open review findings and identify a focused MTP-2 question.
 
 The working MTP-2 candidate is uncertainty-aware quality targeting. Review the robust market-making literature before making a novelty claim. Define the additional mathematical problem, relevant baselines, and the smallest feasibility experiment. Preserve alternative directions if the candidate is already covered.
 
 **Acceptance evidence**
 
 - Every central claim points to a derivation, source, or reproducible experiment.
+- The Streamlit app uses the shared implementation and reproduces the saved scenarios, with static exports available for presentation.
 - The report identifies reproduced methods, our implementations, and our additional analysis.
 - The MTP-2 proposal specifies what remains unresolved and its relationship to existing work.
 - The full results presentation has been rehearsed once and timed.

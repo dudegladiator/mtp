@@ -75,11 +75,13 @@ Introduce directories as their implementation week requires them.
 | `app.py` | Streamlit entry point consuming the shared implementation. |
 | `docs/` | Derivations, reproduction ledger, weekly evidence, and report. |
 
-Use NumPy and SciPy for numerical methods, pandas for tables, Matplotlib for export figures, and Streamlit with Plotly for the interactive views. Pin the working environment in Week 1. The application and experiment commands call the same model code.
+Week 1 uses NumPy and SciPy for numerical methods and Matplotlib for export figures. Introduce additional table and UI packages when needed. The working environment is pinned in `uv.lock`. Integrate Streamlit in Week 11, using the same model functions and saved result files as the experiment commands.
 
 ## Presentation demonstration
 
-| View | User action | What the professor sees | First week |
+Weekly review evidence uses exported plots and event logs. All interactive views below are assembled in Week 11 for one final demonstration. The final column identifies when the underlying research result becomes available.
+
+| View | User action | What the professor sees | Research week |
 | --- | --- | --- | --- |
 | Quote explanation | Change spread and inspect the fill curve | The margin versus execution trade-off | 1 |
 | RFQ replay | Step, pause, or replay a seeded scenario | Requests, dealer quotes, fills, inventory, and PnL | 2 |
