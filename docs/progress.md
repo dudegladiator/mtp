@@ -19,7 +19,7 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | Baseline validation and G2017 graphical comparison | Implemented with a declared source-input assumption | [Forward/Monte Carlo study](baseline-validation.md), 512 paired seeds, confidence intervals, and 16 Model B circles; terminal cost declared rather than recovered |
 | Single-bond quadratic approximation | Implemented and verified | [Derivation and study](quadratic-approximation.md), coefficient identities, quote/value errors, forward objectives, paired replay, and timings |
 | Two-bond benchmark | Implemented and verified on bounded two-asset problems | [Covariance reference and matrix approximation](two-bond-benchmark.md), separability, independent equation checks, correlation sweeps, time refinement, and 24 selected BEGV graphical markers |
-| Raw hit-ratio targeting | Pending | Verified dual solve and BC2026 reproduction or declared reconstruction |
+| Raw hit-ratio targeting | Implemented and verified on a declared synthetic scenario | [Exact dual, target-aware HJB, quadratic refinement, common-objective forward/replay comparisons](hit-ratio-targeting.md); BC2026 numerical figures remain pending |
 | Heterogeneous-flow and quality targeting | Pending | N2026 mechanism, reduction checks, and equally informed baselines |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
 | Final demonstration and research pack | Pending | Shared-code Streamlit app, report, figures, slides, and offline fallback |
@@ -36,4 +36,4 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Next capability
 
-Implement the BC2026 raw, size-weighted hit-ratio target and its scalar dual solve on the core single-bond model. Verify zero target-strength reduction and direct quote-space optimization. Resolve or explicitly declare the source's volatility normalization, inventory/time discretization, and stationary-policy interpretation before claiming a source-figure match.
+Resolve or explicitly declare BC2026's volatility normalization, inventory/time discretization, and stationary-policy interpretation before a source-figure reconstruction. Then investigate raw targeting under controlled heterogeneous residual costs, using equally informed baselines, before implementing the quality-weighted extension.

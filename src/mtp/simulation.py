@@ -5,7 +5,9 @@ from dataclasses import dataclass, replace
 
 from mtp.accounting import DealerState, execute_trade, inventory_change, project_inventory
 from mtp.events import EventTape, Opportunity
+from mtp.hit_ratio import HitRatioTarget
 from mtp.policies import Policy, QuoteContext
+from mtp.service_evaluation import integrate_service, service_target_for, validate_service_policy
 
 
 @dataclass(frozen=True)
@@ -69,6 +71,9 @@ class SimulationResult:
     tape: EventTape
     dealer: DealerConfig
     ledger: tuple[LedgerEntry, ...]
+    service_target: HitRatioTarget | None = None
+    service_penalty: float = 0
+    service_integral: float = 0
 
     def summary(self, risk_aversion: float = 0) -> dict:
         if not math.isfinite(risk_aversion) or risk_aversion < 0:
@@ -79,7 +84,7 @@ class SimulationResult:
             raise ValueError("inventory risk cost is outside the representable float range")
         events = self.ledger[1:-1]
         attributed = final.spread_revenue - final.flow_cost + final.price_pnl - final.terminal_cost
-        return {
+        summary = {
             **_service(events),
             "pnl": final.pnl,
             "spread_revenue": final.spread_revenue,
@@ -100,11 +105,29 @@ class SimulationResult:
                 for flow in self.tape.market.flows
             },
         }
+        if self.service_target is not None:
+            summary.update(
+                service_target=self.service_target.level,
+                service_strength=self.service_target.strength,
+                service_penalty=self.service_penalty,
+                time_average_instantaneous_service=self.service_integral / self.tape.market.horizon,
+            )
+            summary["objective"] -= self.service_penalty
+        return summary
 
 
-def run_simulation(tape: EventTape, policy: Policy, dealer: DealerConfig) -> SimulationResult:
+def run_simulation(
+    tape: EventTape,
+    policy: Policy,
+    dealer: DealerConfig,
+    *,
+    service_target: HitRatioTarget | None = None,
+) -> SimulationResult:
     """Execute full fills within hard limits, with no policy access to future randomness."""
     market = tape.market
+    service_target = service_target_for(policy, service_target)
+    if service_target is not None:
+        validate_service_policy(policy, market, dealer)
     state = DealerState(dealer.initial_inventory, dealer.initial_cash)
     initial_wealth = state.wealth(market.initial_price)
     ledger = [LedgerEntry(0, market.initial_price, state, 0, "initial")]
@@ -185,4 +208,13 @@ def run_simulation(tape: EventTape, policy: Policy, dealer: DealerConfig) -> Sim
             inventory_exposure=exposure,
         )
     )
-    return SimulationResult(tape, dealer, tuple(ledger))
+    result = SimulationResult(tape, dealer, tuple(ledger))
+    if service_target is not None:
+        penalty, integral = integrate_service(policy, market, dealer, result.ledger, service_target)
+        result = replace(
+            result,
+            service_target=service_target,
+            service_penalty=penalty,
+            service_integral=integral,
+        )
+    return result

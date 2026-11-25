@@ -14,6 +14,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Inventory control](docs/inventory-control.md) derives the finite-inventory HJB, quote extraction, and time-refinement checks.
 - [Quadratic approximation](docs/quadratic-approximation.md) derives and evaluates the single-bond BEGV policy.
 - [Two-bond benchmark](docs/two-bond-benchmark.md) explains covariance-aware control, matrix approximation, and BEGV graphical comparisons.
+- [Raw hit-ratio targeting](docs/hit-ratio-targeting.md) derives and evaluates the BC2026 service-target mechanism.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -71,6 +72,14 @@ uv run --locked python -m mtp.cli.compare_two_asset --config configs/begv-two-bo
 
 The first command exports [the synthetic correlation study](results/two-bond-comparison/README.md). The second preserves BEGV Section 6's units and grid and exports [selected published quote-marker comparisons](results/begv-two-bond/README.md), reference refinement, and quote/value surfaces. Timings are recorded separately.
 
+## Raw hit-ratio targeting
+
+```bash
+uv run --locked python -m mtp.cli.compare_hit_ratio
+```
+
+This exports [the common-objective service-target comparison](results/hit-ratio-comparison/README.md): numerical risk-only control, numerical target control, and quadratic target control on shared event tapes. The saved scenario is explicitly synthetic; preferred targets, expected service, realized hit ratios, cash PnL, and running penalties are reported separately.
+
 ## Verification and static quote example
 
 To solve inventory control and compare all three policies on a shared tape:
@@ -102,4 +111,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, three replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark are available, including selected BEGV graphical comparisons. Service targets, the broader comparison study, and final application remain to be implemented. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. BC2026 figure reconstruction, quality targeting, the broader comparison study, and final application remain. Empirical validation would require suitable data.

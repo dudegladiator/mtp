@@ -7,8 +7,10 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from mtp.events import MarketConfig
+from mtp.hit_ratio import HitRatioTarget, opportunity_volume, quote_marks
 from mtp.inventory_control import ControlConfig
-from mtp.policies import FixedSpread, InventoryPolicy, QuadraticPolicy, static_quote
+from mtp.policies import FixedSpread, HitRatioPolicy, InventoryPolicy, QuadraticPolicy, static_quote
+from mtp.service_evaluation import service_target_for
 from mtp.simulation import DealerConfig
 
 _REWARDS = (
@@ -31,6 +33,8 @@ class ForwardResult:
     inventories: np.ndarray
     probabilities: np.ndarray
     totals: tuple[float, ...]
+    service_target: HitRatioTarget | None = None
+    service_penalty: float = 0
 
     def __post_init__(self):
         for name in ("times", "inventories", "probabilities"):
@@ -53,7 +57,7 @@ class ForwardResult:
         requested = (
             2 * self.market.horizon * sum(b.size * b.rate_per_side for b in self.market.sizes)
         )
-        return metrics | dict(
+        summary = metrics | dict(
             pnl=pnl,
             objective=pnl - risk_cost,
             terminal_cost=terminal_cost,
@@ -65,6 +69,15 @@ class ForwardResult:
             max_mass_error=float(np.max(abs(self.probabilities.sum(axis=1) - 1))),
             minimum_probability=float(self.probabilities.min()),
         )
+        if self.service_target is not None:
+            summary.update(
+                service_target=self.service_target.level,
+                service_strength=self.service_target.strength,
+                service_penalty=self.service_penalty,
+                time_average_instantaneous_service=metrics["filled_volume"] / requested,
+            )
+            summary["objective"] -= self.service_penalty
+        return summary
 
 
 def evaluate_policy(
@@ -77,6 +90,7 @@ def evaluate_policy(
     time_steps: int = 120,
     rtol: float = 1e-8,
     atol: float = 1e-10,
+    service_target: HitRatioTarget | None = None,
 ) -> ForwardResult:
     """Integrate probability and reward rates, including blocked RFQ opportunities.
 
@@ -93,16 +107,20 @@ def evaluate_policy(
     if not np.isfinite(rtol) or not np.isfinite(atol) or min(rtol, atol) <= 0:
         raise ValueError("forward tolerances must be finite and positive")
     if not (
-        type(policy) in (FixedSpread, InventoryPolicy, QuadraticPolicy) or policy is static_quote
+        type(policy) in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy)
+        or policy is static_quote
     ):
         raise ValueError("unsupported policy: use a built-in price-independent policy")
-    if isinstance(policy, (InventoryPolicy, QuadraticPolicy)) and (
+    if isinstance(policy, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
         policy.solution.market != market
         or policy.solution.config.inventory_limit != dealer.inventory_limit
         or policy.solution.config.inventory_step != inventory_step
         or policy.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
     ):
         raise ValueError("policy configuration differs from the forward model")
+    service_target = service_target_for(policy, service_target)
+    volume = opportunity_volume(market) if service_target is not None else None
+    mark_indices = {(side, b.size, f.name): i for i, (side, b, f) in enumerate(quote_marks(market))}
 
     def units(value):
         ratio = Fraction(str(value)) / Fraction(str(inventory_step))
@@ -116,7 +134,7 @@ def evaluate_policy(
     )
     count = len(inventories)
     jumps = [units(b.size) for b in market.sizes]
-    initial = np.zeros(count + len(_REWARDS))
+    initial = np.zeros(count + len(_REWARDS) + (service_target is not None))
     initial[units(dealer.initial_inventory) + half] = 1
 
     def rhs(time, state):
@@ -125,6 +143,12 @@ def evaluate_policy(
         rewards = derivative[count:]
         rewards[2] = market.drift * (probabilities @ inventories)
         rewards[3] = probabilities @ inventories**2
+        service_rates = np.zeros(count) if service_target is not None else None
+        controls = (
+            policy.solution.controls_at(time, inventories)
+            if isinstance(policy, HitRatioPolicy)
+            else None
+        )
         theta = None
         if isinstance(policy, InventoryPolicy):
             solution = policy.solution
@@ -148,7 +172,12 @@ def evaluate_policy(
                 if not len(source):
                     continue
                 for flow in market.flows:
-                    if isinstance(policy, FixedSpread):
+                    if isinstance(policy, HitRatioPolicy):
+                        side = "bid" if sign == 1 else "ask"
+                        offsets = controls.offsets[
+                            source, mark_indices[(side, bucket.size, flow.name)]
+                        ]
+                    elif isinstance(policy, FixedSpread):
                         offsets = np.full(len(source), policy.offset)
                     elif isinstance(policy, QuadraticPolicy):
                         # Cancel C algebraically, before rounding full value totals.
@@ -163,11 +192,12 @@ def evaluate_policy(
                     else:
                         slopes = flow.cost_per_unit + (theta[source] - theta[target]) / bucket.size
                         offsets = bucket.fill_model.optimal_offset(slopes)
+                    fill_probability = bucket.fill_model.fill_probability(offsets)
                     flux = (
                         probabilities[source]
                         * bucket.rate_per_side
                         * flow.probability
-                        * bucket.fill_model.fill_probability(offsets)
+                        * fill_probability
                     )
                     derivative[source] -= flux
                     derivative[target] += flux
@@ -175,6 +205,15 @@ def evaluate_policy(
                     rewards[1] += bucket.size * flow.cost_per_unit * flux.sum()
                     rewards[4] += flux.sum()
                     rewards[5] += bucket.size * flux.sum()
+                    if service_target is not None:
+                        service_rates[source] += (
+                            bucket.size * bucket.rate_per_side * flow.probability * fill_probability
+                        )
+        if service_target is not None:
+            service = service_rates / volume
+            rewards[7] = probabilities @ (
+                service_target.strength * volume / 2 * (service - service_target.level) ** 2
+            )
         return derivative
 
     times = np.linspace(0, market.horizon, time_steps + 1)
@@ -201,5 +240,7 @@ def evaluate_policy(
         times,
         inventories,
         solution.y[:count].T,
-        tuple(float(value) for value in solution.y[count:, -1]),
+        tuple(float(value) for value in solution.y[count : count + len(_REWARDS), -1]),
+        service_target,
+        float(solution.y[-1, -1]) if service_target is not None else 0,
     )

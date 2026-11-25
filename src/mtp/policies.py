@@ -9,6 +9,7 @@ from mtp.events import RFQ
 from mtp.inventory_control import ControlSolution
 from mtp.quadratic_control import QuadraticSolution
 from mtp.quotes import LogisticQuoteModel
+from mtp.service_control import HitRatioQuadraticSolution, HitRatioSolution
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,10 @@ def _control_quote(solution: ControlSolution | QuadraticSolution, context: Quote
 class InventoryPolicy:
     solution: ControlSolution
 
+    def __post_init__(self):
+        if isinstance(self.solution, HitRatioSolution):
+            raise ValueError("hit-ratio solutions require HitRatioPolicy")
+
     def __call__(self, context: QuoteContext) -> float:
         return _control_quote(self.solution, context)
 
@@ -65,6 +70,18 @@ class InventoryPolicy:
 @dataclass(frozen=True)
 class QuadraticPolicy:
     solution: QuadraticSolution
+
+    def __post_init__(self):
+        if isinstance(self.solution, HitRatioQuadraticSolution):
+            raise ValueError("hit-ratio solutions require HitRatioPolicy")
+
+    def __call__(self, context: QuoteContext) -> float:
+        return _control_quote(self.solution, context)
+
+
+@dataclass(frozen=True)
+class HitRatioPolicy:
+    solution: HitRatioSolution | HitRatioQuadraticSolution
 
     def __call__(self, context: QuoteContext) -> float:
         return _control_quote(self.solution, context)

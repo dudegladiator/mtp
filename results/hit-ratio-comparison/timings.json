@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "all_forward_evaluations_seconds": 1.6906298250000873,
+      "all_replays_seconds": 1.8461366330000146,
+      "numerical_solve_seconds": 0.021955782000077306,
+      "quadratic_solve_seconds": 0.0014990499998930318,
+      "target": {
+        "level": 0.1,
+        "strength": 0
+      }
+    },
+    {
+      "all_forward_evaluations_seconds": 2.7630788460000986,
+      "all_replays_seconds": 3.5023937490000208,
+      "numerical_solve_seconds": 0.15177869600006488,
+      "quadratic_solve_seconds": 0.0012828970000100526,
+      "target": {
+        "level": 0.1,
+        "strength": 5
+      }
+    },
+    {
+      "all_forward_evaluations_seconds": 2.8880444730000363,
+      "all_replays_seconds": 4.262871623000137,
+      "numerical_solve_seconds": 0.19345521499985807,
+      "quadratic_solve_seconds": 0.0011787910000293778,
+      "target": {
+        "level": 0.1,
+        "strength": 20
+      }
+    },
+    {
+      "all_forward_evaluations_seconds": 1.7100672679998752,
+      "all_replays_seconds": 1.8055404619999535,
+      "numerical_solve_seconds": 0.021510046999992483,
+      "quadratic_solve_seconds": 0.0011803250001776178,
+      "target": {
+        "level": 0.3,
+        "strength": 0
+      }
+    },
+    {
+      "all_forward_evaluations_seconds": 4.163975317999984,
+      "all_replays_seconds": 4.256218070000159,
+      "numerical_solve_seconds": 0.1866591640000479,
+      "quadratic_solve_seconds": 0.0017752160001691664,
+      "target": {
+        "level": 0.3,
+        "strength": 5
+      }
+    },
+    {
+      "all_forward_evaluations_seconds": 3.393326472000126,
+      "all_replays_seconds": 4.485848257000043,
+      "numerical_solve_seconds": 0.2695710049999889,
+      "quadratic_solve_seconds": 0.0011220760000014707,
+      "target": {
+        "level": 0.3,
+        "strength": 20
+      }
+    }
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "protocol": "Single observed computation per entry; no performance guarantee",
+  "risk_only_solve_seconds": 0.021609192000141775,
+  "source_sha256": "350696b1c90d909cc2d565fef2d484c99ebdf9797e605459e61d215019bab5b5",
+  "unit": "seconds"
+}

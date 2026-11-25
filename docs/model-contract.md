@@ -55,6 +55,8 @@ $$
 
 Quality-weighted service inserts $w_j$ in both sums. The original opportunity denominator includes inventory-blocked requests, whose executed intensity is zero. A realized path ratio uses executed and requested volumes from that path. Mean path ratios, ratios of expected volumes, and time averages of instantaneous service must carry separate labels. Zero opportunity volume makes a realized ratio undefined.
 
+The [implemented raw service target](hit-ratio-targeting.md) adds $\kappa W(r-r^*)^2/2$ as a running noncash objective cost. It penalizes instantaneous expected service, not the final realized ratio. Every policy in a comparison must be evaluated with the same risk and service objective, including a risk-only baseline.
+
 A policy may observe the current price, time, inventory, request information, and configured flow-cost estimates. Future price increments and execution uniforms are unavailable at quote time. Synthetic generating costs and policy estimates will be recorded separately.
 
 At inventory boundaries, suppress fills that would leave the declared domain. The simulator and numerical reference use the same rule. The RFQ event engine and its hand-worked tests enforce these accounting and information rules. The [simulation notes](rfq-simulation.md) specify execution, terminal marking, and PnL attribution. The [control notes](inventory-control.md) map the objective to the finite-state HJB and quote offsets.
