@@ -1,0 +1,61 @@
+{
+  "dealer": {
+    "initial_cash": 10000,
+    "initial_inventory": 0,
+    "inventory_limit": 20,
+    "terminal_cost_per_unit": 0
+  },
+  "fixed_offset": 0.5,
+  "market": {
+    "drift": 0.0,
+    "flows": [
+      {
+        "cost_per_unit": 0,
+        "name": "low",
+        "probability": 0.5
+      },
+      {
+        "cost_per_unit": 0.8,
+        "name": "high",
+        "probability": 0.5
+      }
+    ],
+    "horizon": 1.0,
+    "initial_price": 100.0,
+    "sizes": [
+      {
+        "fill_model": {
+          "alpha": 2.0,
+          "beta": 2.0
+        },
+        "rate_per_side": 5,
+        "size": 1
+      },
+      {
+        "fill_model": {
+          "alpha": 1.5,
+          "beta": 1.5
+        },
+        "rate_per_side": 2,
+        "size": 5
+      },
+      {
+        "fill_model": {
+          "alpha": 1.0,
+          "beta": 1.0
+        },
+        "rate_per_side": 0.5,
+        "size": 20
+      }
+    ],
+    "volatility": 1.0
+  },
+  "scenario": "matched-quality-service-frontiers",
+  "seed": 42026,
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}

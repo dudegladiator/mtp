@@ -17,6 +17,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Raw hit-ratio targeting](docs/hit-ratio-targeting.md) derives and evaluates the BC2026 service-target mechanism.
 - [Raw-target studies](docs/raw-target-studies.md) document the conditional BC2026 reconstruction and controlled heterogeneous-flow comparison.
 - [Quality-adjusted targeting](docs/quality-targeting.md) derives the N2026 weighted dual and equally informed policy comparison.
+- [Matched service frontiers](docs/service-frontiers.md) calibrate attained quality service and separate economic outcomes, numerical error, and paired uncertainty.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -97,7 +98,15 @@ The first exports [conditional BC2026 graphical comparisons](results/bc-reconstr
 uv run --locked python -m mtp.cli.compare_quality
 ```
 
-This exports [the declared two-flow quality study](results/quality-comparison/README.md). All policies receive identical cost information and are scored under one common quality criterion per case. Results report both raw and quality service, actual costs, cash PnL, inventory risk, flow allocation, and paired intervals. Unit weights and zero strength provide reduction controls; matched attained-service comparisons remain pending.
+This exports [the declared two-flow quality study](results/quality-comparison/README.md). All policies receive identical cost information and are scored under one common quality criterion per case. Results report both raw and quality service, actual costs, cash PnL, inventory risk, flow allocation, and paired intervals. Unit weights and zero strength provide reduction controls.
+
+## Matched attained-service study
+
+```bash
+uv run --locked python -m mtp.cli.compare_frontiers
+```
+
+This exports [matched raw/quality policy comparisons](results/service-frontiers/README.md), target-family curves, flow allocation, compact robustness cases, and numerical checks. Matching uses one fixed reference quality metric per comparison. Disjoint pilot seeds choose a fixed final replay budget; paired final confidence intervals exclude the pilot. Economic comparisons use PnL and PnL minus inventory risk, without construction service penalties. These are synthetic curves over the declared policy families.
 
 ## Verification and static quote example
 

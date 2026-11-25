@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "cost_gap": 0.8,
+      "estimated_cost_gap": 0.8,
+      "name": "baseline",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1
+    },
+    {
+      "cost_gap": 0,
+      "estimated_cost_gap": 0,
+      "name": "equal_costs",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1
+    },
+    {
+      "cost_gap": 0.2,
+      "estimated_cost_gap": 0.2,
+      "name": "small_cost_gap",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1
+    },
+    {
+      "cost_gap": 0.8,
+      "estimated_cost_gap": 0.8,
+      "name": "higher_volatility",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1.5
+    },
+    {
+      "cost_gap": 0.8,
+      "estimated_cost_gap": 0.8,
+      "name": "smaller_requests",
+      "rates_per_side": [
+        12.5,
+        2,
+        0.125
+      ],
+      "volatility": 1
+    },
+    {
+      "cost_gap": 0.8,
+      "estimated_cost_gap": 0.4,
+      "name": "underestimated_cost",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1
+    },
+    {
+      "cost_gap": 0.8,
+      "estimated_cost_gap": 1.2,
+      "name": "overestimated_cost",
+      "rates_per_side": [
+        5,
+        2,
+        0.5
+      ],
+      "volatility": 1
+    }
+  ],
+  "forward_steps": 60,
+  "half_width": 0.5,
+  "inventory_step": 1,
+  "levels": [
+    0.02,
+    0.2,
+    0.4,
+    0.6
+  ],
+  "maximum_paths": 1024,
+  "minimum_paths": 128,
+  "pilot_paths": 32,
+  "quality_sensitivity": 3,
+  "risk_aversion": 0.03,
+  "robustness_service": 0.15,
+  "services": [
+    0.1,
+    0.15,
+    0.2
+  ],
+  "strengths": [
+    5,
+    20
+  ],
+  "time_steps": 240,
+  "tolerance": 0.0001
+}
