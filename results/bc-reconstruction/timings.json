@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "seconds": 5.5295918370002255,
+      "strength": 0.1
+    },
+    {
+      "seconds": 6.321692494000672,
+      "strength": 1
+    },
+    {
+      "seconds": 7.468251679000787,
+      "strength": 10
+    },
+    {
+      "seconds": 12.082770644999982,
+      "strength": 100
+    },
+    {
+      "seconds": 12.452104097999836,
+      "strength": 1000
+    }
+  ],
+  "protocol": "Single observed durations"
+}

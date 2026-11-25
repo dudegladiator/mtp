@@ -113,6 +113,20 @@ class SimulationResult:
                 time_average_instantaneous_service=self.service_integral / self.tape.market.horizon,
             )
             summary["objective"] -= self.service_penalty
+            for flow in self.tape.market.flows:
+                fills = [
+                    entry
+                    for entry in events
+                    if entry.outcome == "filled" and entry.opportunity.request.flow == flow.name
+                ]
+                summary["by_flow"][flow.name].update(
+                    flow_cost=sum(
+                        entry.opportunity.request.size * flow.cost_per_unit for entry in fills
+                    ),
+                    spread_revenue=sum(
+                        entry.opportunity.request.size * entry.offset for entry in fills
+                    ),
+                )
         return summary
 
 

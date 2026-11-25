@@ -1,0 +1,25 @@
+{
+  "diagnostic_strength": 10,
+  "horizons": [
+    0.25,
+    0.5,
+    1
+  ],
+  "inventory_step": 1,
+  "quote_tolerance": 0.0001,
+  "risk_aversion": 1,
+  "strengths": [
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "target": 0.1,
+  "time_steps": 3000,
+  "volatilities": [
+    0.5,
+    1,
+    2
+  ]
+}

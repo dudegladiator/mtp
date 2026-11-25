@@ -1,0 +1,4930 @@
+{
+  "cases": [
+    {
+      "cost_gap": 0,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              },
+              "low": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              }
+            },
+            "filled_volume": 3.176423444955581,
+            "fills": 0.5956449007230493,
+            "final_inventory": 2.7755575615628914e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.32758382167208716,
+            "inventory_exposure": 17.90884982005452,
+            "inventory_risk_cost": 0.2686327473008178,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": 3.0369969393792373,
+            "opportunities": 15.0,
+            "pnl": 3.305629686680055,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846889911162,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.305629686680055,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846889911162
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.9740537813353354,
+              "mean": 2.6413713096541125,
+              "samples": 128,
+              "standard_error": 0.842581902532687,
+              "upper": 4.308688837972889
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.1657102452652315,
+              "mean": 2.9363752094094906,
+              "samples": 128,
+              "standard_error": 0.8948087145350261,
+              "upper": 4.70704017355375
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              },
+              "low": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              }
+            },
+            "filled_volume": 3.176423444955581,
+            "fills": 0.5956449007230493,
+            "final_inventory": 2.7755575615628914e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.32758382167208716,
+            "inventory_exposure": 17.90884982005452,
+            "inventory_risk_cost": 0.2686327473008178,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": 3.0369969393792373,
+            "opportunities": 15.0,
+            "pnl": 3.305629686680055,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846889911162,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.305629686680055,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846889911162
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.9740537813353354,
+              "mean": 2.6413713096541125,
+              "samples": 128,
+              "standard_error": 0.842581902532687,
+              "upper": 4.308688837972889
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.1657102452652315,
+              "mean": 2.9363752094094906,
+              "samples": 128,
+              "standard_error": 0.8948087145350261,
+              "upper": 4.70704017355375
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              },
+              "low": {
+                "filled_volume": 1.5882117224777903,
+                "fills": 0.2978224503615245,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846889911161,
+                "spread_revenue": 1.652814843340028
+              }
+            },
+            "filled_volume": 3.176423444955581,
+            "fills": 0.5956449007230493,
+            "final_inventory": 2.7755575615628914e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.32758382167208716,
+            "inventory_exposure": 17.90884982005452,
+            "inventory_risk_cost": 0.2686327473008178,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": 3.0369969393792373,
+            "opportunities": 15.0,
+            "pnl": 3.305629686680055,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846889911162,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.305629686680055,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846889911162
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.9740537813353354,
+              "mean": 2.6413713096541125,
+              "samples": 128,
+              "standard_error": 0.842581902532687,
+              "upper": 4.308688837972889
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.1657102452652315,
+              "mean": 2.9363752094094906,
+              "samples": 128,
+              "standard_error": 0.8948087145350261,
+              "upper": 4.70704017355375
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 0
+      }
+    },
+    {
+      "cost_gap": 0,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 1.495369508669078,
+          "mean": 2.5,
+          "samples": 128,
+          "standard_error": 0.5076918201546766,
+          "upper": 3.5046304913309223
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 3.6712890100179347,
+          "mean": 14.579487126497188,
+          "samples": 128,
+          "standard_error": 5.512477477193121,
+          "upper": 25.48768524297644
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.05506933515026899,
+          "mean": 0.2186923068974578,
+          "samples": 128,
+          "standard_error": 0.08268716215789683,
+          "upper": 0.38231527864464665
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.16855194726745326,
+          "mean": 1.5328937980495512,
+          "samples": 128,
+          "standard_error": 0.6894726006366073,
+          "upper": 2.897235648831649
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.881445089138043,
+          "mean": 0.6057066334715699,
+          "samples": 128,
+          "standard_error": 0.7515347895698475,
+          "upper": 2.092858356081183
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -1.1632036415524774,
+          "mean": -1.145879471475439,
+          "samples": 128,
+          "standard_error": 0.008754800411670576,
+          "upper": -1.1285553013984007
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.03878935110938633,
+          "mean": 0.0393283719868929,
+          "samples": 128,
+          "standard_error": 0.000272395166943563,
+          "upper": 0.03986739286439947
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.582455329285869,
+                "fills": 0.6069592163380487,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821317143477,
+                "spread_revenue": 1.4440962062729172
+              },
+              "low": {
+                "filled_volume": 2.582455329285869,
+                "fills": 0.6069592163380487,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821317143477,
+                "spread_revenue": 1.4440962062729172
+              }
+            },
+            "filled_volume": 5.16491065857174,
+            "fills": 1.2139184326760974,
+            "final_inventory": 4.163336342344337e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.415343054712202,
+            "inventory_exposure": 24.617875509361117,
+            "inventory_risk_cost": 0.36926813264041675,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 1.3449783912624713,
+            "opportunities": 15.0,
+            "pnl": 2.8881924125458345,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.1032982131714348,
+            "requested_volume": 50.0,
+            "service_penalty": 1.1739458886429464,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.8881924125458345,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.1032982131714348
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 3.954488679769941,
+              "mean": 5.5390625,
+              "samples": 128,
+              "standard_error": 0.8007672212857976,
+              "upper": 7.123636320230059
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 19.845086873849777,
+              "mean": 34.246413776855725,
+              "samples": 128,
+              "standard_error": 7.2777363728464,
+              "upper": 48.64774067986167
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.2976763031077466,
+              "mean": 0.5136962066528359,
+              "samples": 128,
+              "standard_error": 0.109166045592696,
+              "upper": 0.7297161101979251
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.21637184744056137,
+              "mean": 1.851117900507857,
+              "samples": 128,
+              "standard_error": 0.8261218491118113,
+              "upper": 3.4858639535751528
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.7753890024952956,
+              "mean": 3.5420818428810605,
+              "samples": 128,
+              "standard_error": 0.8928013946714233,
+              "upper": 5.308774683266826
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.1628755937671476,
+              "mean": 1.1772677357203678,
+              "samples": 128,
+              "standard_error": 0.00727309474200309,
+              "upper": 1.191659877673588
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.1026000975290251,
+              "mean": 0.10318155018934795,
+              "samples": 128,
+              "standard_error": 0.0002938381444724145,
+              "upper": 0.1037630028496708
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.582455329285869,
+                "fills": 0.6069592163380487,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821317143477,
+                "spread_revenue": 1.4440962062729172
+              },
+              "low": {
+                "filled_volume": 2.582455329285869,
+                "fills": 0.6069592163380487,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821317143477,
+                "spread_revenue": 1.4440962062729172
+              }
+            },
+            "filled_volume": 5.16491065857174,
+            "fills": 1.2139184326760974,
+            "final_inventory": 4.163336342344337e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.415343054712202,
+            "inventory_exposure": 24.617875509361117,
+            "inventory_risk_cost": 0.36926813264041675,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 1.3449783912624713,
+            "opportunities": 15.0,
+            "pnl": 2.8881924125458345,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.1032982131714348,
+            "requested_volume": 50.0,
+            "service_penalty": 1.1739458886429464,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.8881924125458345,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.1032982131714348
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 3.954488679769941,
+              "mean": 5.5390625,
+              "samples": 128,
+              "standard_error": 0.8007672212857976,
+              "upper": 7.123636320230059
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 19.845086873849777,
+              "mean": 34.246413776855725,
+              "samples": 128,
+              "standard_error": 7.2777363728464,
+              "upper": 48.64774067986167
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.2976763031077466,
+              "mean": 0.5136962066528359,
+              "samples": 128,
+              "standard_error": 0.109166045592696,
+              "upper": 0.7297161101979251
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.21637184744056137,
+              "mean": 1.851117900507857,
+              "samples": 128,
+              "standard_error": 0.8261218491118113,
+              "upper": 3.4858639535751528
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.7753890024952956,
+              "mean": 3.5420818428810605,
+              "samples": 128,
+              "standard_error": 0.8928013946714233,
+              "upper": 5.308774683266826
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.1628755937671476,
+              "mean": 1.1772677357203678,
+              "samples": 128,
+              "standard_error": 0.00727309474200309,
+              "upper": 1.191659877673588
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.1026000975290251,
+              "mean": 0.10318155018934795,
+              "samples": 128,
+              "standard_error": 0.0002938381444724145,
+              "upper": 0.1037630028496708
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882115685313956,
+                "fills": 0.2978223513897576,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846274125583,
+                "spread_revenue": 1.6528148370977154
+              },
+              "low": {
+                "filled_volume": 1.5882115685313956,
+                "fills": 0.2978223513897576,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846274125583,
+                "spread_revenue": 1.6528148370977154
+              }
+            },
+            "filled_volume": 3.1764231370627907,
+            "fills": 0.595644702779515,
+            "final_inventory": -6.938893903907228e-17,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.3275837782998167,
+            "inventory_exposure": 17.90884899969679,
+            "inventory_risk_cost": 0.2686327349954518,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": 0.7029991742472919,
+            "opportunities": 15.0,
+            "pnl": 3.30562967419543,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846274125581,
+            "requested_volume": 50.0,
+            "service_penalty": 2.333997764952686,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 3.30562967419543,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846274125581
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.3392773389884711,
+              "mean": 0.318224102458306,
+              "samples": 128,
+              "standard_error": 0.8376213254311101,
+              "upper": 1.975725543905083
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.1657102452652315,
+              "mean": 2.9363752094094906,
+              "samples": 128,
+              "standard_error": 0.8948087145350261,
+              "upper": 4.70704017355375
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 2.3013440347517995,
+              "mean": 2.323147207195807,
+              "samples": 128,
+              "standard_error": 0.011018272288928831,
+              "upper": 2.344950379639814
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 5
+      }
+    },
+    {
+      "cost_gap": 0,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 3.786669901004249,
+          "mean": 5.1171875,
+          "samples": 128,
+          "standard_error": 0.6723794543475365,
+          "upper": 6.447705098995751
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 8.149790938310636,
+          "mean": 21.280951159431904,
+          "samples": 128,
+          "standard_error": 6.635855362673629,
+          "upper": 34.41211138055317
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.12224686407465951,
+          "mean": 0.3192142673914785,
+          "samples": 128,
+          "standard_error": 0.09953783044010442,
+          "upper": 0.5161816707082976
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 5.419404821987106,
+          "mean": 6.994527542385559,
+          "samples": 128,
+          "standard_error": 0.7959910910395266,
+          "upper": 8.569650262784013
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -2.672347064506912,
+          "mean": -0.9448947168155541,
+          "samples": 128,
+          "standard_error": 0.872971141327831,
+          "upper": 0.7825576308758038
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -8.341308593227131,
+          "mean": -8.258636526592593,
+          "samples": 128,
+          "standard_error": 0.04177847710956224,
+          "upper": -8.175964459958054
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.09020631770919388,
+          "mean": 0.09080398976581334,
+          "samples": 128,
+          "standard_error": 0.00030203464547322263,
+          "upper": 0.09140166182243281
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 3.869585124765117,
+                "fills": 1.1105505497465713,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1547834049906047,
+                "spread_revenue": 0.5772016958791161
+              },
+              "low": {
+                "filled_volume": 3.869585124765117,
+                "fills": 1.1105505497465713,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1547834049906047,
+                "spread_revenue": 0.5772016958791161
+              }
+            },
+            "filled_volume": 7.739170249530232,
+            "fills": 2.221101099493144,
+            "final_inventory": 3.0531133177191805e-16,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.4763650763243932,
+            "inventory_exposure": 30.576042170618297,
+            "inventory_risk_cost": 0.45864063255927445,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": -0.3318871636562333,
+            "opportunities": 15.0,
+            "pnl": 1.154403391758232,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.15478340499060464,
+            "requested_volume": 50.0,
+            "service_penalty": 1.0276499228551907,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.154403391758232,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.15478340499060464
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 6.446843277518973,
+              "mean": 8.15625,
+              "samples": 128,
+              "standard_error": 0.8638517522709406,
+              "upper": 9.865656722481027
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 25.612052350339667,
+              "mean": 40.94787780979044,
+              "samples": 128,
+              "standard_error": 7.7499868939557714,
+              "upper": 56.283703269241215
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.3841807852550949,
+              "mean": 0.6142181671468565,
+              "samples": 128,
+              "standard_error": 0.11624980340933656,
+              "upper": 0.8442555490386181
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.0352330966777954,
+              "mean": 0.3433100232564462,
+              "samples": 128,
+              "standard_error": 0.6966492374663403,
+              "upper": 1.7218531431906876
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.5154166942302283,
+              "mean": 1.9914804925939364,
+              "samples": 128,
+              "standard_error": 0.7459314871708899,
+              "upper": 3.467544290957645
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.0175812436390903,
+              "mean": 1.0339523021906338,
+              "samples": 128,
+              "standard_error": 0.008273143793277635,
+              "upper": 1.0503233607421774
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.15431570675943437,
+              "mean": 0.1546571679682684,
+              "samples": 128,
+              "standard_error": 0.00017255803414396878,
+              "upper": 0.15499862917710241
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 3.869585124765117,
+                "fills": 1.1105505497465713,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1547834049906047,
+                "spread_revenue": 0.5772016958791161
+              },
+              "low": {
+                "filled_volume": 3.869585124765117,
+                "fills": 1.1105505497465713,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1547834049906047,
+                "spread_revenue": 0.5772016958791161
+              }
+            },
+            "filled_volume": 7.739170249530232,
+            "fills": 2.221101099493144,
+            "final_inventory": 3.0531133177191805e-16,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.4763650763243932,
+            "inventory_exposure": 30.576042170618297,
+            "inventory_risk_cost": 0.45864063255927445,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": -0.3318871636562333,
+            "opportunities": 15.0,
+            "pnl": 1.154403391758232,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.15478340499060464,
+            "requested_volume": 50.0,
+            "service_penalty": 1.0276499228551907,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.154403391758232,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.15478340499060464
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 6.446843277518973,
+              "mean": 8.15625,
+              "samples": 128,
+              "standard_error": 0.8638517522709406,
+              "upper": 9.865656722481027
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 25.612052350339667,
+              "mean": 40.94787780979044,
+              "samples": 128,
+              "standard_error": 7.7499868939557714,
+              "upper": 56.283703269241215
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.3841807852550949,
+              "mean": 0.6142181671468565,
+              "samples": 128,
+              "standard_error": 0.11624980340933656,
+              "upper": 0.8442555490386181
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.0352330966777954,
+              "mean": 0.3433100232564462,
+              "samples": 128,
+              "standard_error": 0.6966492374663403,
+              "upper": 1.7218531431906876
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.5154166942302283,
+              "mean": 1.9914804925939364,
+              "samples": 128,
+              "standard_error": 0.7459314871708899,
+              "upper": 3.467544290957645
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.0175812436390903,
+              "mean": 1.0339523021906338,
+              "samples": 128,
+              "standard_error": 0.008273143793277635,
+              "upper": 1.0503233607421774
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.15431570675943437,
+              "mean": 0.1546571679682684,
+              "samples": 128,
+              "standard_error": 0.00017255803414396878,
+              "upper": 0.15499862917710241
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882115973191582,
+                "fills": 0.29782236922785005,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846389276633,
+                "spread_revenue": 1.6528148386677648
+              },
+              "low": {
+                "filled_volume": 1.5882115973191582,
+                "fills": 0.29782236922785005,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846389276633,
+                "spread_revenue": 1.6528148386677648
+              }
+            },
+            "filled_volume": 3.1764231946383163,
+            "fills": 0.5956447384557001,
+            "final_inventory": 0.0,
+            "flow_cost": 0.0,
+            "inventory_blocked": 0.32758378779580977,
+            "inventory_exposure": 17.908849206780243,
+            "inventory_risk_cost": 0.2686327381017036,
+            "max_mass_error": 2.220446049250313e-16,
+            "minimum_probability": 0.0,
+            "objective": -6.298993965676232,
+            "opportunities": 15.0,
+            "pnl": 3.305629677335529,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846389276633,
+            "requested_volume": 50.0,
+            "service_penalty": 9.335990904910057,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 3.305629677335529,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846389276633
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -8.280666945413632,
+              "mean": -6.651217519129114,
+              "samples": 128,
+              "standard_error": 0.8234451892699768,
+              "upper": -5.021768092844595
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.1657102452652315,
+              "mean": 2.9363752094094906,
+              "samples": 128,
+              "standard_error": 0.8948087145350261,
+              "upper": 4.70704017355375
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 9.205376139007198,
+              "mean": 9.292588828783227,
+              "samples": 128,
+              "standard_error": 0.044073089155715325,
+              "upper": 9.379801518559256
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 20
+      }
+    },
+    {
+      "cost_gap": 0.2,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.2,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -0.5375301266298911,
+          "mean": -0.21875,
+          "samples": 128,
+          "standard_error": 0.16109610858362594,
+          "upper": 0.10003012662989114
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -0.10750602532597818,
+          "mean": -0.04375,
+          "samples": 128,
+          "standard_error": 0.03221922171672517,
+          "upper": 0.020006025325978186
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -4.611841637024488,
+          "mean": -1.6075469668537874,
+          "samples": 128,
+          "standard_error": 1.5182256984449247,
+          "upper": 1.396747703316914
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.0691776245553673,
+          "mean": -0.024113204502806813,
+          "samples": 128,
+          "standard_error": 0.022773385476673853,
+          "upper": 0.020951215549753672
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.554394592402453,
+          "mean": 0.010733346579950093,
+          "samples": 128,
+          "standard_error": 0.2855884172718482,
+          "upper": 0.5758612855623532
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.621861634601038,
+          "mean": -0.013379857922856786,
+          "samples": 128,
+          "standard_error": 0.30749735688734897,
+          "upper": 0.5951019187553245
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.006090567220327877,
+          "mean": -0.005936733157841127,
+          "samples": 128,
+          "standard_error": 7.774031931105382e-05,
+          "upper": -0.0057828990953543765
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.2831137257384304,
+                "fills": 0.2220503052849751,
+                "flow_cost": 0.256622745147686,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.05132454902953722,
+                "spread_revenue": 1.592102715647726
+              },
+              "low": {
+                "filled_volume": 1.6001961249535903,
+                "fills": 0.2994861832588235,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06400784499814362,
+                "spread_revenue": 1.6656824493415305
+              }
+            },
+            "filled_volume": 2.8833098506920205,
+            "fills": 0.5215364885437984,
+            "final_inventory": 0.0,
+            "flow_cost": 0.25662274514768607,
+            "inventory_blocked": 0.3088923224835396,
+            "inventory_exposure": 16.68806334466608,
+            "inventory_risk_cost": 0.2503209501699912,
+            "max_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.0,
+            "objective": 2.7508414696715793,
+            "opportunities": 15.0,
+            "pnl": 3.0011624198415703,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.05766619701384041,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.257785164989256,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.05766619701384041
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.506590671988607,
+              "mean": 2.8203125,
+              "samples": 128,
+              "standard_error": 0.663891681364802,
+              "upper": 4.134034328011393
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1697048304012328,
+              "mean": 0.34375,
+              "samples": 128,
+              "standard_error": 0.08795403852979569,
+              "upper": 0.5177951695987673
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 7.130290757750318,
+              "mean": 18.05937968350475,
+              "samples": 128,
+              "standard_error": 5.523034685118763,
+              "upper": 28.988468609259186
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.1069543613662548,
+              "mean": 0.27089069525257126,
+              "samples": 128,
+              "standard_error": 0.08284552027678142,
+              "upper": 0.4348270291388877
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.7474277512430567,
+              "mean": 2.2646046562339603,
+              "samples": 128,
+              "standard_error": 0.766708069323122,
+              "upper": 3.781781561224864
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.9252664711518916,
+              "mean": 2.5354953514865315,
+              "samples": 128,
+              "standard_error": 0.8137320519106545,
+              "upper": 4.145724231821172
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.05732421505417078,
+              "mean": 0.057916445044613914,
+              "samples": 128,
+              "standard_error": 0.0002992844875730748,
+              "upper": 0.05850867503505705
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882116053223585,
+                "fills": 0.2978223726011596,
+                "flow_cost": 0.31764232106447166,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846421289433,
+                "spread_revenue": 1.6528148399754656
+              },
+              "low": {
+                "filled_volume": 1.5882116053223585,
+                "fills": 0.2978223726011596,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846421289433,
+                "spread_revenue": 1.6528148399754656
+              }
+            },
+            "filled_volume": 3.1764232106447166,
+            "fills": 0.595644745202319,
+            "final_inventory": 6.938893903907228e-17,
+            "flow_cost": 0.3176423210644717,
+            "inventory_blocked": 0.32758379304925367,
+            "inventory_exposure": 17.908849380252374,
+            "inventory_risk_cost": 0.2686327407037856,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 2.719354618182674,
+            "opportunities": 15.0,
+            "pnl": 2.9879873588864596,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846421289433,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.3056296799509313,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846421289433
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.20335080522924867,
+              "mean": 0.38750000000000007,
+              "samples": 128,
+              "standard_error": 0.09306012576755962,
+              "upper": 0.5716491947707515
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.7034172860044721,
+              "mean": 2.2538713096540097,
+              "samples": 128,
+              "standard_error": 0.7835247209050618,
+              "upper": 3.8043253333035474
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.9019791135379764,
+              "mean": 2.5488752094093883,
+              "samples": 128,
+              "standard_error": 0.832261895028601,
+              "upper": 4.1957713052808
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.2831137257384304,
+                "fills": 0.2220503052849751,
+                "flow_cost": 0.256622745147686,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.05132454902953722,
+                "spread_revenue": 1.592102715647726
+              },
+              "low": {
+                "filled_volume": 1.6001961249535903,
+                "fills": 0.2994861832588235,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06400784499814362,
+                "spread_revenue": 1.6656824493415305
+              }
+            },
+            "filled_volume": 2.8833098506920205,
+            "fills": 0.5215364885437984,
+            "final_inventory": 0.0,
+            "flow_cost": 0.25662274514768607,
+            "inventory_blocked": 0.3088923224835396,
+            "inventory_exposure": 16.68806334466608,
+            "inventory_risk_cost": 0.2503209501699912,
+            "max_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.0,
+            "objective": 2.7508414696715793,
+            "opportunities": 15.0,
+            "pnl": 3.0011624198415703,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.05766619701384041,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.257785164989256,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.05766619701384041
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.506590671988607,
+              "mean": 2.8203125,
+              "samples": 128,
+              "standard_error": 0.663891681364802,
+              "upper": 4.134034328011393
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1697048304012328,
+              "mean": 0.34375,
+              "samples": 128,
+              "standard_error": 0.08795403852979569,
+              "upper": 0.5177951695987673
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 7.130290757750318,
+              "mean": 18.05937968350475,
+              "samples": 128,
+              "standard_error": 5.523034685118763,
+              "upper": 28.988468609259186
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.1069543613662548,
+              "mean": 0.27089069525257126,
+              "samples": 128,
+              "standard_error": 0.08284552027678142,
+              "upper": 0.4348270291388877
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.7474277512430567,
+              "mean": 2.2646046562339603,
+              "samples": 128,
+              "standard_error": 0.766708069323122,
+              "upper": 3.781781561224864
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.9252664711518916,
+              "mean": 2.5354953514865315,
+              "samples": 128,
+              "standard_error": 0.8137320519106545,
+              "upper": 4.145724231821172
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.05732421505417078,
+              "mean": 0.057916445044613914,
+              "samples": 128,
+              "standard_error": 0.0002992844875730748,
+              "upper": 0.05850867503505705
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.2,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.2,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 0
+      }
+    },
+    {
+      "cost_gap": 0.2,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.2,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 1.1694301380663434,
+          "mean": 2.09375,
+          "samples": 128,
+          "standard_error": 0.46710669958716344,
+          "upper": 3.0180698619336566
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -0.0065717086872191105,
+          "mean": 0.12343750000000002,
+          "samples": 128,
+          "standard_error": 0.06570038672411921,
+          "upper": 0.25344670868721914
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 3.0941472147388076,
+          "mean": 14.677000191722296,
+          "samples": 128,
+          "standard_error": 5.853415520644134,
+          "upper": 26.259853168705785
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.04641220822108211,
+          "mean": 0.22015500287583442,
+          "samples": 128,
+          "standard_error": 0.087801232809662,
+          "upper": 0.39389779753058674
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.059952612706263064,
+          "mean": 1.2569787742380092,
+          "samples": 128,
+          "standard_error": 0.6655136377264574,
+          "upper": 2.5739101611822814
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -1.163355941676563,
+          "mean": 0.2801717379525286,
+          "samples": 128,
+          "standard_error": 0.7294893012292082,
+          "upper": 1.7236994175816203
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -1.2136383219682807,
+          "mean": -1.1969620391613147,
+          "samples": 128,
+          "standard_error": 0.008427389418040124,
+          "upper": -1.1802857563543487
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.03857169229627873,
+          "mean": 0.03907820149881358,
+          "samples": 128,
+          "standard_error": 0.0002559653337012914,
+          "upper": 0.03958471070134843
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -1.1226177933460977,
+          "mean": -0.625,
+          "samples": 128,
+          "standard_error": 0.2514720441249443,
+          "upper": -0.1273822066539022
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -0.2418595580431131,
+          "mean": -0.1453125,
+          "samples": 128,
+          "standard_error": 0.04879022889654811,
+          "upper": -0.04876544195688694
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -3.6366981064794848,
+          "mean": -1.5100339016286781,
+          "samples": 128,
+          "standard_error": 1.0747135691533152,
+          "upper": 0.6166303032221283
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.05455047159719226,
+          "mean": -0.022650508524430166,
+          "samples": 128,
+          "standard_error": 0.016120703537299726,
+          "upper": 0.009249454548331926
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.6990567284925686,
+          "mean": -0.2456627496228342,
+          "samples": 128,
+          "standard_error": 0.22912346018345608,
+          "upper": 0.20773122924690024
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.5978527686104793,
+          "mean": -0.11391475344176172,
+          "samples": 128,
+          "standard_error": 0.24455894369437148,
+          "upper": 0.3700232617269559
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.1488392343562108,
+          "mean": 0.1543985047055027,
+          "samples": 128,
+          "standard_error": 0.002809387239108034,
+          "upper": 0.1599577750547946
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.006403345518531457,
+          "mean": -0.006186903645920446,
+          "samples": 128,
+          "standard_error": 0.00010937928841677423,
+          "upper": -0.005970461773309435
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.1687808540190354,
+                "fills": 0.47642505242791505,
+                "flow_cost": 0.4337561708038071,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.08675123416076141,
+                "spread_revenue": 1.5667000638176805
+              },
+              "low": {
+                "filled_volume": 2.678466467845335,
+                "fills": 0.6317504395910706,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10713865871381341,
+                "spread_revenue": 1.425149531834694
+              }
+            },
+            "filled_volume": 4.847247321864372,
+            "fills": 1.1081754920189855,
+            "final_inventory": -5.967448757360216e-16,
+            "flow_cost": 0.43375617080380713,
+            "inventory_blocked": 0.4041768519260706,
+            "inventory_exposure": 23.67382016178784,
+            "inventory_risk_cost": 0.3551073024268176,
+            "max_mass_error": 5.551115123125783e-16,
+            "minimum_probability": 0.0,
+            "objective": 0.8706438794196873,
+            "opportunities": 15.0,
+            "pnl": 2.5580934248485683,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.09694494643728743,
+            "requested_volume": 50.0,
+            "service_penalty": 1.3323422430020633,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.991849595652375,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.09694494643728743
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 3.375436291068059,
+              "mean": 4.9140625,
+              "samples": 128,
+              "standard_error": 0.777547513529568,
+              "upper": 6.452688708931941
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.27026821239044563,
+              "mean": 0.4671875,
+              "samples": 128,
+              "standard_error": 0.09951351508116398,
+              "upper": 0.6641067876095543
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 17.98420522023234,
+              "mean": 32.736379875227044,
+              "samples": 128,
+              "standard_error": 7.455037913404237,
+              "upper": 47.48855453022175
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.2697630783034851,
+              "mean": 0.4910456981284057,
+              "samples": 128,
+              "standard_error": 0.11182556870106357,
+              "upper": 0.7123283179533263
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -0.5573696574065667,
+              "mean": 0.9929551508847838,
+              "samples": 128,
+              "standard_error": 0.7834594216921112,
+              "upper": 2.543279959176134
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.135133142073846,
+              "mean": 2.81566708943906,
+              "samples": 128,
+              "standard_error": 0.8492608435956079,
+              "upper": 4.496201036804274
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.3162291277068388,
+              "mean": 1.3316662404258706,
+              "samples": 128,
+              "standard_error": 0.0078011725921989464,
+              "upper": 1.3471033531449024
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.09640849679908847,
+              "mean": 0.09699464654342749,
+              "samples": 128,
+              "standard_error": 0.0002962118243021268,
+              "upper": 0.0975807962877665
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.582455477177653,
+                "fills": 0.6069593749422209,
+                "flow_cost": 0.5164910954355306,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821908710611,
+                "spread_revenue": 1.4440961504397063
+              },
+              "low": {
+                "filled_volume": 2.582455477177653,
+                "fills": 0.6069593749422209,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329821908710611,
+                "spread_revenue": 1.4440961504397063
+              }
+            },
+            "filled_volume": 5.164910954355304,
+            "fills": 1.2139187498844421,
+            "final_inventory": -2.636779683484747e-16,
+            "flow_cost": 0.5164910954355306,
+            "inventory_blocked": 0.41534308751993676,
+            "inventory_exposure": 24.6178756804763,
+            "inventory_risk_cost": 0.36926813520714447,
+            "max_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.0,
+            "objective": 0.8284872962333218,
+            "opportunities": 15.0,
+            "pnl": 2.371701205443882,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.10329821908710608,
+            "requested_volume": 50.0,
+            "service_penalty": 1.1739457740034158,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.8881923008794126,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.10329821908710608
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 3.954488679769941,
+              "mean": 5.5390625,
+              "samples": 128,
+              "standard_error": 0.8007672212857976,
+              "upper": 7.123636320230059
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.39438632577586535,
+              "mean": 0.6124999999999999,
+              "samples": 128,
+              "standard_error": 0.11022413635960353,
+              "upper": 0.8306136742241346
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 19.845086873849777,
+              "mean": 34.246413776855725,
+              "samples": 128,
+              "standard_error": 7.2777363728464,
+              "upper": 48.64774067986167
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.2976763031077466,
+              "mean": 0.5136962066528359,
+              "samples": 128,
+              "standard_error": 0.109166045592696,
+              "upper": 0.7297161101979251
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -0.2985202081127414,
+              "mean": 1.2386179005076183,
+              "samples": 128,
+              "standard_error": 0.7767954993688606,
+              "upper": 2.775756009127978
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 1.27158083950823,
+              "mean": 2.929581842880822,
+              "samples": 128,
+              "standard_error": 0.837873779946064,
+              "upper": 4.587582846253413
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.1628755937671476,
+              "mean": 1.1772677357203678,
+              "samples": 128,
+              "standard_error": 0.00727309474200309,
+              "upper": 1.191659877673588
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.1026000975290251,
+              "mean": 0.10318155018934795,
+              "samples": 128,
+              "standard_error": 0.0002938381444724145,
+              "upper": 0.1037630028496708
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.283113814746151,
+                "fills": 0.2220503622084067,
+                "flow_cost": 0.2566227629492301,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.051324552589846036,
+                "spread_revenue": 1.5921027333797155
+              },
+              "low": {
+                "filled_volume": 1.6001962444497677,
+                "fills": 0.29948626353352925,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.0640078497779907,
+                "spread_revenue": 1.6656824511960875
+              }
+            },
+            "filled_volume": 2.883310059195919,
+            "fills": 0.5215366257419363,
+            "final_inventory": -6.245004513516506e-16,
+            "flow_cost": 0.25662276294923014,
+            "inventory_blocked": 0.3088923349725661,
+            "inventory_exposure": 16.688063459583862,
+            "inventory_risk_cost": 0.2503209518937579,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 0.21342656126908022,
+            "opportunities": 15.0,
+            "pnl": 3.001162421626573,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.05766620118391838,
+            "requested_volume": 50.0,
+            "service_penalty": 2.537414908463735,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 3.2577851845758032,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.05766620118391838
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.506590671988607,
+              "mean": 2.8203125,
+              "samples": 128,
+              "standard_error": 0.663891681364802,
+              "upper": 4.134034328011393
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1697048304012328,
+              "mean": 0.34375,
+              "samples": 128,
+              "standard_error": 0.08795403852979569,
+              "upper": 0.5177951695987673
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 7.130290757750318,
+              "mean": 18.05937968350475,
+              "samples": 128,
+              "standard_error": 5.523034685118763,
+              "upper": 28.988468609259186
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.1069543613662548,
+              "mean": 0.27089069525257126,
+              "samples": 128,
+              "standard_error": 0.08284552027678142,
+              "upper": 0.4348270291388877
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.772407615569671,
+              "mean": -0.26402362335322493,
+              "samples": 128,
+              "standard_error": 0.7622645550863485,
+              "upper": 1.2443603688632212
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.9252664711518916,
+              "mean": 2.5354953514865315,
+              "samples": 128,
+              "standard_error": 0.8137320519106545,
+              "upper": 4.145724231821172
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 2.5073178422516156,
+              "mean": 2.528628279587185,
+              "samples": 128,
+              "standard_error": 0.010769267718377001,
+              "upper": 2.549938716922754
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.05732421505417078,
+              "mean": 0.057916445044613914,
+              "samples": 128,
+              "standard_error": 0.0002992844875730748,
+              "upper": 0.05850867503505705
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.2,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.2,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 5
+      }
+    },
+    {
+      "cost_gap": 0.2,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.2,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 3.9612042239490037,
+          "mean": 5.3515625,
+          "samples": 128,
+          "standard_error": 0.7026200477952008,
+          "upper": 6.741920776050996
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.263137892711944,
+          "mean": 0.459375,
+          "samples": 128,
+          "standard_error": 0.099168774032506,
+          "upper": 0.655612107288056
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 10.89298727598032,
+          "mean": 24.6250714227727,
+          "samples": 128,
+          "standard_error": 6.939533346002891,
+          "upper": 38.35715556956508
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.16339480913970478,
+          "mean": 0.36937607134159045,
+          "samples": 128,
+          "standard_error": 0.10409300019004336,
+          "upper": 0.5753573335434761
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 5.683001760114445,
+          "mean": 7.211653925766397,
+          "samples": 128,
+          "standard_error": 0.7725071128739889,
+          "upper": 8.740306091418349
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -2.9728164020419046,
+          "mean": -1.3285533433313788,
+          "samples": 128,
+          "standard_error": 0.8309312849781593,
+          "upper": 0.3157097153791468
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -8.990013791590588,
+          "mean": -8.909583340439365,
+          "samples": 128,
+          "standard_error": 0.040645672705723175,
+          "upper": -8.829152889288142
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.09255285840851343,
+          "mean": 0.09312396782350593,
+          "samples": 128,
+          "standard_error": 0.0002886111668986852,
+          "upper": 0.09369507723849843
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -0.5874666608544202,
+          "mean": 0.015625,
+          "samples": 128,
+          "standard_error": 0.3047734521910218,
+          "upper": 0.6187166608544202
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -0.1695369812305488,
+          "mean": -0.09687500000000002,
+          "samples": 128,
+          "standard_error": 0.036719862501994126,
+          "upper": -0.024213018769451228
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -5.100415478550957,
+          "mean": 1.7365732964870106,
+          "samples": 128,
+          "standard_error": 3.4550845365818734,
+          "upper": 8.573562071524979
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.07650623217826436,
+          "mean": 0.02604859944730515,
+          "samples": 128,
+          "standard_error": 0.05182626804872809,
+          "upper": 0.12860343107287467
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.5800394934437277,
+          "mean": -0.08156455960429866,
+          "samples": 128,
+          "standard_error": 0.25190520161015173,
+          "upper": 0.4169103742351304
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.3859810490365664,
+          "mean": 0.11546151556174777,
+          "samples": 128,
+          "standard_error": 0.25340489913528796,
+          "upper": 0.6169040801600619
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.1627651645983533,
+          "mean": 0.1709774757187414,
+          "samples": 128,
+          "standard_error": 0.004150106149837097,
+          "upper": 0.17918978683912948
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.003773724003486902,
+          "mean": -0.0036167551001485337,
+          "samples": 128,
+          "standard_error": 7.932451675636982e-05,
+          "upper": -0.0034597861968101652
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 3.42171997400812,
+                "fills": 0.944511887009338,
+                "flow_cost": 0.6843439948016241,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1368687989603248,
+                "spread_revenue": 0.9008024023020098
+              },
+              "low": {
+                "filled_volume": 4.1385647063371795,
+                "fills": 1.2055599645302035,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.1655425882534872,
+                "spread_revenue": 0.3716006615816074
+              }
+            },
+            "filled_volume": 7.5602846803452985,
+            "fills": 2.1500718515395407,
+            "final_inventory": 1.3877787807814457e-17,
+            "flow_cost": 0.6843439948016243,
+            "inventory_blocked": 0.4729463252948142,
+            "inventory_exposure": 30.19984109514876,
+            "inventory_risk_cost": 0.45299761642723135,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": -1.0607273216442912,
+            "opportunities": 15.0,
+            "pnl": 0.5880590690819933,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.15120569360690597,
+            "requested_volume": 50.0,
+            "service_penalty": 1.1957887742990532,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.2724030638836177,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.15120569360690597
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 6.460824340681165,
+              "mean": 8.171875,
+              "samples": 128,
+              "standard_error": 0.8646825186996006,
+              "upper": 9.882925659318836
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.5774457473077224,
+              "mean": 0.803125,
+              "samples": 128,
+              "standard_error": 0.11404741500399951,
+              "upper": 1.0288042526922776
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 26.823511543459475,
+              "mean": 42.68445110627745,
+              "samples": 128,
+              "standard_error": 8.015354247652354,
+              "upper": 58.545390669095426
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.40235267315189216,
+              "mean": 0.6402667665941617,
+              "samples": 128,
+              "standard_error": 0.12023031371478529,
+              "upper": 0.8781808600364313
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.967293880563632,
+              "mean": -0.6382545363483838,
+              "samples": 128,
+              "standard_error": 0.6716324156436131,
+              "upper": 0.6907848078668644
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": -0.17563487992328786,
+              "mean": 1.2069420081551527,
+              "samples": 128,
+              "standard_error": 0.698687709430791,
+              "upper": 2.589518896233593
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.186405462311521,
+              "mean": 1.204929777909375,
+              "samples": 128,
+              "standard_error": 0.009361296102545191,
+              "upper": 1.2234540935072291
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.15068169985196145,
+              "mean": 0.15104041286811987,
+              "samples": 128,
+              "standard_error": 0.00018127626590885138,
+              "upper": 0.15139912588427828
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 3.8695850432026653,
+                "fills": 1.1105503879983922,
+                "flow_cost": 0.7739170086405337,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.15478340172810662,
+                "spread_revenue": 0.5772017493389234
+              },
+              "low": {
+                "filled_volume": 3.8695850432026653,
+                "fills": 1.1105503879983922,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.15478340172810662,
+                "spread_revenue": 0.5772017493389234
+              }
+            },
+            "filled_volume": 7.739170086405332,
+            "fills": 2.221100775996785,
+            "final_inventory": 5.551115123125783e-16,
+            "flow_cost": 0.7739170086405336,
+            "inventory_blocked": 0.4763650555824122,
+            "inventory_exposure": 30.57604213915394,
+            "inventory_risk_cost": 0.4586406320873091,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": -1.1058041728560286,
+            "opportunities": 15.0,
+            "pnl": 0.3804864900373133,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.15478340172810665,
+            "requested_volume": 50.0,
+            "service_penalty": 1.0276500308060328,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.1544034986778469,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.15478340172810665
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 6.446843277518973,
+              "mean": 8.15625,
+              "samples": 128,
+              "standard_error": 0.8638517522709406,
+              "upper": 9.865656722481027
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.6683368608391702,
+              "mean": 0.8999999999999999,
+              "samples": 128,
+              "standard_error": 0.11707138276033698,
+              "upper": 1.1316631391608296
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 25.612052350339667,
+              "mean": 40.94787780979044,
+              "samples": 128,
+              "standard_error": 7.7499868939557714,
+              "upper": 56.283703269241215
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.3841807852550949,
+              "mean": 0.6142181671468565,
+              "samples": 128,
+              "standard_error": 0.11624980340933656,
+              "upper": 0.8442555490386181
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.8662243305203758,
+              "mean": -0.5566899767440855,
+              "samples": 128,
+              "standard_error": 0.6617755337517095,
+              "upper": 0.752844377032205
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": -0.2984281251259886,
+              "mean": 1.091480492593405,
+              "samples": 128,
+              "standard_error": 0.702392812151062,
+              "upper": 2.4813891103127985
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.0175812436390903,
+              "mean": 1.0339523021906338,
+              "samples": 128,
+              "standard_error": 0.008273143793277635,
+              "upper": 1.0503233607421774
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.15431570675943437,
+              "mean": 0.1546571679682684,
+              "samples": 128,
+              "standard_error": 0.00017255803414396878,
+              "upper": 0.15499862917710241
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.2831136509691483,
+                "fills": 0.2220502623350216,
+                "flow_cost": 0.2566227301938297,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.051324546038765934,
+                "spread_revenue": 1.5921026977635155
+              },
+              "low": {
+                "filled_volume": 1.6001960240385273,
+                "fills": 0.2994861216728087,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.0640078409615411,
+                "spread_revenue": 1.6656824411224196
+              }
+            },
+            "filled_volume": 2.883309675007676,
+            "fills": 0.5215363840078302,
+            "final_inventory": -1.1102230246251565e-16,
+            "flow_cost": 0.2566227301938297,
+            "inventory_blocked": 0.3088922871776237,
+            "inventory_exposure": 16.688062608773162,
+            "inventory_risk_cost": 0.2503209391315974,
+            "max_mass_error": 2.220446049250313e-16,
+            "minimum_probability": 0.0,
+            "objective": -7.398819197044323,
+            "opportunities": 15.0,
+            "pnl": 3.0011624086921054,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.05766619350015352,
+            "requested_volume": 50.0,
+            "service_penalty": 10.14966066660483,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 3.257785138885935,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.05766619350015352
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.506590671988607,
+              "mean": 2.8203125,
+              "samples": 128,
+              "standard_error": 0.663891681364802,
+              "upper": 4.134034328011393
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1697048304012328,
+              "mean": 0.34375,
+              "samples": 128,
+              "standard_error": 0.08795403852979569,
+              "upper": 0.5177951695987673
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 7.130290757750318,
+              "mean": 18.05937968350475,
+              "samples": 128,
+              "standard_error": 5.523034685118763,
+              "upper": 28.988468609259186
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.1069543613662548,
+              "mean": 0.27089069525257126,
+              "samples": 128,
+              "standard_error": 0.08284552027678142,
+              "upper": 0.4348270291388877
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -9.333438510903534,
+              "mean": -7.84990846211478,
+              "samples": 128,
+              "standard_error": 0.7497045702106055,
+              "upper": -6.366378413326027
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.9252664711518916,
+              "mean": 2.5354953514865315,
+              "samples": 128,
+              "standard_error": 0.8137320519106545,
+              "upper": 4.145724231821172
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 10.029271369006462,
+              "mean": 10.11451311834874,
+              "samples": 128,
+              "standard_error": 0.043077070873508004,
+              "upper": 10.199754867691016
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.05732421505417078,
+              "mean": 0.057916445044613914,
+              "samples": 128,
+              "standard_error": 0.0002992844875730748,
+              "upper": 0.05850867503505705
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.2,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.2,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 20
+      }
+    },
+    {
+      "cost_gap": 0.8,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.8,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -1.8470052314458782,
+          "mean": -1.140625,
+          "samples": 128,
+          "standard_error": 0.35697051654179807,
+          "upper": -0.43424476855412175
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -1.4776041851567023,
+          "mean": -0.9125,
+          "samples": 128,
+          "standard_error": 0.2855764132334384,
+          "upper": -0.3473958148432975
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -15.82711304536183,
+          "mean": -8.474361986940918,
+          "samples": 128,
+          "standard_error": 3.7157259312810584,
+          "upper": -1.1216109285200062
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.23740669568042747,
+          "mean": -0.12711542980411378,
+          "samples": 128,
+          "standard_error": 0.05573588896921588,
+          "upper": -0.01682416392780009
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.3491795198145697,
+          "mean": 0.31807708254942907,
+          "samples": 128,
+          "standard_error": 0.33719932043433976,
+          "upper": 0.9853336849134278
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.5123761056328376,
+          "mean": 0.1909616527453153,
+          "samples": 128,
+          "standard_error": 0.35543299732169287,
+          "upper": 0.8942994111234682
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.0,
+          "mean": 0.0,
+          "samples": 128,
+          "standard_error": 0.0,
+          "upper": 0.0
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.017795662867667712,
+          "mean": -0.017370915889517717,
+          "samples": 128,
+          "standard_error": 0.0002146466470040059,
+          "upper": -0.016946168911367722
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 0.6687097631188025,
+                "fills": 0.09253225737562146,
+                "flow_cost": 0.534967810495042,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.0267483905247521,
+                "spread_revenue": 1.2359406779023723
+              },
+              "low": {
+                "filled_volume": 1.6295113277300313,
+                "fills": 0.30735340382883053,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06518045310920124,
+                "spread_revenue": 1.6913175241514595
+              }
+            },
+            "filled_volume": 2.298221090848833,
+            "fills": 0.39988566120445207,
+            "final_inventory": -5.551115123125783e-17,
+            "flow_cost": 0.534967810495042,
+            "inventory_blocked": 0.26386492261729844,
+            "inventory_exposure": 13.85251150520783,
+            "inventory_risk_cost": 0.20778767257811742,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 2.1845027189806716,
+            "opportunities": 15.0,
+            "pnl": 2.392290391558789,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.045964421816976665,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 2.927258202053831,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.045964421816976665
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 0.736625133099851,
+              "mean": 1.8984375,
+              "samples": 128,
+              "standard_error": 0.5871239628097823,
+              "upper": 3.0602498669001488
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1376460148205148,
+              "mean": 0.6375,
+              "samples": 128,
+              "standard_error": 0.2526021076775679,
+              "upper": 1.1373539851794852
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 2.367736361740757,
+              "mean": 11.19256466341762,
+              "samples": 128,
+              "standard_error": 4.459642805680119,
+              "upper": 20.017392965094484
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.03551604542611134,
+              "mean": 0.1678884699512643,
+              "samples": 128,
+              "standard_error": 0.0668946420852018,
+              "upper": 0.30026089447641724
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.026973035016348845,
+              "mean": 1.409448392203644,
+              "samples": 128,
+              "standard_error": 0.6986364006128999,
+              "upper": 2.7919237493909392
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.12318117765872594,
+              "mean": 1.5773368621549082,
+              "samples": 128,
+              "standard_error": 0.73486018254542,
+              "upper": 3.0314925466510907
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.046051748195790145,
+              "mean": 0.046482262312937325,
+              "samples": 128,
+              "standard_error": 0.00021756108103704948,
+              "upper": 0.046912776430084506
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.5882116199046183,
+                "fills": 0.29782238157170926,
+                "flow_cost": 1.2705692959236952,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846479618474,
+                "spread_revenue": 1.6528148407313594
+              },
+              "low": {
+                "filled_volume": 1.5882116199046183,
+                "fills": 0.29782238157170926,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06352846479618474,
+                "spread_revenue": 1.6528148407313594
+              }
+            },
+            "filled_volume": 3.176423239809236,
+            "fills": 0.5956447631434184,
+            "final_inventory": 4.440892098500626e-16,
+            "flow_cost": 1.2705692959236952,
+            "inventory_blocked": 0.32758379726036363,
+            "inventory_exposure": 17.908849479793815,
+            "inventory_risk_cost": 0.26863274219690725,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 1.7664276433421162,
+            "opportunities": 15.0,
+            "pnl": 2.0350603855390235,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.06352846479618472,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 3.305629681462719,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.06352846479618472
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 1.6570778996391184,
+              "mean": 3.0390625,
+              "samples": 128,
+              "standard_error": 0.6983883957707164,
+              "upper": 4.421047100360882
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.8134032209169947,
+              "mean": 1.5500000000000003,
+              "samples": 128,
+              "standard_error": 0.3722405030702385,
+              "upper": 2.286596779083006
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 8.360176237474814,
+              "mean": 19.66692665035854,
+              "samples": 128,
+              "standard_error": 5.713886594808447,
+              "upper": 30.973677063242267
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.12540264356212222,
+              "mean": 0.2950038997553781,
+              "samples": 128,
+              "standard_error": 0.08570829892212671,
+              "upper": 0.464605155948634
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -0.2058251320244251,
+              "mean": 1.091371309654215,
+              "samples": 128,
+              "standard_error": 0.6555405477505716,
+              "upper": 2.388567751332855
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.026141822134200243,
+              "mean": 1.386375209409593,
+              "samples": 128,
+              "standard_error": 0.687396381236781,
+              "upper": 2.7466085966849856
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.06322072153284623,
+              "mean": 0.06385317820245504,
+              "samples": 128,
+              "standard_error": 0.00031961311201820965,
+              "upper": 0.06448563487206384
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 0.6687097631188025,
+                "fills": 0.09253225737562146,
+                "flow_cost": 0.534967810495042,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.0267483905247521,
+                "spread_revenue": 1.2359406779023723
+              },
+              "low": {
+                "filled_volume": 1.6295113277300313,
+                "fills": 0.30735340382883053,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06518045310920124,
+                "spread_revenue": 1.6913175241514595
+              }
+            },
+            "filled_volume": 2.298221090848833,
+            "fills": 0.39988566120445207,
+            "final_inventory": -5.551115123125783e-17,
+            "flow_cost": 0.534967810495042,
+            "inventory_blocked": 0.26386492261729844,
+            "inventory_exposure": 13.85251150520783,
+            "inventory_risk_cost": 0.20778767257811742,
+            "max_mass_error": 4.440892098500626e-16,
+            "minimum_probability": 0.0,
+            "objective": 2.1845027189806716,
+            "opportunities": 15.0,
+            "pnl": 2.392290391558789,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.045964421816976665,
+            "requested_volume": 50.0,
+            "service_penalty": 0.0,
+            "service_strength": 0,
+            "service_target": 0.2,
+            "spread_revenue": 2.927258202053831,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.045964421816976665
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 0.736625133099851,
+              "mean": 1.8984375,
+              "samples": 128,
+              "standard_error": 0.5871239628097823,
+              "upper": 3.0602498669001488
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1376460148205148,
+              "mean": 0.6375,
+              "samples": 128,
+              "standard_error": 0.2526021076775679,
+              "upper": 1.1373539851794852
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 2.367736361740757,
+              "mean": 11.19256466341762,
+              "samples": 128,
+              "standard_error": 4.459642805680119,
+              "upper": 20.017392965094484
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.03551604542611134,
+              "mean": 0.1678884699512643,
+              "samples": 128,
+              "standard_error": 0.0668946420852018,
+              "upper": 0.30026089447641724
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": 0.026973035016348845,
+              "mean": 1.409448392203644,
+              "samples": 128,
+              "standard_error": 0.6986364006128999,
+              "upper": 2.7919237493909392
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.12318117765872594,
+              "mean": 1.5773368621549082,
+              "samples": 128,
+              "standard_error": 0.73486018254542,
+              "upper": 3.0314925466510907
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 0.0,
+              "mean": 0.0,
+              "samples": 128,
+              "standard_error": 0.0,
+              "upper": 0.0
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.046051748195790145,
+              "mean": 0.046482262312937325,
+              "samples": 128,
+              "standard_error": 0.00021756108103704948,
+              "upper": 0.046912776430084506
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.8,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.8,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 0
+      }
+    },
+    {
+      "cost_gap": 0.8,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.8,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 1.4536780308142745,
+          "mean": 2.4140625,
+          "samples": 128,
+          "standard_error": 0.4853320135279239,
+          "upper": 3.3744469691857253
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.04555738082810479,
+          "mean": 0.6125,
+          "samples": 128,
+          "standard_error": 0.2865054691594346,
+          "upper": 1.1794426191718954
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 4.42656386774677,
+          "mean": 14.798728405345456,
+          "samples": 128,
+          "standard_error": 5.241591946966606,
+          "upper": 25.170892942944143
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.06639845801620153,
+          "mean": 0.22198092608018186,
+          "samples": 128,
+          "standard_error": 0.0786238792044991,
+          "upper": 0.3775633941441622
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 0.2923856680682696,
+          "mean": 1.2537659567840866,
+          "samples": 128,
+          "standard_error": 0.48583525271301764,
+          "upper": 2.215146245499904
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.8183936125146405,
+          "mean": 0.24815928738100013,
+          "samples": 128,
+          "standard_error": 0.5389844203533183,
+          "upper": 1.3147121872766407
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -1.2437840426580553,
+          "mean": -1.2275875954832687,
+          "samples": 128,
+          "standard_error": 0.008184903620945226,
+          "upper": -1.211391148308482
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.035827454875985716,
+          "mean": 0.03631440495492845,
+          "samples": 128,
+          "standard_error": 0.00024608109552337566,
+          "upper": 0.036801355033871185
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -2.044943055675356,
+          "mean": -1.2265625,
+          "samples": 128,
+          "standard_error": 0.4135700812142258,
+          "upper": -0.4081819443246443
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -1.81155388434231,
+          "mean": -1.2000000000000002,
+          "samples": 128,
+          "standard_error": 0.3090498520038831,
+          "upper": -0.5884461156576904
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -15.956555959521303,
+          "mean": -8.25512070809265,
+          "samples": 128,
+          "standard_error": 3.891934113428453,
+          "upper": -0.5536854566639944
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.23934833939281952,
+          "mean": -0.12382681062138971,
+          "samples": 128,
+          "standard_error": 0.058379011701426786,
+          "upper": -0.008305281849959892
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.6318285152517877,
+          "mean": 0.313052359416294,
+          "samples": 128,
+          "standard_error": 0.4774972442395906,
+          "upper": 1.2579332340843756
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -0.2525318790753788,
+          "mean": 0.7334143066545806,
+          "samples": 128,
+          "standard_error": 0.4982496728171891,
+          "upper": 1.71936049238454
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.5341783254618839,
+          "mean": 0.5441887578596765,
+          "samples": 128,
+          "standard_error": 0.005058789961508901,
+          "upper": 0.554199190257469
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.020754769591644445,
+          "mean": -0.02038488292148216,
+          "samples": 128,
+          "standard_error": 0.00018692289199471028,
+          "upper": -0.02001499625131988
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 1.2253003290017068,
+                "fills": 0.21848812758794034,
+                "flow_cost": 0.9802402632013655,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.04901201316006827,
+                "spread_revenue": 1.5300518444129645
+              },
+              "low": {
+                "filled_volume": 2.9119118436946385,
+                "fills": 0.6997864488625551,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.11647647374778554,
+                "spread_revenue": 1.3628271067411568
+              }
+            },
+            "filled_volume": 4.137212172696346,
+            "fills": 0.9182745764504953,
+            "final_inventory": 0.0,
+            "flow_cost": 0.9802402632013658,
+            "inventory_blocked": 0.3733541733710374,
+            "inventory_exposure": 21.073528629743535,
+            "inventory_risk_cost": 0.31610292944615304,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": -0.12619602958976017,
+            "opportunities": 15.0,
+            "pnl": 1.9126386879527555,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.08274424345392692,
+            "requested_volume": 50.0,
+            "service_penalty": 1.7227317880963626,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.8928789511541213,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.08274424345392692
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 2.885689680887552,
+              "mean": 4.3125,
+              "samples": 128,
+              "standard_error": 0.7210411531169278,
+              "upper": 5.739310319112448
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.5918818792235977,
+              "mean": 1.25,
+              "samples": 128,
+              "standard_error": 0.3325811723782217,
+              "upper": 1.9081181207764022
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 13.001487986619075,
+              "mean": 25.991293068763078,
+              "samples": 128,
+              "standard_error": 6.5644212897335255,
+              "upper": 38.98109815090708
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.19502231979928614,
+              "mean": 0.38986939603144616,
+              "samples": 128,
+              "standard_error": 0.09846631934600288,
+              "upper": 0.5847164722636062
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -1.4313838856328218,
+              "mean": -0.2858297400755816,
+              "samples": 128,
+              "standard_error": 0.5789078415022118,
+              "upper": 0.8597244054816586
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.5800542172434671,
+              "mean": 1.8254961495359083,
+              "samples": 128,
+              "standard_error": 0.6293863136334263,
+              "upper": 3.0709380818283494
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.7052632789118147,
+              "mean": 1.7214564935800438,
+              "samples": 128,
+              "standard_error": 0.008183270067960366,
+              "upper": 1.737649708248273
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.08225380012670172,
+              "mean": 0.08279666726786579,
+              "samples": 128,
+              "standard_error": 0.0002743388831794564,
+              "upper": 0.08333953440902986
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.5824556133489747,
+                "fills": 0.6069595163810779,
+                "flow_cost": 2.065964490679179,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329822453395898,
+                "spread_revenue": 1.4440960838441865
+              },
+              "low": {
+                "filled_volume": 2.5824556133489747,
+                "fills": 0.6069595163810779,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.10329822453395898,
+                "spread_revenue": 1.4440960838441865
+              }
+            },
+            "filled_volume": 5.164911226697948,
+            "fills": 1.2139190327621565,
+            "final_inventory": -1.3877787807814457e-16,
+            "flow_cost": 2.0659644906791788,
+            "inventory_blocked": 0.41534315626160256,
+            "inventory_exposure": 24.617876159365036,
+            "inventory_risk_cost": 0.3692681423904755,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": -0.7209860984273677,
+            "opportunities": 15.0,
+            "pnl": 0.8222276770091947,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.10329822453395897,
+            "requested_volume": 50.0,
+            "service_penalty": 1.173945633046087,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.8881921676883735,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.10329822453395897
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 3.954488679769941,
+              "mean": 5.5390625,
+              "samples": 128,
+              "standard_error": 0.8007672212857976,
+              "upper": 7.123636320230059
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 1.5775453031034614,
+              "mean": 2.4499999999999997,
+              "samples": 128,
+              "standard_error": 0.4408965454384141,
+              "upper": 3.3224546968965383
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 19.845086873849777,
+              "mean": 34.246413776855725,
+              "samples": 128,
+              "standard_error": 7.2777363728464,
+              "upper": 48.64774067986167
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.2976763031077466,
+              "mean": 0.5136962066528359,
+              "samples": 128,
+              "standard_error": 0.109166045592696,
+              "upper": 0.7297161101979251
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -2.0148175445024123,
+              "mean": -0.5988820994918758,
+              "samples": 128,
+              "standard_error": 0.7155455159902483,
+              "upper": 0.8170533455186608
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": -0.3922164527889507,
+              "mean": 1.0920818428813277,
+              "samples": 128,
+              "standard_error": 0.7500928051496952,
+              "upper": 2.576380138551606
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.1628755937671476,
+              "mean": 1.1772677357203678,
+              "samples": 128,
+              "standard_error": 0.00727309474200309,
+              "upper": 1.191659877673588
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.1026000975290251,
+              "mean": 0.10318155018934795,
+              "samples": 128,
+              "standard_error": 0.0002938381444724145,
+              "upper": 0.1037630028496708
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 0.6687097852603859,
+                "fills": 0.09253226682122635,
+                "flow_cost": 0.5349678282083088,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.026748391410415438,
+                "spread_revenue": 1.2359406951363152
+              },
+              "low": {
+                "filled_volume": 1.6295113979842197,
+                "fills": 0.3073534436564391,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06518045591936879,
+                "spread_revenue": 1.691317532435605
+              }
+            },
+            "filled_volume": 2.2982211832446056,
+            "fills": 0.3998857104776655,
+            "final_inventory": 2.7755575615628914e-17,
+            "flow_cost": 0.5349678282083089,
+            "inventory_blocked": 0.2638649430718208,
+            "inventory_exposure": 13.852512022762077,
+            "inventory_risk_cost": 0.20778768034143116,
+            "max_mass_error": 2.220446049250313e-16,
+            "minimum_probability": 0.0,
+            "objective": -0.7846392834175218,
+            "opportunities": 15.0,
+            "pnl": 2.3922903993636115,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.04596442366489211,
+            "requested_volume": 50.0,
+            "service_penalty": 2.969142002439702,
+            "service_strength": 5,
+            "service_target": 0.2,
+            "spread_revenue": 2.9272582275719206,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.04596442366489211
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 0.736625133099851,
+              "mean": 1.8984375,
+              "samples": 128,
+              "standard_error": 0.5871239628097823,
+              "upper": 3.0602498669001488
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1376460148205148,
+              "mean": 0.6375,
+              "samples": 128,
+              "standard_error": 0.2526021076775679,
+              "upper": 1.1373539851794852
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 2.367736361740757,
+              "mean": 11.19256466341762,
+              "samples": 128,
+              "standard_error": 4.459642805680119,
+              "upper": 20.017392965094484
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.03551604542611134,
+              "mean": 0.1678884699512643,
+              "samples": 128,
+              "standard_error": 0.0668946420852018,
+              "upper": 0.30026089447641724
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -2.916802995010993,
+              "mean": -1.5395956968596693,
+              "samples": 128,
+              "standard_error": 0.695974177533137,
+              "upper": -0.16238839870834587
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.12318117765872594,
+              "mean": 1.5773368621549082,
+              "samples": 128,
+              "standard_error": 0.73486018254542,
+              "upper": 3.0314925466510907
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 2.9322721846035433,
+              "mean": 2.9490440890633134,
+              "samples": 128,
+              "standard_error": 0.008475711991739767,
+              "upper": 2.9658159935230834
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.046051748195790145,
+              "mean": 0.046482262312937325,
+              "samples": 128,
+              "standard_error": 0.00021756108103704948,
+              "upper": 0.046912776430084506
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.8,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.8,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 5
+      }
+    },
+    {
+      "cost_gap": 0.8,
+      "market": {
+        "drift": 0.0,
+        "flows": [
+          {
+            "cost_per_unit": 0,
+            "name": "low",
+            "probability": 0.5
+          },
+          {
+            "cost_per_unit": 0.8,
+            "name": "high",
+            "probability": 0.5
+          }
+        ],
+        "horizon": 1.0,
+        "initial_price": 100.0,
+        "sizes": [
+          {
+            "fill_model": {
+              "alpha": 2.0,
+              "beta": 2.0
+            },
+            "rate_per_side": 5,
+            "size": 1
+          },
+          {
+            "fill_model": {
+              "alpha": 1.5,
+              "beta": 1.5
+            },
+            "rate_per_side": 2,
+            "size": 5
+          },
+          {
+            "fill_model": {
+              "alpha": 1.0,
+              "beta": 1.0
+            },
+            "rate_per_side": 0.5,
+            "size": 20
+          }
+        ],
+        "volatility": 1.0
+      },
+      "paired_informed_minus_risk_only": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": 3.7229785269993547,
+          "mean": 5.0234375,
+          "samples": 128,
+          "standard_error": 0.6571892738040543,
+          "upper": 6.323896473000645
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": 0.5734990170446144,
+          "mean": 1.3312499999999998,
+          "samples": 128,
+          "standard_error": 0.3829308179278571,
+          "upper": 2.089000982955385
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": 13.975145535235882,
+          "mean": 27.938183006808195,
+          "samples": 128,
+          "standard_error": 7.056246022793104,
+          "upper": 41.90122047838051
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": 0.2096271830285383,
+          "mean": 0.41907274510212295,
+          "samples": 128,
+          "standard_error": 0.10584369034189653,
+          "upper": 0.6285183071757076
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": 6.277436203533487,
+          "mean": 7.746005159740547,
+          "samples": 128,
+          "standard_error": 0.7421439552483422,
+          "upper": 9.214574115947608
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": -3.4624686139776966,
+          "mean": -1.944299181658124,
+          "samples": 128,
+          "standard_error": 0.7672096447883235,
+          "upper": -0.42612974933855186
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": -10.17288851189688,
+          "mean": -10.109377086500794,
+          "samples": 128,
+          "standard_error": 0.03209561270357231,
+          "upper": -10.045865661104708
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": 0.09508040581028547,
+          "mean": 0.09554521162235448,
+          "samples": 128,
+          "standard_error": 0.00023489045055278868,
+          "upper": 0.09601001743442349
+        }
+      },
+      "paired_informed_minus_unaware": {
+        "filled_volume": {
+          "confidence": 0.95,
+          "lower": -2.1439965461493684,
+          "mean": -1.234375,
+          "samples": 128,
+          "standard_error": 0.45967887935064294,
+          "upper": -0.3247534538506315
+        },
+        "flow_cost": {
+          "confidence": 0.95,
+          "lower": -2.2459223561047494,
+          "mean": -1.63125,
+          "samples": 128,
+          "standard_error": 0.31062577730063234,
+          "upper": -1.0165776438952505
+        },
+        "inventory_exposure": {
+          "confidence": 0.95,
+          "lower": -10.255994478477179,
+          "mean": -1.8171301395646253,
+          "samples": 128,
+          "standard_error": 4.26459522504146,
+          "upper": 6.621734199347928
+        },
+        "inventory_risk_cost": {
+          "confidence": 0.95,
+          "lower": -0.15383991717715767,
+          "mean": -0.02725695209346938,
+          "samples": 128,
+          "standard_error": 0.06396892837562189,
+          "upper": 0.09932601299021893
+        },
+        "objective": {
+          "confidence": 0.95,
+          "lower": -0.17552527034162646,
+          "mean": 0.6159671724339635,
+          "samples": 128,
+          "standard_error": 0.39998212514838705,
+          "upper": 1.4074596152095533
+        },
+        "pnl": {
+          "confidence": 0.95,
+          "lower": 0.45503932483112586,
+          "mean": 1.2415571879023162,
+          "samples": 128,
+          "standard_error": 0.39746821237505947,
+          "upper": 2.0280750509735066
+        },
+        "service_penalty": {
+          "confidence": 0.95,
+          "lower": 0.6379621902725332,
+          "mean": 0.652846967561822,
+          "samples": 128,
+          "standard_error": 0.007522048892408962,
+          "upper": 0.6677317448511109
+        },
+        "time_average_instantaneous_service": {
+          "confidence": 0.95,
+          "lower": -0.012884937989915812,
+          "mean": -0.012629694032976585,
+          "samples": 128,
+          "standard_error": 0.0001289879913064201,
+          "upper": -0.012374450076037359
+        }
+      },
+      "policies": {
+        "raw_informed": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 2.227493286283788,
+                "fills": 0.5383227431906754,
+                "flow_cost": 1.7819946290270308,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.08909973145135153,
+                "spread_revenue": 1.4489426030932169
+              },
+              "low": {
+                "filled_volume": 4.876120526945272,
+                "fills": 1.4807736915742828,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.19504482107781088,
+                "spread_revenue": -0.29329508289376666
+              }
+            },
+            "filled_volume": 7.103613813229063,
+            "fills": 2.0190964347649585,
+            "final_inventory": 6.106226635438361e-16,
+            "flow_cost": 1.7819946290270308,
+            "inventory_blocked": 0.46348835601329097,
+            "inventory_exposure": 28.880768754350783,
+            "inventory_risk_cost": 0.43321153131526174,
+            "max_mass_error": 3.3306690738754696e-16,
+            "minimum_probability": 0.0,
+            "objective": -2.7427728458513796,
+            "opportunities": 15.0,
+            "pnl": -0.6263471088275807,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.14207227626458127,
+            "requested_volume": 50.0,
+            "service_penalty": 1.683214205708537,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.15564752019945,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.14207227626458127
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 5.268166926681332,
+              "mean": 6.921875,
+              "samples": 128,
+              "standard_error": 0.8357043400458422,
+              "upper": 8.575583073318668
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 1.1547719976012991,
+              "mean": 1.96875,
+              "samples": 128,
+              "standard_error": 0.4113452430218355,
+              "upper": 2.782728002398701
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 23.60055941047355,
+              "mean": 39.130747670225816,
+              "samples": 128,
+              "standard_error": 7.848208483591876,
+              "upper": 54.66093592997808
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.35400839115710314,
+              "mean": 0.5869612150533872,
+              "samples": 128,
+              "standard_error": 0.11772312725387814,
+              "upper": 0.8199140389496712
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -3.8396824566526897,
+              "mean": -2.6407228043090587,
+              "samples": 128,
+              "standard_error": 0.6058964101158778,
+              "upper": -1.441763151965428
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": -1.5555993139328144,
+              "mean": -0.3669623195032159,
+              "samples": 128,
+              "standard_error": 0.6006798364298986,
+              "upper": 0.8216746749263826
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.6648559050392302,
+              "mean": 1.6867992697524556,
+              "samples": 128,
+              "standard_error": 0.011089118703550917,
+              "upper": 1.708742634465681
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.14166512612650492,
+              "mean": 0.14202747393529183,
+              "samples": 128,
+              "standard_error": 0.00018311311488104518,
+              "upper": 0.14238982174407874
+            }
+          }
+        },
+        "raw_unaware": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 3.8695852269036246,
+                "fills": 1.1105508267394564,
+                "flow_cost": 3.0956681815229015,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.154783409076145,
+                "spread_revenue": 0.5772016086607626
+              },
+              "low": {
+                "filled_volume": 3.8695852269036246,
+                "fills": 1.1105508267394564,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.154783409076145,
+                "spread_revenue": 0.5772016086607626
+              }
+            },
+            "filled_volume": 7.73917045380725,
+            "fills": 2.221101653478913,
+            "final_inventory": -1.1102230246251565e-16,
+            "flow_cost": 3.095668181522902,
+            "inventory_blocked": 0.47636516160891623,
+            "inventory_exposure": 30.57604182105029,
+            "inventory_risk_cost": 0.45864062731575433,
+            "max_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.0,
+            "objective": -3.4275553436984962,
+            "opportunities": 15.0,
+            "pnl": -1.9412649642013762,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.154783409076145,
+            "requested_volume": 50.0,
+            "service_penalty": 1.027649752181366,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 1.1544032173215257,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.154783409076145
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 6.446843277518973,
+              "mean": 8.15625,
+              "samples": 128,
+              "standard_error": 0.8638517522709406,
+              "upper": 9.865656722481027
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 2.673347443356681,
+              "mean": 3.5999999999999996,
+              "samples": 128,
+              "standard_error": 0.4682855310413479,
+              "upper": 4.5266525566433184
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 25.612052350339667,
+              "mean": 40.94787780979044,
+              "samples": 128,
+              "standard_error": 7.7499868939557714,
+              "upper": 56.283703269241215
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.3841807852550949,
+              "mean": 0.6142181671468565,
+              "samples": 128,
+              "standard_error": 0.11624980340933656,
+              "upper": 0.8442555490386181
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -4.599221620644561,
+              "mean": -3.256689976743022,
+              "samples": 128,
+              "standard_error": 0.6784507734825539,
+              "upper": -1.9141583328414835
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": -2.963179823674065,
+              "mean": -1.608519507405532,
+              "samples": 128,
+              "standard_error": 0.6845800198106258,
+              "upper": -0.2538591911369992
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 1.0175812436390903,
+              "mean": 1.0339523021906338,
+              "samples": 128,
+              "standard_error": 0.008273143793277635,
+              "upper": 1.0503233607421774
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.15431570675943437,
+              "mean": 0.1546571679682684,
+              "samples": 128,
+              "standard_error": 0.00017255803414396878,
+              "upper": 0.15499862917710241
+            }
+          }
+        },
+        "risk_only": {
+          "forward": {
+            "by_flow": {
+              "high": {
+                "filled_volume": 0.6687097672697125,
+                "fills": 0.09253225856078755,
+                "flow_cost": 0.5349678138157699,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.026748390690788503,
+                "spread_revenue": 1.2359406814146061
+              },
+              "low": {
+                "filled_volume": 1.6295113397903707,
+                "fills": 0.30735340878844913,
+                "flow_cost": 0.0,
+                "opportunities": 7.5,
+                "requested_volume": 25.0,
+                "size_weighted_service": 0.06518045359161483,
+                "spread_revenue": 1.6913175272489414
+              }
+            },
+            "filled_volume": 2.298221107060083,
+            "fills": 0.39988566734923664,
+            "final_inventory": 1.3877787807814457e-16,
+            "flow_cost": 0.53496781381577,
+            "inventory_blocked": 0.26386492920861176,
+            "inventory_exposure": 13.85251172380599,
+            "inventory_risk_cost": 0.20778767585708982,
+            "max_mass_error": 6.661338147750939e-16,
+            "minimum_probability": 0.0,
+            "objective": -9.692065523144384,
+            "opportunities": 15.0,
+            "pnl": 2.3922903948477776,
+            "price_pnl": 0.0,
+            "ratio_of_expected_volumes": 0.04596442214120166,
+            "requested_volume": 50.0,
+            "service_penalty": 11.876568242135072,
+            "service_strength": 20,
+            "service_target": 0.2,
+            "spread_revenue": 2.9272582086635475,
+            "terminal_cost": 0.0,
+            "time_average_instantaneous_service": 0.04596442214120166
+          },
+          "monte_carlo": {
+            "filled_volume": {
+              "confidence": 0.95,
+              "lower": 0.736625133099851,
+              "mean": 1.8984375,
+              "samples": 128,
+              "standard_error": 0.5871239628097823,
+              "upper": 3.0602498669001488
+            },
+            "flow_cost": {
+              "confidence": 0.95,
+              "lower": 0.1376460148205148,
+              "mean": 0.6375,
+              "samples": 128,
+              "standard_error": 0.2526021076775679,
+              "upper": 1.1373539851794852
+            },
+            "inventory_exposure": {
+              "confidence": 0.95,
+              "lower": 2.367736361740757,
+              "mean": 11.19256466341762,
+              "samples": 128,
+              "standard_error": 4.459642805680119,
+              "upper": 20.017392965094484
+            },
+            "inventory_risk_cost": {
+              "confidence": 0.95,
+              "lower": 0.03551604542611134,
+              "mean": 0.1678884699512643,
+              "samples": 128,
+              "standard_error": 0.0668946420852018,
+              "upper": 0.30026089447641724
+            },
+            "objective": {
+              "confidence": 0.95,
+              "lower": -11.74924805196947,
+              "mean": -10.386727964049609,
+              "samples": 128,
+              "standard_error": 0.6885519695076504,
+              "upper": -9.024207876129747
+            },
+            "pnl": {
+              "confidence": 0.95,
+              "lower": 0.12318117765872594,
+              "mean": 1.5773368621549082,
+              "samples": 128,
+              "standard_error": 0.73486018254542,
+              "upper": 3.0314925466510907
+            },
+            "service_penalty": {
+              "confidence": 0.95,
+              "lower": 11.729088738414173,
+              "mean": 11.796176356253254,
+              "samples": 128,
+              "standard_error": 0.03390284796695907,
+              "upper": 11.863263974092334
+            },
+            "time_average_instantaneous_service": {
+              "confidence": 0.95,
+              "lower": 0.046051748195790145,
+              "mean": 0.046482262312937325,
+              "samples": 128,
+              "standard_error": 0.00021756108103704948,
+              "upper": 0.046912776430084506
+            }
+          }
+        }
+      },
+      "policy_cost_estimates": {
+        "raw_informed": {
+          "high": 0.8,
+          "low": 0
+        },
+        "raw_unaware": {
+          "high": 0,
+          "low": 0
+        },
+        "risk_only": {
+          "high": 0.8,
+          "low": 0
+        }
+      },
+      "target": {
+        "level": 0.2,
+        "strength": 20
+      }
+    }
+  ],
+  "scope": "Controlled two-flow experiment; not a paper reproduction or matched-service frontier",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072,
+    2073,
+    2074,
+    2075,
+    2076,
+    2077,
+    2078,
+    2079,
+    2080,
+    2081,
+    2082,
+    2083,
+    2084,
+    2085,
+    2086,
+    2087,
+    2088,
+    2089,
+    2090,
+    2091,
+    2092,
+    2093,
+    2094,
+    2095,
+    2096,
+    2097,
+    2098,
+    2099,
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118,
+    2119,
+    2120,
+    2121,
+    2122,
+    2123,
+    2124,
+    2125,
+    2126,
+    2127,
+    2128,
+    2129,
+    2130,
+    2131,
+    2132,
+    2133,
+    2134,
+    2135,
+    2136,
+    2137,
+    2138,
+    2139,
+    2140,
+    2141,
+    2142,
+    2143,
+    2144,
+    2145,
+    2146,
+    2147,
+    2148,
+    2149,
+    2150,
+    2151,
+    2152,
+    2153
+  ],
+  "source_sha256": "db7615747170c90cc2ac96e4509d5ad1a0af07b4930953b7ef898933565d1155",
+  "units": {
+    "cash": "currency",
+    "price": "currency per asset unit",
+    "quantity": "asset units",
+    "time": "day"
+  }
+}

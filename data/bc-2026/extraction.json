@@ -1,0 +1,180 @@
+{
+  "source_pdf": "../../papers/barzykin-ciceri-2026-hit-ratio-target-v2.pdf",
+  "sha256": "755a47768aac190d7574520f92623f87259ca20bf58f7fa8336b8da7d31beb82",
+  "markers": "markers.csv",
+  "markers_sha256": "bc0ffde082588a00113862bfcc95d1b5021850d561da2cb6261f4233d8a33cd7",
+  "source_url": "https://arxiv.org/abs/2604.20406v2",
+  "status": "Conditional graphical reconstruction; missing published inputs are not inferred from these observations.",
+  "method": "Original 800 by 500 embedded PNGs: blue numerical curves labelled exact in Figures 1 to 3; blue service and orange objective in Figure 5. Axis tick calibration and RGB masks are recorded below. Each selected column contains one contiguous curve crossing; legends are excluded. Coordinates were not used to fit volatility or other model inputs.",
+  "calibration": [
+    {
+      "figure": 1,
+      "pdf_page": 8,
+      "image_xref": 453,
+      "image_sha256": "7b49506871455968b13186bd0542c6f0aa49a10a3f2b34a80edd6d1899c61abe",
+      "x_ticks": [
+        [
+          -40,
+          178
+        ],
+        [
+          40,
+          689
+        ]
+      ],
+      "y_ticks": [
+        [
+          4,
+          42
+        ],
+        [
+          0,
+          284
+        ]
+      ],
+      "rgb": [
+        31,
+        119,
+        180
+      ],
+      "rgb_tolerance": 12,
+      "vertical_uncertainty_pixels": 3
+    },
+    {
+      "figure": 2,
+      "pdf_page": 8,
+      "image_xref": 454,
+      "image_sha256": "7c14b521e0fa1a4f0be0716cb12a99ba158f0ccc12113dce329f8bd6b953d941",
+      "x_ticks": [
+        [
+          -40,
+          189
+        ],
+        [
+          40,
+          691
+        ]
+      ],
+      "y_ticks": [
+        [
+          0.3,
+          66
+        ],
+        [
+          0.1,
+          370
+        ]
+      ],
+      "rgb": [
+        31,
+        119,
+        180
+      ],
+      "rgb_tolerance": 12,
+      "vertical_uncertainty_pixels": 3
+    },
+    {
+      "figure": 3,
+      "pdf_page": 9,
+      "image_xref": 456,
+      "image_sha256": "1038532477f3965e73c90b3b68cab07807a330662cebd5f3a32bb5b43588d223",
+      "x_ticks": [
+        [
+          -40,
+          195
+        ],
+        [
+          40,
+          692
+        ]
+      ],
+      "y_ticks": [
+        [
+          0.2,
+          38
+        ],
+        [
+          0,
+          89
+        ]
+      ],
+      "rgb": [
+        31,
+        119,
+        180
+      ],
+      "rgb_tolerance": 12,
+      "vertical_uncertainty_pixels": 3
+    },
+    {
+      "figure": 5,
+      "pdf_page": 10,
+      "image_xref": 459,
+      "image_sha256": "1b59c536e45f1d0e3ad9daf56a524e14869e090fae7be861a55f977a79333aca",
+      "x_log10_ticks": [
+        [
+          -1,
+          122
+        ],
+        [
+          3,
+          683
+        ]
+      ],
+      "service_y_ticks": [
+        [
+          0.1,
+          30
+        ],
+        [
+          0.07,
+          405
+        ]
+      ],
+      "objective_y_ticks": [
+        [
+          260,
+          32
+        ],
+        [
+          230,
+          409
+        ]
+      ],
+      "rgb_tolerance": 12,
+      "vertical_uncertainty_pixels": 3,
+      "legend_exclusion": "x >= 530 and 180 <= y <= 250",
+      "column_rule": "Try calibrated column, then one pixel left/right if the endpoint has no matching color"
+    }
+  ],
+  "reconstruction_assumptions": {
+    "volatility": 1,
+    "price_unit": "basis point",
+    "quantity_unit": "million notional",
+    "cash_unit": "basis point times million notional",
+    "inventory_step": 1,
+    "terminal_cost": 0,
+    "initial_inventory": 0,
+    "frozen_quote_time": 0,
+    "time_steps_per_day": 3000,
+    "solve_horizons": [
+      0.25,
+      0.5,
+      1
+    ],
+    "initial_cash": 0
+  },
+  "search_audit": {
+    "date": "2026-11-25",
+    "queries": [
+      "\"2604.20406\" code github",
+      "\"Bond Market Making with a Hit-Ratio Target\" volatility supplementary",
+      "\"Barzykin\" \"Ciceri\" \"hit-ratio\" code github supplement"
+    ],
+    "primary_records": [
+      "https://arxiv.org/abs/2604.20406v2",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6627758"
+    ],
+    "outcome": "No implementation supplement was located in these searches. Direct arXiv page retrieval was unavailable. The pinned PDF remains the source; volatility, normalization, time/grid steps, and stationary extraction are unresolved."
+  }
+}

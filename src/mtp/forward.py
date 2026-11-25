@@ -5,11 +5,22 @@ from fractions import Fraction
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.sparse import csc_matrix
+from scipy.sparse.linalg import expm_multiply
 
 from mtp.events import MarketConfig
 from mtp.hit_ratio import HitRatioTarget, opportunity_volume, quote_marks
 from mtp.inventory_control import ControlConfig
-from mtp.policies import FixedSpread, HitRatioPolicy, InventoryPolicy, QuadraticPolicy, static_quote
+from mtp.policies import (
+    FixedSpread,
+    HitRatioPolicy,
+    InventoryPolicy,
+    QuadraticPolicy,
+    StationaryPolicy,
+    base_policy,
+    execution_market_matches,
+    static_quote,
+)
 from mtp.service_evaluation import service_target_for
 from mtp.simulation import DealerConfig
 
@@ -24,6 +35,39 @@ _REWARDS = (
 )
 
 
+def _stationary_law(rhs, initial, count, times):
+    """Propagate the constant Markov generator and additive rewards together.
+
+    Reward coordinates are scaled before exponentiation so currency magnitudes
+    do not inflate the matrix norm. Reward columns are zero and never feed back
+    into inventory probabilities.
+    """
+    rows, columns, data = [], [], []
+    scales = np.ones(len(initial))
+    basis = np.zeros_like(initial)
+    for column in range(count):
+        basis[column] = 1
+        rates = rhs(0, basis)
+        basis[column] = 0
+        indices = np.flatnonzero(rates)
+        rows.extend(indices)
+        columns.extend([column] * len(indices))
+        data.extend(rates[indices])
+        scales[count:] = np.maximum(scales[count:], abs(rates[count:]))
+    matrix = csc_matrix(
+        (np.asarray(data) / scales[rows], (rows, columns)), shape=(len(initial), len(initial))
+    )
+    values = expm_multiply(
+        matrix,
+        initial,
+        start=0,
+        stop=times[-1],
+        num=len(times),
+        traceA=float(matrix.diagonal().sum()),
+    )
+    return values.T * scales[:, None]
+
+
 @dataclass(frozen=True)
 class ForwardResult:
     market: MarketConfig
@@ -35,6 +79,7 @@ class ForwardResult:
     totals: tuple[float, ...]
     service_target: HitRatioTarget | None = None
     service_penalty: float = 0
+    flow_totals: tuple[tuple[float, ...], ...] = ()
 
     def __post_init__(self):
         for name in ("times", "inventories", "probabilities"):
@@ -77,6 +122,18 @@ class ForwardResult:
                 time_average_instantaneous_service=metrics["filled_volume"] / requested,
             )
             summary["objective"] -= self.service_penalty
+            summary["by_flow"] = {}
+            for flow, totals in zip(self.market.flows, self.flow_totals):
+                requested_flow = requested * flow.probability
+                row = dict(zip(("fills", "filled_volume", "spread_revenue", "flow_cost"), totals))
+                row.update(
+                    opportunities=self.market.total_rate * self.market.horizon * flow.probability,
+                    requested_volume=requested_flow,
+                    size_weighted_service=row["filled_volume"] / requested_flow
+                    if requested_flow
+                    else None,
+                )
+                summary["by_flow"][flow.name] = row
         return summary
 
 
@@ -95,7 +152,8 @@ def evaluate_policy(
     """Integrate probability and reward rates, including blocked RFQ opportunities.
 
     Cash/price-dependent callables cannot be reduced to this inventory-only law.
-    DOP853 tolerances and max step control numerical error, independently of the HJB.
+    Time-dependent policies use DOP853 with the supplied tolerances and max step.
+    Frozen policies use a constant-generator matrix exponential with scaled rewards.
     """
     config = ControlConfig(
         dealer.inventory_limit,
@@ -107,18 +165,25 @@ def evaluate_policy(
     if not np.isfinite(rtol) or not np.isfinite(atol) or min(rtol, atol) <= 0:
         raise ValueError("forward tolerances must be finite and positive")
     if not (
-        type(policy) in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy)
+        type(policy)
+        in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy, StationaryPolicy)
         or policy is static_quote
     ):
         raise ValueError("unsupported policy: use a built-in price-independent policy")
-    if isinstance(policy, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
-        policy.solution.market != market
-        or policy.solution.config.inventory_limit != dealer.inventory_limit
-        or policy.solution.config.inventory_step != inventory_step
-        or policy.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
+    quoted = base_policy(policy)
+    if isinstance(quoted, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
+        not execution_market_matches(policy, market)
+        or quoted.solution.config.inventory_limit != dealer.inventory_limit
+        or quoted.solution.config.inventory_step != inventory_step
+        or quoted.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
     ):
         raise ValueError("policy configuration differs from the forward model")
     service_target = service_target_for(policy, service_target)
+    estimated_costs = (
+        {flow.name: flow.cost_per_unit for flow in quoted.solution.market.flows}
+        if isinstance(quoted, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy))
+        else {}
+    )
     volume = opportunity_volume(market) if service_target is not None else None
     mark_indices = {(side, b.size, f.name): i for i, (side, b, f) in enumerate(quote_marks(market))}
 
@@ -134,32 +199,45 @@ def evaluate_policy(
     )
     count = len(inventories)
     jumps = [units(b.size) for b in market.sizes]
-    initial = np.zeros(count + len(_REWARDS) + (service_target is not None))
+    flow_offset = count + len(_REWARDS) + (service_target is not None)
+    initial = np.zeros(flow_offset + (4 * len(market.flows) if service_target is not None else 0))
     initial[units(dealer.initial_inventory) + half] = 1
+
+    frozen_controls = (
+        quoted.solution.controls_at(policy.quote_time, inventories)
+        if isinstance(policy, StationaryPolicy) and isinstance(quoted, HitRatioPolicy)
+        else None
+    )
 
     def rhs(time, state):
         probabilities = state[:count]
         derivative = np.zeros_like(state)
         rewards = derivative[count:]
+        quote_time = policy.quote_time if isinstance(policy, StationaryPolicy) else time
+        flow_rewards = derivative[flow_offset:].reshape(-1, 4)
         rewards[2] = market.drift * (probabilities @ inventories)
         rewards[3] = probabilities @ inventories**2
         service_rates = np.zeros(count) if service_target is not None else None
         controls = (
-            policy.solution.controls_at(time, inventories)
-            if isinstance(policy, HitRatioPolicy)
+            (
+                frozen_controls
+                if frozen_controls is not None
+                else quoted.solution.controls_at(quote_time, inventories)
+            )
+            if isinstance(quoted, HitRatioPolicy)
             else None
         )
         theta = None
-        if isinstance(policy, InventoryPolicy):
-            solution = policy.solution
+        if isinstance(quoted, InventoryPolicy):
+            solution = quoted.solution
             i = min(
-                max(int(np.searchsorted(solution.times, time, side="right")) - 1, 0),
+                max(int(np.searchsorted(solution.times, quote_time, side="right")) - 1, 0),
                 len(solution.times) - 2,
             )
-            weight = (time - solution.times[i]) / (solution.times[i + 1] - solution.times[i])
+            weight = (quote_time - solution.times[i]) / (solution.times[i + 1] - solution.times[i])
             theta = (1 - weight) * solution.values[i] + weight * solution.values[i + 1]
-        elif isinstance(policy, QuadraticPolicy):
-            a, b, _ = policy.solution.coefficients_at(time)
+        elif isinstance(quoted, QuadraticPolicy):
+            a, b, _ = quoted.solution.coefficients_at(quote_time)
         for bucket, jump in zip(market.sizes, jumps):
             if bucket.rate_per_side == 0:
                 continue
@@ -171,18 +249,18 @@ def evaluate_policy(
                 )
                 if not len(source):
                     continue
-                for flow in market.flows:
-                    if isinstance(policy, HitRatioPolicy):
+                for flow_index, flow in enumerate(market.flows):
+                    if isinstance(quoted, HitRatioPolicy):
                         side = "bid" if sign == 1 else "ask"
                         offsets = controls.offsets[
                             source, mark_indices[(side, bucket.size, flow.name)]
                         ]
-                    elif isinstance(policy, FixedSpread):
-                        offsets = np.full(len(source), policy.offset)
-                    elif isinstance(policy, QuadraticPolicy):
+                    elif isinstance(quoted, FixedSpread):
+                        offsets = np.full(len(source), quoted.offset)
+                    elif isinstance(quoted, QuadraticPolicy):
                         # Cancel C algebraically, before rounding full value totals.
                         slopes = (
-                            flow.cost_per_unit
+                            estimated_costs[flow.name]
                             + a * (2 * sign * inventories[source] + bucket.size)
                             + sign * b
                         )
@@ -190,7 +268,10 @@ def evaluate_policy(
                     elif theta is None:
                         offsets = np.full(len(source), bucket.fill_model.optimal_offset())
                     else:
-                        slopes = flow.cost_per_unit + (theta[source] - theta[target]) / bucket.size
+                        slopes = (
+                            estimated_costs[flow.name]
+                            + (theta[source] - theta[target]) / bucket.size
+                        )
                         offsets = bucket.fill_model.optimal_offset(slopes)
                     fill_probability = bucket.fill_model.fill_probability(offsets)
                     flux = (
@@ -206,6 +287,12 @@ def evaluate_policy(
                     rewards[4] += flux.sum()
                     rewards[5] += bucket.size * flux.sum()
                     if service_target is not None:
+                        flow_rewards[flow_index] += (
+                            flux.sum(),
+                            bucket.size * flux.sum(),
+                            bucket.size * (flux @ offsets),
+                            bucket.size * flow.cost_per_unit * flux.sum(),
+                        )
                         service_rates[source] += (
                             bucket.size * bucket.rate_per_side * flow.probability * fill_probability
                         )
@@ -217,30 +304,33 @@ def evaluate_policy(
         return derivative
 
     times = np.linspace(0, market.horizon, time_steps + 1)
-    solution = solve_ivp(
-        rhs,
-        (0, market.horizon),
-        initial,
-        method="DOP853",
-        t_eval=times,
-        max_step=market.horizon / time_steps,
-        rtol=rtol,
-        atol=atol,
-    )
-    if (
-        not solution.success
-        or not np.all(np.isfinite(solution.y))
-        or solution.y[:count].min() < -1e-9
-    ):
-        raise ValueError("forward integration failed: " + solution.message)
+    if isinstance(policy, StationaryPolicy):
+        values = _stationary_law(rhs, initial, count, times)
+    else:
+        solution = solve_ivp(
+            rhs,
+            (0, market.horizon),
+            initial,
+            method="DOP853",
+            t_eval=times,
+            max_step=market.horizon / time_steps,
+            rtol=rtol,
+            atol=atol,
+        )
+        if not solution.success:
+            raise ValueError("forward integration failed: " + solution.message)
+        values = solution.y
+    if not np.all(np.isfinite(values)) or values[:count].min() < -1e-9:
+        raise ValueError("forward integration produced nonfinite or negative probabilities")
     return ForwardResult(
         market,
         dealer,
         risk_aversion,
         times,
         inventories,
-        solution.y[:count].T,
-        tuple(float(value) for value in solution.y[count : count + len(_REWARDS), -1]),
+        values[:count].T,
+        tuple(float(value) for value in values[count : count + len(_REWARDS), -1]),
         service_target,
-        float(solution.y[-1, -1]) if service_target is not None else 0,
+        float(values[count + len(_REWARDS), -1]) if service_target is not None else 0,
+        tuple(tuple(float(v) for v in row) for row in values[flow_offset:, -1].reshape(-1, 4)),
     )
