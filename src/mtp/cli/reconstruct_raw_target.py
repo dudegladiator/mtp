@@ -14,6 +14,7 @@ import numpy as np
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
+from mtp.accounting import project_inventory
 from mtp.forward import evaluate_policy
 from mtp.hit_ratio import HitRatioTarget
 from mtp.inventory_control import ControlConfig
@@ -71,6 +72,7 @@ def main():
     try:
         manifest, observations = _source_data(args.source_data)
         scenario, market, dealer = load_scenario(args.config, None)
+        quote_size = min(bucket.size for bucket in market.sizes)
         study = json.loads(args.study.read_text())
         if set(study) != {
             "risk_aversion",
@@ -165,15 +167,11 @@ def main():
                             strength=target.strength,
                             policy=name,
                             inventory=float(q),
-                            ask=solution.quote(
-                                0, float(q), "ask", market.sizes[0].size, market.flows[0].name
-                            )
-                            if q - market.sizes[0].size >= -config.inventory_limit
+                            ask=solution.quote(0, float(q), "ask", quote_size, market.flows[0].name)
+                            if project_inventory(float(q), -quote_size) >= -config.inventory_limit
                             else None,
-                            bid=solution.quote(
-                                0, float(q), "bid", market.sizes[0].size, market.flows[0].name
-                            )
-                            if q + market.sizes[0].size <= config.inventory_limit
+                            bid=solution.quote(0, float(q), "bid", quote_size, market.flows[0].name)
+                            if project_inventory(float(q), quote_size) <= config.inventory_limit
                             else None,
                             service=float(controls.service[i]),
                             dual=float(controls.dual[i]),
@@ -243,6 +241,7 @@ def main():
             source_sha256=source_hash(),
             source=manifest,
             scenario=scenario,
+            quote_size=quote_size,
             study=study,
             cases=cases,
             source_comparison_status="published inputs with declared missing-input assumptions"
@@ -271,7 +270,7 @@ def main():
         for axis, key, title in zip(
             figure.subplots(1, 3),
             ("ask", "service", "dual"),
-            ("Size-1 ask offset", "Instantaneous expected service", "Applied dual"),
+            (f"Size-{quote_size:g} ask offset", "Instantaneous expected service", "Applied dual"),
         ):
             for name in ("numerical", "quadratic"):
                 rows = [

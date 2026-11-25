@@ -1,7 +1,10 @@
+import csv
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 
 def run(module, config, study, output, *extra):
@@ -80,13 +83,22 @@ def test_flow_study_exports_information_controls_and_is_repeatable(tmp_path):
     }
 
 
-def test_reconstruction_exports_convergence_and_checks_source_before_writes(tmp_path):
+@pytest.mark.parametrize("step,limit,inventory", [(1, 3, -2), (0.1, 0.3, -0.2)])
+def test_reconstruction_exports_convergence_and_checks_source_before_writes(
+    tmp_path, step, limit, inventory
+):
     config, study = inputs(tmp_path)
+    scenario = json.loads(config.read_text())
+    smallest = scenario["market"]["sizes"][0]
+    smallest["size"] = step
+    scenario["market"]["sizes"] = [{**smallest, "size": 2 * step}, smallest]
+    scenario["dealer"]["inventory_limit"] = limit
+    config.write_text(json.dumps(scenario))
     study.write_text(
         json.dumps(
             dict(
                 risk_aversion=1,
-                inventory_step=1,
+                inventory_step=step,
                 time_steps=40,
                 horizons=[0.25, 0.5, 1],
                 target=0.1,
@@ -101,6 +113,22 @@ def test_reconstruction_exports_convergence_and_checks_source_before_writes(tmp_
     result = run("reconstruct_raw_target", config, study, output)
     assert result.returncode == 0, result.stderr
     summary = json.loads((output / "summary.json").read_text())
+    with (output / "quotes.csv").open(newline="") as stream:
+        quotes = list(csv.DictReader(stream))
+    boundary = next(
+        row
+        for row in quotes
+        if row["policy"] == "numerical" and float(row["inventory"]) == inventory
+    )
+    # The smallest ask exactly reaches the limit; twice that size is blocked.
+    assert boundary["ask"] != ""
+    opposite = next(
+        row
+        for row in quotes
+        if row["policy"] == "numerical" and float(row["inventory"]) == -inventory
+    )
+    assert opposite["bid"] != ""
+    assert summary["quote_size"] == step
     assert summary["reproduction_status"] == "conditional reconstruction"
     assert len(summary["cases"]) == 2
     assert all(len(case["horizon_checks"]) == 2 for case in summary["cases"])

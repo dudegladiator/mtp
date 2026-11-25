@@ -2,47 +2,47 @@
   "cases": [
     {
       "cost_gap": 0,
-      "seconds": 6.379255268999941,
+      "seconds": 6.524432598999738,
       "strength": 0
     },
     {
       "cost_gap": 0,
-      "seconds": 12.701760106999927,
+      "seconds": 13.111015182000301,
       "strength": 5
     },
     {
       "cost_gap": 0,
-      "seconds": 15.387452577999966,
+      "seconds": 15.78538044599918,
       "strength": 20
     },
     {
       "cost_gap": 0.2,
-      "seconds": 6.178234717000123,
+      "seconds": 6.427168248000271,
       "strength": 0
     },
     {
       "cost_gap": 0.2,
-      "seconds": 13.69910869499995,
+      "seconds": 15.345676535000166,
       "strength": 5
     },
     {
       "cost_gap": 0.2,
-      "seconds": 18.187599929999806,
+      "seconds": 16.037736270000096,
       "strength": 20
     },
     {
       "cost_gap": 0.8,
-      "seconds": 6.40559258799999,
+      "seconds": 5.885914612999841,
       "strength": 0
     },
     {
       "cost_gap": 0.8,
-      "seconds": 15.750930601999926,
+      "seconds": 14.503744638999706,
       "strength": 5
     },
     {
       "cost_gap": 0.8,
-      "seconds": 17.58664980599997,
+      "seconds": 17.487607914000364,
       "strength": 20
     }
   ],

@@ -447,6 +447,7 @@
     }
   ],
   "policy_interpretation": "Quotes frozen at time zero of each declared solve horizon; reported convergence is measured, not assumed.",
+  "quote_size": 1,
   "reproduction_status": "conditional reconstruction",
   "scenario": {
     "dealer": {
@@ -1051,7 +1052,7 @@
       "within_graphical_uncertainty": true
     }
   ],
-  "source_sha256": "d89e10c4553e101e84d4f79eae92973961af420d01ebe7c1aa9983a59eeb62c6",
+  "source_sha256": "db7615747170c90cc2ac96e4509d5ad1a0af07b4930953b7ef898933565d1155",
   "study": {
     "diagnostic_strength": 10,
     "horizons": [
