@@ -15,6 +15,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Quadratic approximation](docs/quadratic-approximation.md) derives and evaluates the single-bond BEGV policy.
 - [Two-bond benchmark](docs/two-bond-benchmark.md) explains covariance-aware control, matrix approximation, and BEGV graphical comparisons.
 - [Raw hit-ratio targeting](docs/hit-ratio-targeting.md) derives and evaluates the BC2026 service-target mechanism.
+- [Raw-target studies](docs/raw-target-studies.md) document the conditional BC2026 reconstruction and controlled heterogeneous-flow comparison.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -80,6 +81,15 @@ uv run --locked python -m mtp.cli.compare_hit_ratio
 
 This exports [the common-objective service-target comparison](results/hit-ratio-comparison/README.md): numerical risk-only control, numerical target control, and quadratic target control on shared event tapes. The saved scenario is explicitly synthetic; preferred targets, expected service, realized hit ratios, cash PnL, and running penalties are reported separately.
 
+## Source reconstruction and flow-cost study
+
+```bash
+uv run --locked python -m mtp.cli.reconstruct_raw_target
+uv run --locked python -m mtp.cli.compare_flow_costs
+```
+
+The first exports [conditional BC2026 graphical comparisons](results/bc-reconstruction/README.md), horizon/time diagnostics, and volatility sensitivity. Missing published inputs remain explicit assumptions. The second exports [two-flow cost/information comparisons](results/flow-cost-comparison/README.md), original-denominator flow service, and paired replay intervals. It compares equally informed risk-only and raw-target controls with a cost-unaware raw policy under identical actual execution costs. Attained-service frontiers and quality weighting remain separate work.
+
 ## Verification and static quote example
 
 To solve inventory control and compare all three policies on a shared tape:
@@ -111,4 +121,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. BC2026 figure reconstruction, quality targeting, the broader comparison study, and final application remain. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. A conditional BC2026 reconstruction agrees with 28 selected graphical observations under declared missing-input assumptions. A controlled heterogeneous-flow experiment separates policy cost information from actual accounting. Quality targeting, matched-service comparisons, and the final application remain. Empirical validation would require suitable data.

@@ -1,0 +1,1104 @@
+{
+  "cases": [
+    {
+      "forward": {
+        "numerical": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 351.2049159914047,
+              "fills": 94.53537113892999,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.07024098319828094,
+              "spread_revenue": 306.1996707620448
+            }
+          },
+          "filled_volume": 351.2049159914047,
+          "fills": 94.53537113892999,
+          "final_inventory": -2.404356392453169e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 3.610350952473084e-08,
+          "inventory_exposure": 92.02730945088021,
+          "inventory_risk_cost": 46.013654725440105,
+          "max_mass_error": 1.2878587085651816e-14,
+          "minimum_probability": 0.0,
+          "objective": 259.9105379734713,
+          "opportunities": 1500.0,
+          "pnl": 306.1996707620448,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07024098319828094,
+          "requested_volume": 5000.0,
+          "service_penalty": 0.27547806313333395,
+          "service_strength": 0.1,
+          "service_target": 0.1,
+          "spread_revenue": 306.1996707620448,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.07024098319828094
+        },
+        "quadratic": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 353.6863192358265,
+              "fills": 94.16054516001492,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.07073726384716529,
+              "spread_revenue": 309.0017934639357
+            }
+          },
+          "filled_volume": 353.6863192358265,
+          "fills": 94.16054516001492,
+          "final_inventory": -5.633886297145366e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 3.6163710760107825e-08,
+          "inventory_exposure": 97.66182631086107,
+          "inventory_risk_cost": 48.83091315543054,
+          "max_mass_error": 1.9539925233402755e-14,
+          "minimum_probability": 0.0,
+          "objective": 259.90783517620787,
+          "opportunities": 1500.0,
+          "pnl": 309.0017934639357,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07073726384716529,
+          "requested_volume": 5000.0,
+          "service_penalty": 0.26304513229730453,
+          "service_strength": 0.1,
+          "service_target": 0.1,
+          "spread_revenue": 309.0017934639357,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.07073726384716529
+        }
+      },
+      "horizon_checks": [
+        {
+          "coarse_horizon": 0.25,
+          "fine_horizon": 0.5,
+          "max_quote_change": 0.000637210626172724,
+          "max_service_change": 2.2562811605231214e-05
+        },
+        {
+          "coarse_horizon": 0.5,
+          "fine_horizon": 1,
+          "max_quote_change": 6.763453441749334e-08,
+          "max_service_change": 2.4318307922932547e-09
+        }
+      ],
+      "max_dual_residual": 9.714229420865195e-12,
+      "stationarity_converged": true,
+      "strength": 0.1
+    },
+    {
+      "forward": {
+        "numerical": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 361.5996722690998,
+              "fills": 97.94719016419526,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.07231993445381996,
+              "spread_revenue": 307.14076290866103
+            }
+          },
+          "filled_volume": 361.5996722690998,
+          "fills": 97.94719016419526,
+          "final_inventory": -2.3262253399349623e-15,
+          "flow_cost": 0.0,
+          "inventory_blocked": 2.7440594193178083e-08,
+          "inventory_exposure": 94.18787799099913,
+          "inventory_risk_cost": 47.09393899549956,
+          "max_mass_error": 2.930988785010413e-14,
+          "minimum_probability": 0.0,
+          "objective": 257.65446078105725,
+          "opportunities": 1500.0,
+          "pnl": 307.14076290866103,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.07231993445381996,
+          "requested_volume": 5000.0,
+          "service_penalty": 2.3923631321042116,
+          "service_strength": 1,
+          "service_target": 0.1,
+          "spread_revenue": 307.14076290866103,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.07231993445381996
+        },
+        "quadratic": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 363.691825812846,
+              "fills": 97.56980989026405,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.0727383651625692,
+              "spread_revenue": 309.56938996763904
+            }
+          },
+          "filled_volume": 363.691825812846,
+          "fills": 97.56980989026405,
+          "final_inventory": -8.264995894390903e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 3.202248933004956e-08,
+          "inventory_exposure": 99.20548493706038,
+          "inventory_risk_cost": 49.60274246853019,
+          "max_mass_error": 1.3322676295501878e-14,
+          "minimum_probability": 0.0,
+          "objective": 257.671317138924,
+          "opportunities": 1500.0,
+          "pnl": 309.56938996763904,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.0727383651625692,
+          "requested_volume": 5000.0,
+          "service_penalty": 2.29533036018486,
+          "service_strength": 1,
+          "service_target": 0.1,
+          "spread_revenue": 309.56938996763904,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.0727383651625692
+        }
+      },
+      "horizon_checks": [
+        {
+          "coarse_horizon": 0.25,
+          "fine_horizon": 0.5,
+          "max_quote_change": 0.0006936552381757721,
+          "max_service_change": 2.288293703112121e-05
+        },
+        {
+          "coarse_horizon": 0.5,
+          "fine_horizon": 1,
+          "max_quote_change": 6.366980631611341e-08,
+          "max_service_change": 2.1170568631490028e-09
+        }
+      ],
+      "max_dual_residual": 9.992173755080103e-12,
+      "stationarity_converged": true,
+      "strength": 1
+    },
+    {
+      "forward": {
+        "numerical": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 421.61634703813485,
+              "fills": 118.21813093206963,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.08432326940762697,
+              "spread_revenue": 306.49050594409925
+            }
+          },
+          "filled_volume": 421.61634703813485,
+          "fills": 118.21813093206963,
+          "final_inventory": 3.7427285066544e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 4.809516691573035e-09,
+          "inventory_exposure": 106.26920210844598,
+          "inventory_risk_cost": 53.13460105422299,
+          "max_mass_error": 1.4876988529977098e-14,
+          "minimum_probability": 0.0,
+          "objective": 245.4766226038079,
+          "opportunities": 1500.0,
+          "pnl": 306.49050594409925,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.08432326940762697,
+          "requested_volume": 5000.0,
+          "service_penalty": 7.879282286068358,
+          "service_strength": 10,
+          "service_target": 0.1,
+          "spread_revenue": 306.49050594409925,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.08432326940762697
+        },
+        "quadratic": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 422.1368725103084,
+              "fills": 118.01097884901628,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.08442737450206168,
+              "spread_revenue": 307.4921377637675
+            }
+          },
+          "filled_volume": 422.1368725103084,
+          "fills": 118.01097884901628,
+          "final_inventory": -4.2846576377154676e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 2.2192844613912965e-08,
+          "inventory_exposure": 108.47264953690471,
+          "inventory_risk_cost": 54.236324768452356,
+          "max_mass_error": 2.5757174171303632e-14,
+          "minimum_probability": 0.0,
+          "objective": 245.49601864605984,
+          "opportunities": 1500.0,
+          "pnl": 307.4921377637675,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.08442737450206168,
+          "requested_volume": 5000.0,
+          "service_penalty": 7.7597943492553165,
+          "service_strength": 10,
+          "service_target": 0.1,
+          "spread_revenue": 307.4921377637675,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.08442737450206168
+        }
+      },
+      "horizon_checks": [
+        {
+          "coarse_horizon": 0.25,
+          "fine_horizon": 0.5,
+          "max_quote_change": 0.0017611858221968646,
+          "max_service_change": 4.3545153394997094e-05
+        },
+        {
+          "coarse_horizon": 0.5,
+          "fine_horizon": 1,
+          "max_quote_change": 9.977283532691672e-08,
+          "max_service_change": 2.4649790542063954e-09
+        }
+      ],
+      "max_dual_residual": 9.998946115530316e-12,
+      "stationarity_converged": true,
+      "strength": 10
+    },
+    {
+      "forward": {
+        "numerical": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 486.25006338019534,
+              "fills": 141.07030706189408,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.09725001267603907,
+              "spread_revenue": 295.0221271478804
+            }
+          },
+          "filled_volume": 486.25006338019534,
+          "fills": 141.07030706189408,
+          "final_inventory": -3.64209276685152e-17,
+          "flow_cost": 0.0,
+          "inventory_blocked": 1.93007761872252e-10,
+          "inventory_exposure": 119.05863223111552,
+          "inventory_risk_cost": 59.52931611555776,
+          "max_mass_error": 6.661338147750939e-16,
+          "minimum_probability": 0.0,
+          "objective": 232.94482695304092,
+          "opportunities": 1500.0,
+          "pnl": 295.0221271478804,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.09725001267603907,
+          "requested_volume": 5000.0,
+          "service_penalty": 2.5479840792817026,
+          "service_strength": 100,
+          "service_target": 0.1,
+          "spread_revenue": 295.0221271478804,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.09725001267603907
+        },
+        "quadratic": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 486.27615711323745,
+              "fills": 141.37595881333766,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.09725523142264748,
+              "spread_revenue": 295.2241999869124
+            }
+          },
+          "filled_volume": 486.27615711323745,
+          "fills": 141.37595881333766,
+          "final_inventory": -2.0184606826610802e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 3.336444848720805e-08,
+          "inventory_exposure": 119.69912826628773,
+          "inventory_risk_cost": 59.849564133143865,
+          "max_mass_error": 4.440892098500626e-16,
+          "minimum_probability": 0.0,
+          "objective": 232.82954721978567,
+          "opportunities": 1500.0,
+          "pnl": 295.2241999869124,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.09725523142264748,
+          "requested_volume": 5000.0,
+          "service_penalty": 2.5450886339828958,
+          "service_strength": 100,
+          "service_target": 0.1,
+          "spread_revenue": 295.2241999869124,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.09725523142264748
+        }
+      },
+      "horizon_checks": [
+        {
+          "coarse_horizon": 0.25,
+          "fine_horizon": 0.5,
+          "max_quote_change": 0.03760297923937728,
+          "max_service_change": 0.0001694253241718291
+        },
+        {
+          "coarse_horizon": 0.5,
+          "fine_horizon": 1,
+          "max_quote_change": 2.721059949806204e-06,
+          "max_service_change": 1.2190245646248599e-08
+        }
+      ],
+      "max_dual_residual": 9.998168959413078e-12,
+      "stationarity_converged": true,
+      "strength": 100
+    },
+    {
+      "forward": {
+        "numerical": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 498.523368054713,
+              "fills": 145.53220052792886,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.0997046736109426,
+              "spread_revenue": 291.6099891899362
+            }
+          },
+          "filled_volume": 498.523368054713,
+          "fills": 145.53220052792886,
+          "final_inventory": 9.139069152642625e-16,
+          "flow_cost": 0.0,
+          "inventory_blocked": 5.147141551583648e-11,
+          "inventory_exposure": 121.57636215847334,
+          "inventory_risk_cost": 60.78818107923667,
+          "max_mass_error": 1.9761969838327786e-14,
+          "minimum_probability": 0.0,
+          "objective": 230.5230798855944,
+          "opportunities": 1500.0,
+          "pnl": 291.6099891899362,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.0997046736109426,
+          "requested_volume": 5000.0,
+          "service_penalty": 0.2987282251051334,
+          "service_strength": 1000,
+          "service_target": 0.1,
+          "spread_revenue": 291.6099891899362,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.0997046736109426
+        },
+        "quadratic": {
+          "by_flow": {
+            "standard": {
+              "filled_volume": 498.52586290809637,
+              "fills": 145.93726902962652,
+              "flow_cost": 0.0,
+              "opportunities": 1500.0,
+              "requested_volume": 5000.0,
+              "size_weighted_service": 0.09970517258161928,
+              "spread_revenue": 291.7352426652702
+            }
+          },
+          "filled_volume": 498.52586290809637,
+          "fills": 145.93726902962652,
+          "final_inventory": 5.842486938043159e-17,
+          "flow_cost": 0.0,
+          "inventory_blocked": 4.181065767417708e-08,
+          "inventory_exposure": 122.13233203141839,
+          "inventory_risk_cost": 61.06616601570919,
+          "max_mass_error": 1.3322676295501878e-14,
+          "minimum_probability": 0.0,
+          "objective": 230.37111304509168,
+          "opportunities": 1500.0,
+          "pnl": 291.7352426652702,
+          "price_pnl": 0.0,
+          "ratio_of_expected_volumes": 0.09970517258161928,
+          "requested_volume": 5000.0,
+          "service_penalty": 0.29796360446933656,
+          "service_strength": 1000,
+          "service_target": 0.1,
+          "spread_revenue": 291.7352426652702,
+          "terminal_cost": 0.0,
+          "time_average_instantaneous_service": 0.09970517258161928
+        }
+      },
+      "horizon_checks": [
+        {
+          "coarse_horizon": 0.25,
+          "fine_horizon": 0.5,
+          "max_quote_change": 0.19855588941840807,
+          "max_service_change": 9.436365618849252e-05
+        },
+        {
+          "coarse_horizon": 0.5,
+          "fine_horizon": 1,
+          "max_quote_change": 2.3266353039730348e-05,
+          "max_service_change": 1.0942873815422693e-08
+        }
+      ],
+      "max_dual_residual": 9.999417960315782e-12,
+      "stationarity_converged": true,
+      "strength": 1000
+    }
+  ],
+  "policy_interpretation": "Quotes frozen at time zero of each declared solve horizon; reported convergence is measured, not assumed.",
+  "reproduction_status": "conditional reconstruction",
+  "scenario": {
+    "dealer": {
+      "initial_cash": 0,
+      "initial_inventory": 0,
+      "inventory_limit": 100,
+      "terminal_cost_per_unit": 0
+    },
+    "fixed_offset": 0.5,
+    "market": {
+      "drift": 0.0,
+      "flows": [
+        {
+          "cost_per_unit": 0,
+          "name": "standard",
+          "probability": 1
+        }
+      ],
+      "horizon": 1.0,
+      "initial_price": 100.0,
+      "sizes": [
+        {
+          "fill_model": {
+            "alpha": 2.0,
+            "beta": 2.0
+          },
+          "rate_per_side": 500,
+          "size": 1
+        },
+        {
+          "fill_model": {
+            "alpha": 1.5,
+            "beta": 1.5
+          },
+          "rate_per_side": 200,
+          "size": 5
+        },
+        {
+          "fill_model": {
+            "alpha": 1.0,
+            "beta": 1.0
+          },
+          "rate_per_side": 50.0,
+          "size": 20
+        }
+      ],
+      "volatility": 1.0
+    },
+    "scenario": "bc2026-conditional-reconstruction",
+    "seed": 2026,
+    "units": {
+      "cash": "basis point times million notional",
+      "price": "basis point",
+      "quantity": "million notional",
+      "time": "day"
+    }
+  },
+  "source": {
+    "calibration": [
+      {
+        "figure": 1,
+        "image_sha256": "7b49506871455968b13186bd0542c6f0aa49a10a3f2b34a80edd6d1899c61abe",
+        "image_xref": 453,
+        "pdf_page": 8,
+        "rgb": [
+          31,
+          119,
+          180
+        ],
+        "rgb_tolerance": 12,
+        "vertical_uncertainty_pixels": 3,
+        "x_ticks": [
+          [
+            -40,
+            178
+          ],
+          [
+            40,
+            689
+          ]
+        ],
+        "y_ticks": [
+          [
+            4,
+            42
+          ],
+          [
+            0,
+            284
+          ]
+        ]
+      },
+      {
+        "figure": 2,
+        "image_sha256": "7c14b521e0fa1a4f0be0716cb12a99ba158f0ccc12113dce329f8bd6b953d941",
+        "image_xref": 454,
+        "pdf_page": 8,
+        "rgb": [
+          31,
+          119,
+          180
+        ],
+        "rgb_tolerance": 12,
+        "vertical_uncertainty_pixels": 3,
+        "x_ticks": [
+          [
+            -40,
+            189
+          ],
+          [
+            40,
+            691
+          ]
+        ],
+        "y_ticks": [
+          [
+            0.3,
+            66
+          ],
+          [
+            0.1,
+            370
+          ]
+        ]
+      },
+      {
+        "figure": 3,
+        "image_sha256": "1038532477f3965e73c90b3b68cab07807a330662cebd5f3a32bb5b43588d223",
+        "image_xref": 456,
+        "pdf_page": 9,
+        "rgb": [
+          31,
+          119,
+          180
+        ],
+        "rgb_tolerance": 12,
+        "vertical_uncertainty_pixels": 3,
+        "x_ticks": [
+          [
+            -40,
+            195
+          ],
+          [
+            40,
+            692
+          ]
+        ],
+        "y_ticks": [
+          [
+            0.2,
+            38
+          ],
+          [
+            0,
+            89
+          ]
+        ]
+      },
+      {
+        "column_rule": "Try calibrated column, then one pixel left/right if the endpoint has no matching color",
+        "figure": 5,
+        "image_sha256": "1b59c536e45f1d0e3ad9daf56a524e14869e090fae7be861a55f977a79333aca",
+        "image_xref": 459,
+        "legend_exclusion": "x >= 530 and 180 <= y <= 250",
+        "objective_y_ticks": [
+          [
+            260,
+            32
+          ],
+          [
+            230,
+            409
+          ]
+        ],
+        "pdf_page": 10,
+        "rgb_tolerance": 12,
+        "service_y_ticks": [
+          [
+            0.1,
+            30
+          ],
+          [
+            0.07,
+            405
+          ]
+        ],
+        "vertical_uncertainty_pixels": 3,
+        "x_log10_ticks": [
+          [
+            -1,
+            122
+          ],
+          [
+            3,
+            683
+          ]
+        ]
+      }
+    ],
+    "markers": "markers.csv",
+    "markers_sha256": "bc0ffde082588a00113862bfcc95d1b5021850d561da2cb6261f4233d8a33cd7",
+    "method": "Original 800 by 500 embedded PNGs: blue numerical curves labelled exact in Figures 1 to 3; blue service and orange objective in Figure 5. Axis tick calibration and RGB masks are recorded below. Each selected column contains one contiguous curve crossing; legends are excluded. Coordinates were not used to fit volatility or other model inputs.",
+    "reconstruction_assumptions": {
+      "cash_unit": "basis point times million notional",
+      "frozen_quote_time": 0,
+      "initial_cash": 0,
+      "initial_inventory": 0,
+      "inventory_step": 1,
+      "price_unit": "basis point",
+      "quantity_unit": "million notional",
+      "solve_horizons": [
+        0.25,
+        0.5,
+        1
+      ],
+      "terminal_cost": 0,
+      "time_steps_per_day": 3000,
+      "volatility": 1
+    },
+    "search_audit": {
+      "date": "2026-11-25",
+      "outcome": "No implementation supplement was located in these searches. Direct arXiv page retrieval was unavailable. The pinned PDF remains the source; volatility, normalization, time/grid steps, and stationary extraction are unresolved.",
+      "primary_records": [
+        "https://arxiv.org/abs/2604.20406v2",
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6627758"
+      ],
+      "queries": [
+        "\"2604.20406\" code github",
+        "\"Bond Market Making with a Hit-Ratio Target\" volatility supplementary",
+        "\"Barzykin\" \"Ciceri\" \"hit-ratio\" code github supplement"
+      ]
+    },
+    "sha256": "755a47768aac190d7574520f92623f87259ca20bf58f7fa8336b8da7d31beb82",
+    "source_pdf": "../../papers/barzykin-ciceri-2026-hit-ratio-target-v2.pdf",
+    "source_url": "https://arxiv.org/abs/2604.20406v2",
+    "status": "Conditional graphical reconstruction; missing published inputs are not inferred from these observations."
+  },
+  "source_comparison_status": "published inputs with declared missing-input assumptions",
+  "source_observations": [
+    {
+      "calculated": 3.8268886517113803,
+      "error": 0.00044237071964481345,
+      "figure": "1",
+      "inventory": "-49",
+      "metric": "ask_offset",
+      "pixel_x": "121",
+      "pixel_y": "52.5",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "3.8264462809917354",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 3.482594343823662,
+      "error": -0.005008961961461722,
+      "figure": "1",
+      "inventory": "-45",
+      "metric": "ask_offset",
+      "pixel_x": "146",
+      "pixel_y": "73.0",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "3.487603305785124",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 3.0588780317923376,
+      "error": -0.0072376706870009855,
+      "figure": "1",
+      "inventory": "-40",
+      "metric": "ask_offset",
+      "pixel_x": "178",
+      "pixel_y": "98.5",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "3.0661157024793386",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.7558626843206095,
+      "error": -0.0037965686181298253,
+      "figure": "1",
+      "inventory": "40",
+      "metric": "ask_offset",
+      "pixel_x": "689",
+      "pixel_y": "329.5",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "-0.7520661157024797",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.8437078080792333,
+      "error": -0.008997064277580735,
+      "figure": "1",
+      "inventory": "45",
+      "metric": "ask_offset",
+      "pixel_x": "721",
+      "pixel_y": "334.5",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "-0.8347107438016526",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.9101367612679732,
+      "error": -0.009310314986981094,
+      "figure": "1",
+      "inventory": "49",
+      "metric": "ask_offset",
+      "pixel_x": "746",
+      "pixel_y": "338.5",
+      "strength": "10",
+      "uncertainty": "0.049586776859504134",
+      "value": "-0.9008264462809921",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.17204027543263514,
+      "error": 8.017484246225504e-07,
+      "figure": "2",
+      "inventory": "-49",
+      "metric": "instantaneous_service",
+      "pixel_x": "133",
+      "pixel_y": "260.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.17203947368421052",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.16077690179644694,
+      "error": -7.836136144778738e-05,
+      "figure": "2",
+      "inventory": "-45",
+      "metric": "instantaneous_service",
+      "pixel_x": "158",
+      "pixel_y": "277.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.16085526315789472",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.1469717480813878,
+      "error": -6.772560282272688e-05,
+      "figure": "2",
+      "inventory": "-40",
+      "metric": "instantaneous_service",
+      "pixel_x": "189",
+      "pixel_y": "298.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.14703947368421053",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.1469717480813878,
+      "error": -0.0007256203396648342,
+      "figure": "2",
+      "inventory": "40",
+      "metric": "instantaneous_service",
+      "pixel_x": "691",
+      "pixel_y": "297.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.14769736842105263",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.16077690179644694,
+      "error": -0.0007362560982899224,
+      "figure": "2",
+      "inventory": "45",
+      "metric": "instantaneous_service",
+      "pixel_x": "722",
+      "pixel_y": "276.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.16151315789473686",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.17204027543263514,
+      "error": -0.0006570929884174848,
+      "figure": "2",
+      "inventory": "49",
+      "metric": "instantaneous_service",
+      "pixel_x": "747",
+      "pixel_y": "259.5",
+      "strength": "10",
+      "uncertainty": "0.001973684210526316",
+      "value": "0.17269736842105263",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.720402754354866,
+      "error": 0.0011658730961142671,
+      "figure": "3",
+      "inventory": "-49",
+      "metric": "dual",
+      "pixel_x": "139",
+      "pixel_y": "273.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.7215686274509803",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.6077690179645564,
+      "error": 7.411929034562004e-05,
+      "figure": "3",
+      "inventory": "-45",
+      "metric": "dual",
+      "pixel_x": "164",
+      "pixel_y": "244.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.607843137254902",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.4697174808138699,
+      "error": 0.0008707544802478151,
+      "figure": "3",
+      "inventory": "-40",
+      "metric": "dual",
+      "pixel_x": "195",
+      "pixel_y": "209.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.4705882352941177",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.46971748081387005,
+      "error": 0.004792323107698504,
+      "figure": "3",
+      "inventory": "40",
+      "metric": "dual",
+      "pixel_x": "692",
+      "pixel_y": "210.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.47450980392156855",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.6077690179645562,
+      "error": 0.0039956879177968085,
+      "figure": "3",
+      "inventory": "45",
+      "metric": "dual",
+      "pixel_x": "723",
+      "pixel_y": "245.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.611764705882353",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": -0.7204027543548661,
+      "error": 0.005087441723565345,
+      "figure": "3",
+      "inventory": "49",
+      "metric": "dual",
+      "pixel_x": "748",
+      "pixel_y": "274.0",
+      "strength": "10",
+      "uncertainty": "0.011764705882352941",
+      "value": "-0.7254901960784315",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.07024098319828094,
+      "error": -3.901680171906896e-05,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_service",
+      "pixel_x": "122",
+      "pixel_y": "401.5",
+      "strength": "0.1",
+      "uncertainty": "0.00023999999999999998",
+      "value": "0.07028000000000001",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.07231993445381996,
+      "error": -4.0065546180051426e-05,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_service",
+      "pixel_x": "262",
+      "pixel_y": "375.5",
+      "strength": "1",
+      "uncertainty": "0.00023999999999999998",
+      "value": "0.07236000000000001",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.08432326940762697,
+      "error": -3.673059237303822e-05,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_service",
+      "pixel_x": "402",
+      "pixel_y": "225.5",
+      "strength": "10",
+      "uncertainty": "0.00023999999999999998",
+      "value": "0.08436",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.09725001267603907,
+      "error": -0.00010998732396093336,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_service",
+      "pixel_x": "543",
+      "pixel_y": "63.0",
+      "strength": "100",
+      "uncertainty": "0.00023999999999999998",
+      "value": "0.09736",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 0.0997046736109426,
+      "error": -5.532638905740572e-05,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_service",
+      "pixel_x": "682",
+      "pixel_y": "33.0",
+      "strength": "1000",
+      "uncertainty": "0.00023999999999999998",
+      "value": "0.09976",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 259.9105379734713,
+      "error": -0.009886429711684741,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_objective",
+      "pixel_x": "122",
+      "pixel_y": "33.0",
+      "strength": "0.1",
+      "uncertainty": "0.23872679045092837",
+      "value": "259.920424403183",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 257.65446078105725,
+      "error": -0.037846911250426274,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_objective",
+      "pixel_x": "262",
+      "pixel_y": "61.0",
+      "strength": "1",
+      "uncertainty": "0.23872679045092837",
+      "value": "257.6923076923077",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 245.4766226038079,
+      "error": -0.08040657391094896,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_objective",
+      "pixel_x": "402",
+      "pixel_y": "213.5",
+      "strength": "10",
+      "uncertainty": "0.23872679045092837",
+      "value": "245.55702917771885",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 232.94482695304092,
+      "error": -0.039257927595684805,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_objective",
+      "pixel_x": "543",
+      "pixel_y": "371.5",
+      "strength": "100",
+      "uncertainty": "0.23872679045092837",
+      "value": "232.9840848806366",
+      "within_graphical_uncertainty": true
+    },
+    {
+      "calculated": 230.5230798855944,
+      "error": -0.07373709053291577,
+      "figure": "5",
+      "inventory": "",
+      "metric": "expected_objective",
+      "pixel_x": "682",
+      "pixel_y": "401.5",
+      "strength": "1000",
+      "uncertainty": "0.23872679045092837",
+      "value": "230.59681697612731",
+      "within_graphical_uncertainty": true
+    }
+  ],
+  "source_sha256": "d89e10c4553e101e84d4f79eae92973961af420d01ebe7c1aa9983a59eeb62c6",
+  "study": {
+    "diagnostic_strength": 10,
+    "horizons": [
+      0.25,
+      0.5,
+      1
+    ],
+    "inventory_step": 1,
+    "quote_tolerance": 0.0001,
+    "risk_aversion": 1,
+    "strengths": [
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "target": 0.1,
+    "time_steps": 3000,
+    "volatilities": [
+      0.5,
+      1,
+      2
+    ]
+  },
+  "time_refinement": {
+    "coarse_steps": 3000,
+    "fine_steps": 6000,
+    "max_aligned_value_change": 0.1522677369537746,
+    "max_quote_change": 3.858025010572419e-13,
+    "max_service_change": 5.537237335317968e-15
+  },
+  "volatility_sensitivity": [
+    {
+      "max_quote_change": 4.4353727484158085,
+      "max_service_change": 0.13125167090657705,
+      "volatility": 0.5
+    },
+    {
+      "max_quote_change": 0.0,
+      "max_service_change": 0.0,
+      "volatility": 1
+    },
+    {
+      "max_quote_change": 9.401526149423054,
+      "max_service_change": 0.1502487930360698,
+      "volatility": 2
+    }
+  ]
+}

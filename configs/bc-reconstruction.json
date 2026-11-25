@@ -1,0 +1,56 @@
+{
+  "scenario": "bc2026-conditional-reconstruction",
+  "seed": 2026,
+  "units": {
+    "time": "day",
+    "quantity": "million notional",
+    "price": "basis point",
+    "cash": "basis point times million notional"
+  },
+  "market": {
+    "horizon": 1.0,
+    "initial_price": 100.0,
+    "drift": 0.0,
+    "volatility": 1.0,
+    "sizes": [
+      {
+        "size": 1,
+        "rate_per_side": 500,
+        "fill_model": {
+          "alpha": 2.0,
+          "beta": 2.0
+        }
+      },
+      {
+        "size": 5,
+        "rate_per_side": 200,
+        "fill_model": {
+          "alpha": 1.5,
+          "beta": 1.5
+        }
+      },
+      {
+        "size": 20,
+        "rate_per_side": 50.0,
+        "fill_model": {
+          "alpha": 1.0,
+          "beta": 1.0
+        }
+      }
+    ],
+    "flows": [
+      {
+        "name": "standard",
+        "probability": 1,
+        "cost_per_unit": 0
+      }
+    ]
+  },
+  "dealer": {
+    "inventory_limit": 100,
+    "initial_inventory": 0,
+    "initial_cash": 0,
+    "terminal_cost_per_unit": 0
+  },
+  "fixed_offset": 0.5
+}

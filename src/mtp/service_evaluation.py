@@ -4,19 +4,30 @@ import numpy as np
 
 from mtp.accounting import project_inventory
 from mtp.hit_ratio import opportunity_volume, quote_marks
-from mtp.policies import FixedSpread, HitRatioPolicy, InventoryPolicy, QuadraticPolicy, static_quote
+from mtp.policies import (
+    FixedSpread,
+    HitRatioPolicy,
+    InventoryPolicy,
+    QuadraticPolicy,
+    StationaryPolicy,
+    base_policy,
+    execution_market_matches,
+    static_quote,
+)
 from mtp.service_control import inventory_menu
 
 
 def service_target_for(policy, requested):
-    if isinstance(policy, HitRatioPolicy):
-        if type(policy) is not HitRatioPolicy:
+    quoted = base_policy(policy)
+    if isinstance(quoted, HitRatioPolicy):
+        if type(quoted) is not HitRatioPolicy:
             raise ValueError("unsupported service policy override")
-        if requested is not None and requested != policy.solution.target:
+        if requested is not None and requested != quoted.solution.target:
             raise ValueError("evaluation target differs from the policy target")
-        requested = policy.solution.target
+        requested = quoted.solution.target
     if requested is not None and not (
-        type(policy) in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy)
+        type(policy)
+        in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy, StationaryPolicy)
         or policy is static_quote
     ):
         raise ValueError("service evaluation requires a supported price-independent policy")
@@ -25,16 +36,20 @@ def service_target_for(policy, requested):
 
 def validate_service_policy(policy, market, dealer):
     opportunity_volume(market)
-    if isinstance(policy, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
-        policy.solution.market != market
-        or policy.solution.config.inventory_limit != dealer.inventory_limit
-        or policy.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
+    quoted = base_policy(policy)
+    if isinstance(quoted, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
+        not execution_market_matches(policy, market)
+        or quoted.solution.config.inventory_limit != dealer.inventory_limit
+        or quoted.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
     ):
         raise ValueError("policy configuration differs from the service evaluation model")
 
 
 def _instantaneous_service(policy, market, limit, time, inventory):
     t, q = np.broadcast_arrays(time, inventory)
+    if isinstance(policy, StationaryPolicy):
+        t = np.full(t.shape, policy.quote_time)
+        policy = policy.policy
     marks = quote_marks(market)
     if isinstance(policy, HitRatioPolicy):
         offsets = policy.solution.controls_at(t, q).offsets

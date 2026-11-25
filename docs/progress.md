@@ -19,8 +19,10 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | Baseline validation and G2017 graphical comparison | Implemented with a declared source-input assumption | [Forward/Monte Carlo study](baseline-validation.md), 512 paired seeds, confidence intervals, and 16 Model B circles; terminal cost declared rather than recovered |
 | Single-bond quadratic approximation | Implemented and verified | [Derivation and study](quadratic-approximation.md), coefficient identities, quote/value errors, forward objectives, paired replay, and timings |
 | Two-bond benchmark | Implemented and verified on bounded two-asset problems | [Covariance reference and matrix approximation](two-bond-benchmark.md), separability, independent equation checks, correlation sweeps, time refinement, and 24 selected BEGV graphical markers |
-| Raw hit-ratio targeting | Implemented and verified on a declared synthetic scenario | [Exact dual, target-aware HJB, quadratic refinement, common-objective forward/replay comparisons](hit-ratio-targeting.md); BC2026 numerical figures remain pending |
-| Heterogeneous-flow and quality targeting | Pending | N2026 mechanism, reduction checks, and equally informed baselines |
+| Raw hit-ratio targeting | Implemented and verified | [Exact dual, target-aware HJB, quadratic refinement, common-objective forward/replay comparisons](hit-ratio-targeting.md) |
+| BC2026 graphical reconstruction | Conditional match under declared assumptions | [28 selected observations, frozen-policy horizon/time checks, and volatility sensitivity](../results/bc-reconstruction/README.md); missing source inputs remain unconfirmed |
+| Heterogeneous-flow information comparison | Implemented on a declared synthetic scenario | [Actual versus estimated costs, equally informed baselines, per-flow accounting, paired replay intervals](../results/flow-cost-comparison/README.md) |
+| Quality-adjusted targeting | Pending | N2026 weighted mechanism, direct optimization, and equal-weight/zero-strength reductions |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
 | Final demonstration and research pack | Pending | Shared-code Streamlit app, report, figures, slides, and offline fallback |
 
@@ -29,11 +31,13 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 ## Open research inputs
 
 - G2017's exact numerical terminal cost remains unconfirmed. Zero cost reproduces its selected graphical markers, and terminal sensitivity is recorded. BEGV's Newton tolerances, source grid, time refinement, and graphical extraction uncertainty are now declared in the two-bond benchmark; its Monte Carlo PnL figures remain outside that benchmark.
-- Resolve BC2026's missing volatility, unit normalization, grid/time step, and stationary-policy interpretation.
+- BC2026's missing volatility, unit normalization, grid/time step, and stationary-policy interpretation remain unconfirmed. The conditional reconstruction declares these choices and quantifies selected convergence/sensitivity effects.
 - Locate a complete generator for N2026's larger synthetic universe, or document an independently specified small reconstruction.
 - Establish numerical and statistical accuracy through pilot experiments.
 - Check the novelty and feasibility of an uncertainty-aware MTP-2 extension.
 
 ## Next capability
 
-Resolve or explicitly declare BC2026's volatility normalization, inventory/time discretization, and stationary-policy interpretation before a source-figure reconstruction. Then investigate raw targeting under controlled heterogeneous residual costs, using equally informed baselines, before implementing the quality-weighted extension.
+Implement N2026's quality-adjusted instantaneous-service objective in the declared one-bond/two-flow setting. Verify equal-weight reduction to raw targeting, zero-strength reduction to equally informed risk-only control, and direct-optimization agreement for the weighted dual. Reuse actual-cost accounting, shared tapes, and original flow denominators. Later matched-attained-service comparisons must hold information constant before attributing effects to quality weighting.
+
+The raw-target reconstruction and information study are documented in [the method](raw-target-studies.md) and [verification record](reviews/raw-target-studies.md). A graphically close reconstruction does not resolve missing source inputs, and several information-effect intervals contain zero at the saved replay budget.

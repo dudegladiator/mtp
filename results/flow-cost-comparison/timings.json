@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "cost_gap": 0,
+      "seconds": 6.379255268999941,
+      "strength": 0
+    },
+    {
+      "cost_gap": 0,
+      "seconds": 12.701760106999927,
+      "strength": 5
+    },
+    {
+      "cost_gap": 0,
+      "seconds": 15.387452577999966,
+      "strength": 20
+    },
+    {
+      "cost_gap": 0.2,
+      "seconds": 6.178234717000123,
+      "strength": 0
+    },
+    {
+      "cost_gap": 0.2,
+      "seconds": 13.69910869499995,
+      "strength": 5
+    },
+    {
+      "cost_gap": 0.2,
+      "seconds": 18.187599929999806,
+      "strength": 20
+    },
+    {
+      "cost_gap": 0.8,
+      "seconds": 6.40559258799999,
+      "strength": 0
+    },
+    {
+      "cost_gap": 0.8,
+      "seconds": 15.750930601999926,
+      "strength": 5
+    },
+    {
+      "cost_gap": 0.8,
+      "seconds": 17.58664980599997,
+      "strength": 20
+    }
+  ],
+  "protocol": "Single observed durations"
+}

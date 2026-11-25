@@ -2,7 +2,7 @@
 
 import math
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from mtp.accounting import DealerState
 from mtp.events import RFQ
@@ -85,3 +85,43 @@ class HitRatioPolicy:
 
     def __call__(self, context: QuoteContext) -> float:
         return _control_quote(self.solution, context)
+
+
+@dataclass(frozen=True)
+class StationaryPolicy:
+    """Freeze a supported policy at a declared solution time for separate execution."""
+
+    policy: InventoryPolicy | QuadraticPolicy | HitRatioPolicy
+    quote_time: float = 0
+
+    def __post_init__(self):
+        if type(self.policy) not in (InventoryPolicy, QuadraticPolicy, HitRatioPolicy):
+            raise ValueError("stationary policy requires a supported control policy")
+        if (
+            not math.isfinite(self.quote_time)
+            or not 0 <= self.quote_time <= self.policy.solution.market.horizon
+        ):
+            raise ValueError("quote time must be within the solution horizon")
+
+    def __call__(self, context: QuoteContext) -> float:
+        return self.policy(
+            replace(
+                context,
+                request=replace(context.request, time=self.quote_time),
+                horizon=self.policy.solution.market.horizon,
+            )
+        )
+
+
+def base_policy(policy):
+    return policy.policy if isinstance(policy, StationaryPolicy) else policy
+
+
+def execution_market_matches(policy, market):
+    """Allow estimated flow costs; a frozen policy may use a different solve horizon."""
+    model = base_policy(policy).solution.market
+    if isinstance(policy, StationaryPolicy):
+        model = replace(model, horizon=market.horizon)
+    return replace(model, flows=market.flows) == market and tuple(
+        (f.name, f.probability) for f in model.flows
+    ) == tuple((f.name, f.probability) for f in market.flows)
