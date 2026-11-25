@@ -18,6 +18,8 @@ uv build --offline --no-build-isolation --python /opt/codex/runtimes/codex-prima
 - All 36 Python modules in the built wheel matched the reviewed source bytes.
 - The complete source experiment finished all eight case/strength combinations and twelve service matches. It produced 262 sweep/search target evaluations and 7,404 pilot/validation path-policy rows.
 - All four source figures were visually inspected for units, matching, economic uncertainty, flow service and numerical accuracy.
+- After recovery, a separate JavaScript audit fetched all 262 curve rows from GitHub and reconciled requested/filled volume, physical and weighted service, actual flow costs, spread/price/terminal PnL components, inventory risk and economic scores. Construction and reference weights matched their declared cost formulas across all eight case/strength combinations.
+- The draft PR's 20 file SHAs were checked against the recovered Git objects; its source and test blobs match those that passed the suite before the environment disconnected.
 - Source fingerprint: `5dc693616a8ec9f52be77e197e75651425c79f84ff357551e7b177bdf89b08a6`.
 
 The core tests initially failed because `mtp.service_frontier` was absent. The command fixture independently failed because `mtp.cli.compare_frontiers` was absent. Further failing cases covered invalid tolerance even when all requested services lie outside the overlap and missing observed precision reporting. Tests also cover non-monotone first-crossing calibration, flat families, no extrapolation, smallest sufficient pilot budgets, explicit caps, disjoint pilot/final seeds, identical unit-weight policies, actual versus estimated costs, and deterministic small-fixture exports.
