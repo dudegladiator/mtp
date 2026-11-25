@@ -39,6 +39,8 @@ The collected arXiv revision is from 2022, while the journal citation year is 20
 
 The audit does not establish a published volatility normalization of one. Any reconstruction value must be labelled as our assumption.
 
+The [raw-target mechanism study](hit-ratio-targeting.md) now implements equations (12) to (19), the finite-inventory target HJB, and the quadratic/nonlinear refinement from Section 2.3. Its normalized volatility, lower opportunity rates, risk coefficient, and numerical settings are independently declared. Exact dual controls are checked against direct concave optimization, and common-target forward/replay objectives are verified. It does not claim to reproduce the source's Figures 1 to 5.
+
 ## N2026: quality-adjusted extension
 
 | Audit item | Source and planned treatment |

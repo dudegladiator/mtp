@@ -92,6 +92,8 @@ The terminal charge is subtracted once from reported PnL. It does not create a f
 
 The summary separates event hit ratio from size-weighted hit ratio, and includes service by flow. Inventory-blocked requests remain in both opportunity counts and requested volume. A path or flow with zero requests has an undefined ratio, exported as JSON `null`.
 
+For the [raw-target policies](hit-ratio-targeting.md), the summary also reports the running service penalty and time-averaged instantaneous expected service. Five-point quadrature splits at RFQs and policy interpolation knots. These objective costs do not change cash or the cash-PnL ledger. An optional common evaluation target also charges supported baseline policies the same running penalty.
+
 ## Implementation responsibilities
 
 | Module | Responsibility |

@@ -1,0 +1,15 @@
+{
+  "inventory_step": 1,
+  "paths": 128,
+  "risk_aversion": 0.03,
+  "strengths": [
+    0,
+    5,
+    20
+  ],
+  "target_levels": [
+    0.1,
+    0.3
+  ],
+  "time_steps": 240
+}
