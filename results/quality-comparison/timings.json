@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "quality_sensitivity": 0,
+      "seconds": 7.305839321999883,
+      "strength": 0
+    },
+    {
+      "quality_sensitivity": 0,
+      "seconds": 19.06122885199875,
+      "strength": 5
+    },
+    {
+      "quality_sensitivity": 0,
+      "seconds": 23.04126237699893,
+      "strength": 20
+    },
+    {
+      "quality_sensitivity": 1,
+      "seconds": 7.4001244329992915,
+      "strength": 0
+    },
+    {
+      "quality_sensitivity": 1,
+      "seconds": 19.470877797999492,
+      "strength": 5
+    },
+    {
+      "quality_sensitivity": 1,
+      "seconds": 23.341755114999614,
+      "strength": 20
+    },
+    {
+      "quality_sensitivity": 3,
+      "seconds": 8.267328367999653,
+      "strength": 0
+    },
+    {
+      "quality_sensitivity": 3,
+      "seconds": 23.184288264001225,
+      "strength": 5
+    },
+    {
+      "quality_sensitivity": 3,
+      "seconds": 23.17527759099903,
+      "strength": 20
+    }
+  ],
+  "protocol": "Single observed durations"
+}

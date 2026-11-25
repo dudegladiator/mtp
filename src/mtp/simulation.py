@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 
 from mtp.accounting import DealerState, execute_trade, inventory_change, project_inventory
 from mtp.events import EventTape, Opportunity
-from mtp.hit_ratio import HitRatioTarget
+from mtp.hit_ratio import HitRatioTarget, QualityTarget, flow_service_weights
 from mtp.policies import Policy, QuoteContext
 from mtp.service_evaluation import integrate_service, service_target_for, validate_service_policy
 
@@ -74,6 +74,7 @@ class SimulationResult:
     service_target: HitRatioTarget | None = None
     service_penalty: float = 0
     service_integral: float = 0
+    raw_service_integral: float = 0
 
     def summary(self, risk_aversion: float = 0) -> dict:
         if not math.isfinite(risk_aversion) or risk_aversion < 0:
@@ -127,6 +128,27 @@ class SimulationResult:
                         entry.opportunity.request.size * entry.offset for entry in fills
                     ),
                 )
+            if isinstance(self.service_target, QualityTarget):
+                weights = flow_service_weights(self.tape.market, self.service_target)
+                weighted_requested = sum(
+                    weights[name] * row["requested_volume"]
+                    for name, row in summary["by_flow"].items()
+                )
+                weighted_filled = sum(
+                    weights[name] * row["filled_volume"] for name, row in summary["by_flow"].items()
+                )
+                summary.update(
+                    service_measure="quality_adjusted",
+                    service_weights=weights,
+                    weighted_requested_volume=weighted_requested,
+                    weighted_filled_volume=weighted_filled,
+                    quality_adjusted_hit_ratio=weighted_filled / weighted_requested
+                    if weighted_requested
+                    else None,
+                    raw_time_average_instantaneous_service=(
+                        self.raw_service_integral / self.tape.market.horizon
+                    ),
+                )
         return summary
 
 
@@ -136,12 +158,13 @@ def run_simulation(
     dealer: DealerConfig,
     *,
     service_target: HitRatioTarget | None = None,
+    evaluation_target: HitRatioTarget | None = None,
 ) -> SimulationResult:
     """Execute full fills within hard limits, with no policy access to future randomness."""
     market = tape.market
-    service_target = service_target_for(policy, service_target)
+    service_target = service_target_for(policy, service_target, evaluation_target=evaluation_target)
     if service_target is not None:
-        validate_service_policy(policy, market, dealer)
+        validate_service_policy(policy, market, dealer, service_target)
     state = DealerState(dealer.initial_inventory, dealer.initial_cash)
     initial_wealth = state.wealth(market.initial_price)
     ledger = [LedgerEntry(0, market.initial_price, state, 0, "initial")]
@@ -225,10 +248,16 @@ def run_simulation(
     result = SimulationResult(tape, dealer, tuple(ledger))
     if service_target is not None:
         penalty, integral = integrate_service(policy, market, dealer, result.ledger, service_target)
+        raw_integral = integral
+        if isinstance(service_target, QualityTarget):
+            _, raw_integral = integrate_service(
+                policy, market, dealer, result.ledger, HitRatioTarget(service_target.level, 0)
+            )
         result = replace(
             result,
             service_target=service_target,
             service_penalty=penalty,
             service_integral=integral,
+            raw_service_integral=raw_integral,
         )
     return result

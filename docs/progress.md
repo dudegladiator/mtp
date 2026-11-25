@@ -22,7 +22,7 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | Raw hit-ratio targeting | Implemented and verified | [Exact dual, target-aware HJB, quadratic refinement, common-objective forward/replay comparisons](hit-ratio-targeting.md) |
 | BC2026 graphical reconstruction | Conditional match under declared assumptions | [28 selected observations, frozen-policy horizon/time checks, and volatility sensitivity](../results/bc-reconstruction/README.md); missing source inputs remain unconfirmed |
 | Heterogeneous-flow information comparison | Implemented on a declared synthetic scenario | [Actual versus estimated costs, equally informed baselines, per-flow accounting, paired replay intervals](../results/flow-cost-comparison/README.md) |
-| Quality-adjusted targeting | Pending | N2026 weighted mechanism, direct optimization, and equal-weight/zero-strength reductions |
+| Quality-adjusted targeting | Implemented on a declared synthetic scenario | [Weighted dual, numerical HJB, common scoring, original weighted denominators and reduction checks](quality-targeting.md); [equally informed comparisons](../results/quality-comparison/README.md) |
 | Matched-service comparison study | Pending | Reproducible frontiers, uncertainty, and sensitivity analysis |
 | Final demonstration and research pack | Pending | Shared-code Streamlit app, report, figures, slides, and offline fallback |
 
@@ -38,6 +38,6 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Next capability
 
-Implement N2026's quality-adjusted instantaneous-service objective in the declared one-bond/two-flow setting. Verify equal-weight reduction to raw targeting, zero-strength reduction to equally informed risk-only control, and direct-optimization agreement for the weighted dual. Reuse actual-cost accounting, shared tapes, and original flow denominators. Later matched-attained-service comparisons must hold information constant before attributing effects to quality weighting.
+Build matched attained-quality service frontiers over the overlapping feasible range, holding drift/cost information constant. Record target search or interpolation error, exclude extrapolation, and add compact robustness checks for cost separation, volatility, size mix and estimation errors. The quality mechanism now has unit-weight and zero-strength reductions, direct-optimization checks, and common scoring on shared tapes. Its current fixed-preference study does not isolate a matched-service quality benefit.
 
 The raw-target reconstruction and information study are documented in [the method](raw-target-studies.md) and [verification record](reviews/raw-target-studies.md). A graphically close reconstruction does not resolve missing source inputs, and several information-effect intervals contain zero at the saved replay budget.

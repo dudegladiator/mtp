@@ -1,4 +1,4 @@
-"""BC2026 single-tier, size-weighted instantaneous service control."""
+"""BC2026 raw and N2026 quality-adjusted single-tier service control."""
 
 import math
 from dataclasses import dataclass
@@ -16,6 +16,54 @@ class HitRatioTarget:
             raise ValueError("target level must be finite and strictly between zero and one")
         if not math.isfinite(self.strength) or self.strength < 0:
             raise ValueError("target strength must be finite and nonnegative")
+
+
+@dataclass(frozen=True)
+class QualityTarget(HitRatioTarget):
+    """Fixed nonnegative flow weights, independent of quote offsets (N2026)."""
+
+    weights: tuple[tuple[str, float], ...]
+
+    def __post_init__(self):
+        super().__post_init__()
+        weights = tuple(tuple(item) for item in self.weights)
+        if (
+            not weights
+            or any(
+                len(item) != 2
+                or not isinstance(item[0], str)
+                or not item[0]
+                or not math.isfinite(item[1])
+                or item[1] < 0
+                for item in weights
+            )
+            or len({item[0] for item in weights}) != len(weights)
+        ):
+            raise ValueError("quality weights need unique flow names and finite nonnegative values")
+        object.__setattr__(self, "weights", weights)
+
+    @classmethod
+    def from_costs(cls, market, level, strength, *, sensitivity):
+        if not math.isfinite(sensitivity) or sensitivity < 0:
+            raise ValueError("quality sensitivity must be finite and nonnegative")
+        return cls(
+            level,
+            strength,
+            tuple(
+                (flow.name, math.exp(-sensitivity * flow.cost_per_unit)) for flow in market.flows
+            ),
+        )
+
+
+def flow_service_weights(market, target=None):
+    weights = (
+        dict(target.weights)
+        if isinstance(target, QualityTarget)
+        else {flow.name: 1 for flow in market.flows}
+    )
+    if set(weights) != {flow.name for flow in market.flows}:
+        raise ValueError("quality weights must match the market flow names")
+    return weights
 
 
 @dataclass(frozen=True)
@@ -44,8 +92,12 @@ def quote_marks(market):
     )
 
 
-def opportunity_volume(market):
-    volume = sum(b.size * b.rate_per_side * f.probability for _, b, f in quote_marks(market))
+def opportunity_volume(market, target=None):
+    quality = flow_service_weights(market, target)
+    volume = sum(
+        b.size * b.rate_per_side * f.probability * quality[f.name]
+        for _, b, f in quote_marks(market)
+    )
     if not math.isfinite(volume) or volume <= 0:
         raise ValueError("service control requires positive finite opportunity volume")
     return volume
@@ -74,10 +126,13 @@ def solve_hit_ratio(market, slopes, target, *, admissible=None, atol=1e-11, max_
     if type(max_iterations) is not int or max_iterations < 1:
         raise ValueError("max_iterations must be a positive integer")
     weights = np.array([b.size * b.rate_per_side * f.probability for _, b, f in marks])
-    W = float(weights.sum())
+    flow_weights = flow_service_weights(market, target)
+    quality = np.array([flow_weights[f.name] for _, _, f in marks])
+    W = float((weights * quality).sum())
     if not math.isfinite(W) or W <= 0:
         raise ValueError("service control requires positive finite opportunity volume")
-    active_weights = active * weights
+    cash_weights = active * weights
+    active_weights = cash_weights * quality
     capacity = active_weights.sum(axis=-1) / W
     kappa = target.strength
     dual = np.zeros(p.shape[:-1])
@@ -87,7 +142,9 @@ def solve_hit_ratio(market, slopes, target, *, admissible=None, atol=1e-11, max_
         for _ in range(max_iterations):
             probability, derivative = np.empty_like(p), np.empty_like(p)
             for j, (_, bucket, _) in enumerate(marks):
-                first, second = bucket.fill_model.hamiltonian_derivatives(p[..., j] - dual)
+                first, second = bucket.fill_model.hamiltonian_derivatives(
+                    p[..., j] - quality[j] * dual
+                )
                 probability[..., j], derivative[..., j] = -first, second
             service = np.sum(active_weights * probability, axis=-1) / W
             residual = dual / kappa + service - target.level
@@ -96,7 +153,7 @@ def solve_hit_ratio(market, slopes, target, *, admissible=None, atol=1e-11, max_
                 break
             lower = np.where((residual < 0) & ~done, dual, lower)
             upper = np.where((residual >= 0) & ~done, dual, upper)
-            slope = np.sum(active_weights * derivative, axis=-1) / W
+            slope = np.sum(active_weights * quality * derivative, axis=-1) / W
             candidate = dual - kappa * residual / (1 + kappa * slope)
             candidate = np.where(
                 (candidate > lower) & (candidate < upper), candidate, lower + (upper - lower) / 2
@@ -106,10 +163,10 @@ def solve_hit_ratio(market, slopes, target, *, admissible=None, atol=1e-11, max_
             raise ValueError("hit-ratio dual solve did not converge")
     offsets, probabilities = np.empty_like(p), np.empty_like(p)
     for j, (_, bucket, _) in enumerate(marks):
-        offsets[..., j] = bucket.fill_model.optimal_offset(p[..., j] - dual)
+        offsets[..., j] = bucket.fill_model.optimal_offset(p[..., j] - quality[j] * dual)
         probabilities[..., j] = bucket.fill_model.fill_probability(offsets[..., j])
     service = np.sum(active_weights * probabilities, axis=-1) / W
-    hamiltonian = np.sum(active_weights * probabilities * (offsets - p), axis=-1)
+    hamiltonian = np.sum(cash_weights * probabilities * (offsets - p), axis=-1)
     hamiltonian -= kappa * W / 2 * (service - target.level) ** 2
     residual = dual / kappa + service - target.level if kappa else np.zeros(dual.shape)
     return HitRatioControl(

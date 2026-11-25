@@ -1,0 +1,17 @@
+{
+  "risk_aversion": 0.03,
+  "inventory_step": 1,
+  "time_steps": 240,
+  "paths": 128,
+  "target": 0.2,
+  "strengths": [
+    0,
+    5,
+    20
+  ],
+  "quality_sensitivities": [
+    0,
+    1,
+    3
+  ]
+}
