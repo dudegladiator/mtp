@@ -71,7 +71,7 @@ The quadratic *policy* uses the exact nonlinear dual response with the proxy's c
 
 `HitRatioPolicy` quotes from either target-aware solution using the current time, inventory, request mark, and configured model. The existing context checks apply. Target solutions require this wrapper so forward evaluation cannot accidentally treat their quotes as uncoupled risk-only controls.
 
-Both `evaluate_policy` and `run_simulation` accept an optional `service_target`. A target policy defaults to its own target; an explicit conflicting target is rejected. A risk-only baseline can be evaluated under the same target. Comparing objectives without charging that baseline the same service penalty would be invalid.
+Both `evaluate_policy` and `run_simulation` accept an optional `service_target`. A target policy defaults to its own target; an explicit conflicting target is rejected. A risk-only baseline can be evaluated under the same target. Comparing objectives without charging that baseline the same service penalty would be invalid. The later [quality extension](quality-targeting.md) adds an explicit `evaluation_target` override for cross-policy scoring, while retaining the strict `service_target` contract and unchanged quotes/cash.
 
 The forward evaluator integrates probability, cash rewards, inventory exposure, and expected statewise service penalty using DOP853. Replay integrates instantaneous service and penalty with five-point Gauss-Legendre quadrature, splitting at every RFQ and policy interpolation knot. The latter is checked against independent adaptive quadrature. Running service costs change the reported objective, never cash, fills, or cash-PnL reconciliation.
 

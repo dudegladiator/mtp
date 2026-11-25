@@ -54,7 +54,7 @@ The [Source audit](../docs/source-audit.md) records equations, parameter values,
 | G2017 Figures 8 and 9, single-bond IG Model B markers | Reference control and baseline validation | 16 graphical observations agree under a declared zero-terminal-cost assumption; original terminal convention remains unconfirmed |
 | BEGV2021 Section 6 numerical/approximate comparison | Approximation and two-bond benchmark | Two-bond benchmark and 24 selected Figure 8 to 11 graphical observations available; remaining ordinates and Monte Carlo PnL figures outside scope |
 | BC2026 Figures 1 to 5 | Raw-target implementation and reproduction | Conditional reconstruction: 28 selected Figures 1 to 3 and 5 observations agree within graphical uncertainty, Figure 4 sensitivity reconstructed; missing volatility/normalization/numerical conventions remain unconfirmed |
-| N2026 small synthetic mechanism | Quality-target implementation and comparison | Independently specified configuration planned |
+| N2026 small synthetic mechanism | Quality-target implementation and comparison | Weighted dual, numerical HJB, reduction checks and equally informed comparison available in a declared two-flow scenario; matched-service study pending |
 | N2026 larger frontier/tables | Comparison study, conditional on complete inputs | Generator and exact-match feasibility unresolved |
 
 For each completed target, record the source PDF checksum, configuration, command, expected result, observed result, error/tolerance, and any chosen assumptions. Distinguish a numerical match from a qualitative reconstruction.

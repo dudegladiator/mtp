@@ -3,7 +3,7 @@
 import numpy as np
 
 from mtp.accounting import project_inventory
-from mtp.hit_ratio import opportunity_volume, quote_marks
+from mtp.hit_ratio import flow_service_weights, opportunity_volume, quote_marks
 from mtp.policies import (
     FixedSpread,
     HitRatioPolicy,
@@ -17,7 +17,7 @@ from mtp.policies import (
 from mtp.service_control import inventory_menu
 
 
-def service_target_for(policy, requested):
+def service_target_for(policy, requested, *, evaluation_target=None):
     quoted = base_policy(policy)
     if isinstance(quoted, HitRatioPolicy):
         if type(quoted) is not HitRatioPolicy:
@@ -25,6 +25,8 @@ def service_target_for(policy, requested):
         if requested is not None and requested != quoted.solution.target:
             raise ValueError("evaluation target differs from the policy target")
         requested = quoted.solution.target
+    if evaluation_target is not None:
+        requested = evaluation_target
     if requested is not None and not (
         type(policy)
         in (FixedSpread, InventoryPolicy, QuadraticPolicy, HitRatioPolicy, StationaryPolicy)
@@ -34,8 +36,8 @@ def service_target_for(policy, requested):
     return requested
 
 
-def validate_service_policy(policy, market, dealer):
-    opportunity_volume(market)
+def validate_service_policy(policy, market, dealer, target=None):
+    opportunity_volume(market, target)
     quoted = base_policy(policy)
     if isinstance(quoted, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy)) and (
         not execution_market_matches(policy, market)
@@ -45,7 +47,7 @@ def validate_service_policy(policy, market, dealer):
         raise ValueError("policy configuration differs from the service evaluation model")
 
 
-def _instantaneous_service(policy, market, limit, time, inventory):
+def _instantaneous_service(policy, market, limit, time, inventory, target=None):
     t, q = np.broadcast_arrays(time, inventory)
     if isinstance(policy, StationaryPolicy):
         t = np.full(t.shape, policy.quote_time)
@@ -87,15 +89,21 @@ def _instantaneous_service(policy, market, limit, time, inventory):
             ],
             axis=-1,
         )
+    quality = flow_service_weights(market, target)
     filled = np.zeros(t.shape)
     for j, (_, bucket, flow) in enumerate(marks):
         probabilities = bucket.fill_model.fill_probability(
             np.where(active[..., j], offsets[..., j], 0)
         )
         filled += (
-            active[..., j] * bucket.size * bucket.rate_per_side * flow.probability * probabilities
+            active[..., j]
+            * bucket.size
+            * bucket.rate_per_side
+            * flow.probability
+            * probabilities
+            * quality[flow.name]
         )
-    return filled / opportunity_volume(market)
+    return filled / opportunity_volume(market, target)
 
 
 def integrate_service(policy, market, dealer, ledger, target):
@@ -113,8 +121,10 @@ def integrate_service(policy, market, dealer, ledger, target):
     nodes, weights = np.polynomial.legendre.leggauss(5)
     samples = center[:, None] + width[:, None] * nodes
     state = inventories[np.searchsorted(times, samples, side="right") - 1]
-    service = _instantaneous_service(policy, market, dealer.inventory_limit, samples, state)
+    service = _instantaneous_service(policy, market, dealer.inventory_limit, samples, state, target)
     measure = width[:, None] * weights
     service_integral = float(np.sum(measure * service))
-    penalty = target.strength * opportunity_volume(market) / 2 * (service - target.level) ** 2
+    penalty = (
+        target.strength * opportunity_volume(market, target) / 2 * (service - target.level) ** 2
+    )
     return float(np.sum(measure * penalty)), service_integral

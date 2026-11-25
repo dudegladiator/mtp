@@ -9,7 +9,13 @@ from scipy.sparse import csc_matrix
 from scipy.sparse.linalg import expm_multiply
 
 from mtp.events import MarketConfig
-from mtp.hit_ratio import HitRatioTarget, opportunity_volume, quote_marks
+from mtp.hit_ratio import (
+    HitRatioTarget,
+    QualityTarget,
+    flow_service_weights,
+    opportunity_volume,
+    quote_marks,
+)
 from mtp.inventory_control import ControlConfig
 from mtp.policies import (
     FixedSpread,
@@ -134,6 +140,22 @@ class ForwardResult:
                     else None,
                 )
                 summary["by_flow"][flow.name] = row
+            if isinstance(self.service_target, QualityTarget):
+                weights = flow_service_weights(self.market, self.service_target)
+                weighted_requested = requested * sum(
+                    f.probability * weights[f.name] for f in self.market.flows
+                )
+                weighted_filled = sum(
+                    weights[name] * row["filled_volume"] for name, row in summary["by_flow"].items()
+                )
+                summary.update(
+                    service_measure="quality_adjusted",
+                    service_weights=weights,
+                    weighted_requested_volume=weighted_requested,
+                    weighted_filled_volume=weighted_filled,
+                    raw_time_average_instantaneous_service=metrics["filled_volume"] / requested,
+                    time_average_instantaneous_service=weighted_filled / weighted_requested,
+                )
         return summary
 
 
@@ -148,6 +170,7 @@ def evaluate_policy(
     rtol: float = 1e-8,
     atol: float = 1e-10,
     service_target: HitRatioTarget | None = None,
+    evaluation_target: HitRatioTarget | None = None,
 ) -> ForwardResult:
     """Integrate probability and reward rates, including blocked RFQ opportunities.
 
@@ -178,13 +201,14 @@ def evaluate_policy(
         or quoted.solution.config.terminal_cost_per_unit != dealer.terminal_cost_per_unit
     ):
         raise ValueError("policy configuration differs from the forward model")
-    service_target = service_target_for(policy, service_target)
+    service_target = service_target_for(policy, service_target, evaluation_target=evaluation_target)
     estimated_costs = (
         {flow.name: flow.cost_per_unit for flow in quoted.solution.market.flows}
         if isinstance(quoted, (InventoryPolicy, QuadraticPolicy, HitRatioPolicy))
         else {}
     )
-    volume = opportunity_volume(market) if service_target is not None else None
+    volume = opportunity_volume(market, service_target) if service_target is not None else None
+    quality = flow_service_weights(market, service_target)
     mark_indices = {(side, b.size, f.name): i for i, (side, b, f) in enumerate(quote_marks(market))}
 
     def units(value):
@@ -294,7 +318,11 @@ def evaluate_policy(
                             bucket.size * flow.cost_per_unit * flux.sum(),
                         )
                         service_rates[source] += (
-                            bucket.size * bucket.rate_per_side * flow.probability * fill_probability
+                            bucket.size
+                            * bucket.rate_per_side
+                            * flow.probability
+                            * fill_probability
+                            * quality[flow.name]
                         )
         if service_target is not None:
             service = service_rates / volume

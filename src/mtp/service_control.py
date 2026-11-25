@@ -7,7 +7,13 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from mtp.accounting import inventory_change, project_inventory
-from mtp.hit_ratio import HitRatioTarget, opportunity_volume, quote_marks, solve_hit_ratio
+from mtp.hit_ratio import (
+    HitRatioTarget,
+    QualityTarget,
+    opportunity_volume,
+    quote_marks,
+    solve_hit_ratio,
+)
 from mtp.inventory_control import ControlSolution, _units, solve_inventory
 from mtp.quadratic_control import QuadraticSolution, solve_quadratic
 
@@ -108,7 +114,7 @@ class HitRatioQuadraticSolution(QuadraticSolution):
 
 
 def solve_service_control(market, config, target):
-    opportunity_volume(market)
+    opportunity_volume(market, target)
     if target.strength == 0:
         base = solve_inventory(market, config)
         return HitRatioSolution(
@@ -159,6 +165,8 @@ def solve_service_control(market, config, target):
 
 
 def solve_service_quadratic(market, config, target):
+    if isinstance(target, QualityTarget):
+        raise ValueError("quality targets require the numerical service solver")
     W = opportunity_volume(market)
     if target.strength == 0:
         base = solve_quadratic(market, config)
