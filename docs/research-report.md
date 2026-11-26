@@ -295,4 +295,3 @@ uv run --locked python -m mtp.cli.compare_frontiers
 These are batch research runs, separate from the interactive presentation. Each pack records effective inputs, units, seed sets, environment and source fingerprint; timings remain separate. Historical packs retain the fingerprints of the code that generated them, rather than claiming that later presentation code produced those bytes.
 
 The presentation should consume shared model functions for small illustrative calculations and saved packs for full research results. It should show source/scenario labels, units, raw and weighted service, flow allocation, numerical accuracy and marginal uncertainty, with downloadable data and static figures. Playback speed should change the display cursor only, not the scientific simulation. The completed integration is verified separately from the historical research evidence.
-
