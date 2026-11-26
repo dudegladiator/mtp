@@ -1,6 +1,6 @@
 # Matched attained-quality service study
 
-**Recovery in progress.** The tested implementation, input files, target-curve CSV and four figures are preserved here. The execution environment disconnected before the full path CSV, JSON summary and timings were uploaded. Those files and final independent reconciliation remain pending. See [verification](../../docs/reviews/service-frontiers.md).
+The complete result pack was regenerated in the locked Python 3.12 environment during the final review. All nine deterministic exports match a complete installed-wheel run byte for byte; timings are recorded separately. Independent checks reconcile every path, paired confidence interval and pilot-selected budget. See [verification](../../docs/reviews/service-frontiers.md).
 
 ```bash
 uv run --locked python -m mtp.cli.compare_frontiers
@@ -8,7 +8,7 @@ uv run --locked python -m mtp.cli.compare_frontiers
 
 The [method](../../docs/service-frontiers.md) specifies the target families, fixed reference weights, overlapping ranges, first-crossing search, pilot budgets and robustness matrix. Calibration uses the actual synthetic market as an offline comparison benchmark, including for cost-error cases. These are declared target-family comparisons, not source-table reproductions or globally optimal constrained frontiers.
 
-## Observed complete source run
+## Verified complete study
 
 The source experiment completed eight case/strength combinations and twelve matched raw/quality pairs. All requested matches were inside their sampled overlaps. It generated 262 sweep/search target evaluations and 7,404 path/policy rows, representing 384 pilot pairs and 3,318 final validation pairs. The same seed streams are reused across comparisons.
 
@@ -49,6 +49,9 @@ Pilot seeds were 42026 to 42057, with disjoint final seeds starting at 42058. Fi
 | --- | --- |
 | `config.json`, `study.json` | Effective scenario and full experiment protocol |
 | `curves.csv` | All sampled/search target evaluations, economics, both service measures and cost/weight information |
+| `samples.csv` | All pilot and final path-policy rows, seeds, service measures and per-flow accounting |
+| `summary.json` | Calibrated targets, complete forward and paired summaries, budgets and numerical checks |
+| `timings.json` | Separate single-run case timings |
 | Four PNG files | Target families, matched outcomes, robustness and numerical/statistical diagnostics |
 
-`samples.csv`, `summary.json` and `timings.json` must be recovered or regenerated before this result pack is complete. The figures and numerical observations above came from the completed source run; full packaged-run reproduction remains unverified.
+The seven previously preserved input/data/figure files reproduce their committed bytes. The restored `samples.csv`, `summary.json` and `timings.json` complete the pack. `tests/test_frontier_results.py` independently checks saved path accounting, final seed pairs and Student confidence intervals, and fails if the required evidence is absent.

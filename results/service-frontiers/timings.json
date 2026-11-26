@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "seconds": 313.63230478199966,
+      "strength": 5
+    },
+    {
+      "case": "baseline",
+      "seconds": 326.95080703999975,
+      "strength": 20
+    },
+    {
+      "case": "equal_costs",
+      "seconds": 132.49756627599982,
+      "strength": 20
+    },
+    {
+      "case": "small_cost_gap",
+      "seconds": 129.07994435399996,
+      "strength": 20
+    },
+    {
+      "case": "higher_volatility",
+      "seconds": 133.5999178080001,
+      "strength": 20
+    },
+    {
+      "case": "smaller_requests",
+      "seconds": 109.08029359200009,
+      "strength": 20
+    },
+    {
+      "case": "underestimated_cost",
+      "seconds": 132.4642381900003,
+      "strength": 20
+    },
+    {
+      "case": "overestimated_cost",
+      "seconds": 137.30577481700038,
+      "strength": 20
+    }
+  ],
+  "protocol": "Single observed durations"
+}

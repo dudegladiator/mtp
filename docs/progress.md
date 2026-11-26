@@ -23,7 +23,7 @@ The inventory-control implementation adds the logistic Hamiltonian with value sl
 | BC2026 graphical reconstruction | Conditional match under declared assumptions | [28 selected observations, frozen-policy horizon/time checks, and volatility sensitivity](../results/bc-reconstruction/README.md); missing source inputs remain unconfirmed |
 | Heterogeneous-flow information comparison | Implemented on a declared synthetic scenario | [Actual versus estimated costs, equally informed baselines, per-flow accounting, paired replay intervals](../results/flow-cost-comparison/README.md) |
 | Quality-adjusted targeting | Implemented on a declared synthetic scenario | [Weighted dual, numerical HJB, common scoring, original weighted denominators and reduction checks](quality-targeting.md); [equally informed comparisons](../results/quality-comparison/README.md) |
-| Matched-service comparison study | Implemented and tested; full export recovery pending | [Forward-calibrated overlapping service ranges](service-frontiers.md), disjoint pilot/validation seeds, paired economic intervals, time refinement and [compact robustness experiments](../results/service-frontiers/README.md) |
+| Matched-service comparison study | Implemented and verified on declared synthetic policy families | [Forward-calibrated overlapping service ranges](service-frontiers.md), disjoint pilot/validation seeds, paired economic intervals, time refinement and [compact robustness experiments](../results/service-frontiers/README.md) |
 | Final demonstration and research pack | Pending | Shared-code Streamlit app, report, figures, slides, and offline fallback |
 
 The [baseline validation](baseline-validation.md) independently checks replay expectations and adds a source-unit exponential-intensity solver for G2017 Figures 8 and 9. The [saved 512-path study](../results/baseline-validation/README.md) includes confidence intervals, paired differences, PDF marker provenance, and numerical/terminal-cost sensitivities.
@@ -38,7 +38,7 @@ The [baseline validation](baseline-validation.md) independently checks replay ex
 
 ## Next capability
 
-Finish recovery or regeneration of the full matched-service result pack, then integrate the verified models and saved research results into the shared-code Streamlit demonstration. Add deterministic RFQ replay, source/scenario labels, parameter controls and downloads while keeping batch experiments outside the app. Prepare the report draft, comparison tables, derivations and limitations, and check the robust market-making literature before making an MTP-2 novelty claim.
+Integrate the verified models and complete saved research results into the shared-code Streamlit demonstration. Add deterministic RFQ replay, source/scenario labels, parameter controls and downloads while keeping batch experiments outside the app. Prepare the report draft, comparison tables, derivations and limitations, and check the robust market-making literature before making an MTP-2 novelty claim.
 
 The [matched-service study](service-frontiers.md) holds information constant within each pair, excludes extrapolation, and records target-search, numerical and statistical error separately. Matching an expected service level does not match inventory exposure or statewise service dispersion, and these curves are restricted to the declared target-policy families. See [verification](reviews/service-frontiers.md).
 
