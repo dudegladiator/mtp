@@ -18,6 +18,10 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Raw-target studies](docs/raw-target-studies.md) document the conditional BC2026 reconstruction and controlled heterogeneous-flow comparison.
 - [Quality-adjusted targeting](docs/quality-targeting.md) derives the N2026 weighted dual and equally informed policy comparison.
 - [Matched service frontiers](docs/service-frontiers.md) calibrate attained quality service and separate economic outcomes, numerical error, and paired uncertainty.
+- [Demonstration guide](docs/demo-guide.md) gives the local app command, presentation route and offline fallback.
+- [Research report draft](docs/research-report.md) brings together the methods, source comparisons, results and limitations.
+- [MTP-2 proposal](docs/mtp2-proposal.md) defines a bounded estimated-cost extension and its relationship to existing literature.
+- [Demonstration verification](docs/reviews/research-demonstration.md) records backend, UI, scientific and integration checks.
 - [Baseline validation](docs/baseline-validation.md) explains the forward law, Monte Carlo uncertainty, and G2017 graphical reconstruction.
 - [Source audit](docs/source-audit.md) maps reproduction targets to published inputs and unresolved details.
 - [Foundations verification](docs/reviews/foundations.md) records tests and acceptance evidence.
@@ -29,11 +33,22 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 
 ## Working scope
 
-The end result is a reproducible research system that runs the selected paper models, simulates RFQ trading, compares policies under matched conditions, and supports a final demonstration for the professor. The core experiment uses one bond, two flow types, and a small request-size ladder. A two-bond benchmark connects the implementation to the multi-asset approximation literature. Integrate Streamlit once the underlying models, simulations, and comparison results are stable.
+The system runs the selected paper models, simulates RFQ trading, compares policies under matched conditions, and supports a demonstration for the professor. The core experiment uses one bond, two flow types, and a small request-size ladder. A two-bond benchmark connects the implementation to the multi-asset approximation literature. The Streamlit app uses these shared models and preserved research results.
 
-The implementation uses Python, NumPy, SciPy, Matplotlib, pytest, and Ruff. The dependency versions and artifact hashes are pinned in `uv.lock`. Additional packages will be introduced when their implementation milestone needs them.
+The implementation uses Python, NumPy, SciPy, Matplotlib, pandas, Streamlit, pytest, and Ruff. The dependency versions and artifact hashes are pinned in `uv.lock`.
 
 Quote mathematics, control solvers, and validation calculations live under `src/mtp/`. Request generation, accounting, quote policies, and replay have separate modules under `src/mtp/`. Command-line entry points live in `src/mtp/cli/`, and tests follow the responsibilities they verify.
+
+## Run the research demonstration
+
+From the repository root, with Python 3.12 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```bash
+uv sync --locked
+uv run --locked streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```
+
+Open `http://localhost:8501`. Explore the quote tradeoff, run a small shared-tape replay, or inspect all twelve saved research studies and download their evidence. Input changes apply to the replay when Run is pressed. Its equal preferred targets do not match attained service; the saved matched-service study supports those economic comparisons. See the [guide](docs/demo-guide.md) for a speaking route, service definitions and local fallback figures. Install the locked dependencies before presenting offline.
 
 ## Run the RFQ simulation
 
@@ -120,8 +135,8 @@ This exports [value tables, quote curves, refinement results, and replay ledgers
 
 ```bash
 uv run --locked pytest -q
-uv run --locked ruff check src tests
-uv run --locked ruff format --check src tests
+uv run --locked ruff check src tests app.py
+uv run --locked ruff format --check src tests app.py
 uv run --locked python -m mtp.cli.export_quotes
 ```
 
@@ -139,4 +154,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. A conditional BC2026 reconstruction agrees with 28 selected graphical observations under declared missing-input assumptions. A controlled heterogeneous-flow experiment separates policy cost information from actual accounting. Quality-adjusted numerical control and equally informed comparisons are available in a declared two-flow scenario. Matched attained-service comparisons and compact robustness experiments are complete with paired uncertainty, numerical checks and a reproducible result pack. The final application remains. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. A conditional BC2026 reconstruction agrees with 28 selected graphical observations under declared missing-input assumptions. A controlled heterogeneous-flow experiment separates policy cost information from actual accounting. Quality-adjusted numerical control and equally informed comparisons are available in a declared two-flow scenario. Matched attained-service comparisons and compact robustness experiments are complete with paired uncertainty, numerical checks and a reproducible result pack. The integrated demonstration, report draft, offline fallback and scoped MTP-2 proposal are available. Final slides and a timed spoken rehearsal remain. Empirical validation would require suitable data.
