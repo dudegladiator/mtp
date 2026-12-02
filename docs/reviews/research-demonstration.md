@@ -72,3 +72,17 @@ The browser checks covered quote controls and a curve CSV download; a full appli
 The automated technical route took approximately half a minute on this host. It is navigation verification, not a narrated presentation or a solver benchmark. The [guide](../demo-guide.md) gives the human speaking route. Captured views are available for [desktop overview](../images/research-demo-desktop.png), [replay](../images/research-demo-replay.png), [adverse evidence](../images/research-demo-evidence.png) and [mobile overview](../images/research-demo-mobile.png).
 
 A spoken rehearsal on the actual presentation laptop remains a human presentation step.
+
+## Follow-up interface fixes
+
+Final review found two small presentation issues. The quote-offset slider stopped at 3 even when valid inputs produced an optimum of 10. Its range now expands with the analytic optimum, and the plotted curve uses the same range. The default view keeps its original scale. A regression selects the optimum at alpha -2 and beta 0.2, checks its revenue, then narrows the range and verifies that the selected offset remains valid.
+
+The overview also linked the new report on `main` before that file was merged. The redundant link was removed; the existing Research report button serves the local report directly. Its regression checks that the local download remains available without the unmerged main-branch link.
+
+Both regressions failed before the fixes: two failed and 25 were deselected in 5.26 seconds. After the fixes, both passed in 5.43 seconds:
+
+```bash
+uv run --locked python -B -m pytest -q -p no:cacheprovider tests/test_app.py -k 'unmerged_main_branch_link or quote_offset_can_reach'
+```
+
+The final full suite passed all 348 tests, including 27 UI cases, in 505.37 seconds on Python 3.12.16 with the locked dependencies. Ruff lint passed and all 78 Python files passed formatting. The source distribution and wheel built successfully, and the 38 packaged Python modules matched their source bytes. Only the app, its regression tests and this verification record changed; the other 266 files, including the historical evidence, retained their bytes.

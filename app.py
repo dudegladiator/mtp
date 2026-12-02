@@ -112,10 +112,7 @@ def overview():
     ):
         with column:
             download(label, (ROOT / "docs" / filename).read_bytes(), filename, "text/markdown")
-    st.markdown(
-        f"[Versioned papers and checksums]({GITHUB}/tree/main/papers) · "
-        f"[Methods and reproduction commands]({GITHUB}/blob/main/docs/research-report.md)"
-    )
+    st.markdown(f"[Versioned papers and checksums]({GITHUB}/tree/main/papers)")
 
 
 def quote_lab():
@@ -129,16 +126,17 @@ def quote_lab():
     with controls:
         alpha = st.slider("Fill intercept α", -2.0, 4.0, 2.0, 0.1, key="quote_alpha")
         beta = st.slider("Fill sensitivity β", 0.2, 4.0, 2.0, 0.1, key="quote_beta")
-        offset = st.slider("Quote offset", 0.0, 3.0, 0.5, 0.05, key="quote_offset")
+        model = LogisticQuoteModel(alpha, beta)
+        optimum = model.optimal_offset()
+        maximum_offset = max(3.0, float(np.ceil(optimum * 1.2)))
+        offset = st.slider("Quote offset", 0.0, maximum_offset, 0.5, 0.05, key="quote_offset")
         st.caption("Offsets: currency per asset unit. Probability: per RFQ opportunity.")
-    model = LogisticQuoteModel(alpha, beta)
-    optimum = model.optimal_offset()
     with charts:
         columns = st.columns(3)
         columns[0].metric("Fill probability", f"{float(model.fill_probability(offset)):.2%}")
         columns[1].metric("Expected spread revenue", f"{float(model.expected_revenue(offset)):.5f}")
         columns[2].metric("Revenue-maximizing offset", f"{optimum:.4f}")
-        offsets = np.linspace(0, max(3, optimum * 1.2), 181)
+        offsets = np.linspace(0, maximum_offset, 181)
         frame = pd.DataFrame(
             {
                 "offset": offsets,

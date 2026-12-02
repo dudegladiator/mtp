@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from mtp.quotes import LogisticQuoteModel
 from mtp.research_results import STUDIES
 
 APP = Path(__file__).resolve().parents[1] / "app.py"
@@ -32,6 +33,16 @@ def test_overview_loads_without_running_a_simulation():
     assert any("same attained quality service" in block.value for block in app.markdown)
 
 
+def test_overview_serves_the_report_without_an_unmerged_main_branch_link():
+    app = page()
+    report = next(
+        item for item in app.get("download_button") if item.proto.label == "Research report"
+    )
+    assert report.proto.url
+    assert not report.proto.url.startswith("https://github.com/")
+    assert not any("blob/main/docs/research-report.md" in block.value for block in app.markdown)
+
+
 @pytest.mark.parametrize("name", ["Quote lab", "RFQ replay", "Research evidence"])
 def test_each_view_loads_with_real_models_and_saved_data(name):
     app = page(name)
@@ -48,6 +59,28 @@ def test_quote_controls_change_fill_probability_and_revenue():
     assert changed["Fill probability"] != original["Fill probability"]
     assert changed["Expected spread revenue"] != original["Expected spread revenue"]
     assert not app.exception
+
+
+def test_quote_offset_can_reach_the_optimum_and_remains_valid_when_the_range_shrinks():
+    app = page("Quote lab")
+    app.get_by_key("quote_alpha").set_value(-2.0)
+    app.get_by_key("quote_beta").set_value(0.2)
+    app.run()
+    model = LogisticQuoteModel(-2.0, 0.2)
+    optimum = model.optimal_offset()
+    assert app.get_by_key("quote_offset").proto.max >= optimum
+    app.get_by_key("quote_offset").set_value(optimum)
+    app.run()
+    assert not app.exception
+    revenue = next(
+        metric.value for metric in app.metric if metric.label == "Expected spread revenue"
+    )
+    assert revenue == f"{float(model.expected_revenue(optimum)):.5f}"
+    app.get_by_key("quote_beta").set_value(2.0)
+    app.run()
+    assert not app.exception
+    offset = app.get_by_key("quote_offset")
+    assert offset.proto.min <= offset.value <= offset.proto.max
 
 
 def test_replay_changes_only_on_run_and_steps_through_saved_prefixes():
