@@ -1,0 +1,744 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+
+\definecolor{iitblue}{HTML}{12355B}
+\definecolor{deepblue}{HTML}{0B1F33}
+\definecolor{teal}{HTML}{00A6A6}
+\definecolor{lightteal}{HTML}{DDF4F3}
+\definecolor{warmgold}{HTML}{E6A23C}
+\definecolor{softgray}{HTML}{F3F6F8}
+\definecolor{midgray}{HTML}{667785}
+\definecolor{darkgray}{HTML}{24323D}
+\definecolor{positive}{HTML}{16856B}
+\definecolor{negative}{HTML}{B84A4A}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{normal text}{fg=darkgray,bg=white}
+\setbeamercolor{structure}{fg=iitblue}
+\setbeamercolor{frametitle}{fg=deepblue,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{block title}{fg=white,bg=iitblue}
+\setbeamercolor{block body}{fg=darkgray,bg=softgray}
+\setbeamercolor{alerted text}{fg=teal}
+\setbeamercolor{bibliography entry author}{fg=darkgray}
+\setbeamercolor{bibliography entry title}{fg=darkgray}
+\setbeamercolor{bibliography entry location}{fg=midgray}
+\setbeamercolor{bibliography entry note}{fg=midgray}
+
+\setbeamertemplate{frametitle}{%
+    \vspace{0.18cm}
+    \insertframetitle\par
+    \vspace{-0.12cm}
+    {\color{teal}\rule{\textwidth}{1.2pt}}
+}
+
+\setbeamercolor{section in head/foot}{fg=white,bg=deepblue}
+\setbeamercolor{number in head/foot}{fg=white,bg=teal}
+\setbeamertemplate{footline}{%
+    \leavevmode
+    \hbox{%
+        \begin{beamercolorbox}[wd=.88\paperwidth,ht=2.7ex,dp=1.15ex,leftskip=1.2em]{section in head/foot}%
+            \usebeamerfont{author in head/foot}\insertsectionhead
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.7ex,dp=1.15ex,center]{number in head/foot}%
+            \insertframenumber
+        \end{beamercolorbox}%
+    }
+}
+
+\setlength{\leftmargini}{1.15em}
+\setlength{\leftmarginii}{1em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+
+\newcommand{\projecttitle}{Balancing Inventory Risk, Client Service, and Flow Quality in RFQ Market Making}
+\newcommand{\studentname}{Harsh Gupta}
+\newcommand{\rollnumber}{22IM3FP29}
+\newcommand{\supervisorname}{Prof. Dripto Bakshi}
+\newcommand{\evidencecommit}{\texttt{85ffe7b}}
+
+\newcommand{\sourcecredit}[1]{%
+    \vfill
+    {\tiny\color{midgray}#1}
+}
+
+\newcommand{\takeaway}[1]{%
+    \begin{beamercolorbox}[rounded=true,sep=0.7em,wd=\textwidth]{block body}
+        \color{deepblue}\textbf{Takeaway:} #1
+    \end{beamercolorbox}
+}
+
+\newcommand{\metric}[3]{%
+    \begin{beamercolorbox}[rounded=true,sep=0.5em,wd=\linewidth]{block body}
+        {\scriptsize\color{midgray}\MakeUppercase{#1}}\\[0.1em]
+        {\large\bfseries\color{#3}#2}
+    \end{beamercolorbox}
+}
+
+\title{\projecttitle}
+\subtitle{Master's Thesis Project}
+\author{\studentname\ (\rollnumber)}
+\institute{Department of Industrial and Systems Engineering\\Indian Institute of Technology Kharagpur}
+\date{Academic Year 2026--2027}
+
+\begin{document}
+
+% 1
+{%
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[deepblue] (current page.south west) rectangle (current page.north east);
+        \fill[teal] (current page.south west) rectangle ([xshift=0.18\paperwidth]current page.north west);
+        \fill[warmgold] ([yshift=-0.18cm]current page.north west) rectangle ([yshift=-0.25cm]current page.north east);
+    \end{tikzpicture}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.18\textwidth}
+            \vspace{0.55cm}
+            \centering
+            \includegraphics[width=0.72\linewidth]{IIT_Kharagpur_Logo.png}
+        \end{column}
+        \begin{column}{0.77\textwidth}
+            \vspace{0.18cm}
+            {\color{white}\scriptsize MASTER'S THESIS PROJECT}\par
+            \vspace{0.24cm}
+            {\color{white}\fontsize{21}{25}\selectfont\bfseries Balancing Inventory Risk,\\Client Service, and Flow Quality\\in RFQ Market Making}\par
+            \vspace{0.36cm}
+            {\color{lightteal}\large \studentname\quad\textbar\quad\rollnumber}\par
+            \vspace{0.12cm}
+            {\color{white}\normalsize B.Tech. Industrial Engineering\\M.Tech. Financial Engineering}\par
+            \vspace{0.28cm}
+            {\color{white}\small Under the guidance of \textbf{\supervisorname}}\par
+            \vspace{0.12cm}
+            {\color{lightteal}\small Department of Industrial and Systems Engineering\\Indian Institute of Technology Kharagpur\\Academic Year 2026--2027}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+\section{Problem and Research Question}
+
+% 2
+\begin{frame}{Why RFQ market making is a balancing problem}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Quote competitiveness}
+                Tighter quotes improve execution probability, but reduce margin per fill.
+            \end{block}
+            \vspace{0.2cm}
+            \begin{block}{Inventory risk}
+                Every accepted RFQ changes inventory and exposure to future price movement.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Client service}
+                Dealers may want to maintain a target level of completed client flow.
+            \end{block}
+            \vspace{0.2cm}
+            \begin{block}{Flow quality}
+                Equal quantities from different flow categories can have different residual costs.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.32cm}
+    \takeaway{The best policy must jointly manage margin, inventory, service, and heterogeneous flow costs.}
+\end{frame}
+
+% 3
+\begin{frame}{Research question and scope}
+    \begin{beamercolorbox}[rounded=true,sep=1em,wd=\textwidth]{block body}
+        {\Large\bfseries\color{deepblue}Can quality-adjusted targeting improve dealer economics when raw and quality policies are compared at matched attained service?}
+    \end{beamercolorbox}
+    \vspace{0.45cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \textbf{Primary comparison}
+            \begin{itemize}
+                \item Same synthetic market and cost information
+                \item Same attained reference-quality service
+                \item Net PnL and PnL minus inventory risk
+                \item Flow-level service allocation
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Additional question}
+            \begin{itemize}
+                \item Hold true flow cost fixed
+                \item Perturb the cost supplied to construction
+                \item Locate where the economic advantage disappears
+                \item Preserve neutral and adverse outcomes
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \sourcecredit{Scope: verified paper implementations and controlled synthetic experiments, not a claim of empirical dealer profitability.}
+\end{frame}
+
+% 4
+\begin{frame}{Research progression}
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.45cm,
+        stage/.style={draw=none,rounded corners=3pt,minimum width=2.65cm,minimum height=2.2cm,align=center,text width=2.42cm,font=\small},
+        arrow/.style={-latex,very thick,draw=teal}
+    ]
+        \node[stage,fill=softgray] (g) {\textbf{G2017}\\Inventory-aware\\market making\\[0.2cm]{\scriptsize numerical HJB}};
+        \node[stage,fill=lightteal,right=of g] (b) {\textbf{BEGV2021}\\Quadratic value\\approximation\\[0.2cm]{\scriptsize scalable control}};
+        \node[stage,fill=softgray,right=of b] (c) {\textbf{BC2026}\\Raw hit-ratio\\targeting\\[0.2cm]{\scriptsize service control}};
+        \node[stage,fill=lightteal,right=of c] (n) {\textbf{N2026}\\Quality-adjusted\\targeting\\[0.2cm]{\scriptsize flow allocation}};
+        \draw[arrow] (g) -- (b);
+        \draw[arrow] (b) -- (c);
+        \draw[arrow] (c) -- (n);
+    \end{tikzpicture}
+    \vspace{0.55cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.75em,wd=0.92\textwidth]{block body}
+        \centering
+        \textbf{This project adds:} one accounting contract, independent verification, matched-service comparisons, robustness cases, an estimation-sensitivity frontier, and a reproducible demonstration.
+    \end{beamercolorbox}
+    \sourcecredit{Sources: \citealp{gueant2017,bergault2021,barzykin2026,niang2026}.}
+\end{frame}
+
+\section{Model and Method}
+
+% 5
+\begin{frame}{Common model and accounting}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            \textbf{RFQ opportunity}
+            \[
+                \lambda_j(\delta)=\frac{A_j}{1+\exp\!\left(B_j(\delta-M_j)\right)}
+            \]
+            \vspace{-0.25cm}
+            \begin{itemize}
+                \item A quote offset $\delta$ controls fill probability.
+                \item A fill changes cash and signed inventory.
+                \item Inventory incurs terminal or running risk.
+                \item Flow category $j$ carries actual cost $c_j$.
+            \end{itemize}
+            \vspace{0.15cm}
+            \begin{beamercolorbox}[rounded=true,sep=0.55em]{block body}
+                \small The same sign, unit, and accounting conventions are used across every policy family.
+            \end{beamercolorbox}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{../results/static-quotes/pricing-curves.png}
+            {\scriptsize\color{midgray}Static logistic quote and fill curves}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 6
+\begin{frame}{Policies compared}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Inventory control}
+                \centering
+                \vspace{0.08cm}
+                \textbf{Risk and cost}\par
+                \vspace{0.18cm}
+                \small Quotes respond to inventory, fill economics, and capacity boundaries.
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Raw targeting}
+                \centering
+                \vspace{0.08cm}
+                \textbf{Count all fills equally}\par
+                \vspace{0.18cm}
+                \small A scalar dual term moves quotes toward a preferred raw service ratio.
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Quality targeting}
+                \centering
+                \vspace{0.08cm}
+                \textbf{Weight service by flow}\par
+                \vspace{0.18cm}
+                \small $w_j=\exp(-s\widehat c_j)$ shifts service toward lower-cost flow.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.42cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \textbf{Reduction identity}
+            \begin{itemize}
+                \item Unit weights recover raw targeting at the same strength.
+                \item Common weights $a>0$ imply effective raw strength $a\kappa$.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Important distinction}
+            \begin{itemize}
+                \item Quality weights alter the service criterion.
+                \item Actual fill costs remain in cash accounting.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 7
+\begin{frame}{Why matched service is necessary}
+    \begin{tikzpicture}[
+        flowstep/.style={rounded corners=3pt,fill=softgray,minimum height=1.05cm,text width=2.35cm,align=center,font=\small},
+        arrow/.style={-latex,thick,draw=teal}
+    ]
+        \node[flowstep] (one) {Fix market, costs, risk, and request process};
+        \node[flowstep,right=0.35cm of one] (two) {Build a common true-cost reference metric};
+        \node[flowstep,right=0.35cm of two] (three) {Calibrate each policy family separately};
+        \node[flowstep,right=0.35cm of three] (four) {Compare at equal attained reference service};
+        \draw[arrow] (one) -- (two);
+        \draw[arrow] (two) -- (three);
+        \draw[arrow] (three) -- (four);
+    \end{tikzpicture}
+    \vspace{0.55cm}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \textbf{What matching controls}
+            \begin{itemize}
+                \item Overall attained reference-quality service
+                \item Information and accounting within a pair
+                \item Evaluation penalty, set to zero
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{What matching does not control}
+            \begin{itemize}
+                \item Raw service or flow-specific service
+                \item Inventory exposure
+                \item Statewise service dispersion
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \begin{beamercolorbox}[rounded=true,sep=0.55em,wd=\textwidth]{block body}
+        \small\textbf{Oracle disclosure:} calibration and reference scoring use the actual synthetic market and true-cost weights. This is an offline benchmark, not dealer-facing calibration.
+    \end{beamercolorbox}
+\end{frame}
+
+% 8
+\begin{frame}{Independent verification strategy}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \small
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item \textbf{Forward law:} propagates the inventory distribution and expected rewards.
+                \item \textbf{Shared-tape replay:} every policy sees identical requests, innovations, and execution uniforms.
+                \item \textbf{Disjoint seeds:} pilot calibration and final validation use separate random streams.
+                \item \textbf{Numerical checks:} probability conservation, residuals, grid refinement, and saved-data reconciliation.
+            \end{itemize}
+            \vspace{0.08cm}
+            {\scriptsize\color{deepblue}\textbf{Takeaway:} Independent forward and replay calculations provide separate evidence.}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{../results/baseline-validation/validation.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 9
+\begin{frame}{Source reconstructions and benchmarks}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.38\textwidth}
+            \begin{itemize}
+                \item \textbf{G2017:} 16 selected markers
+                \item \textbf{BEGV2021:} 24 observations
+                \item \textbf{BC2026:} 28 observations
+                \item \textbf{N2026:} policy family implemented, but full 20-bond tables were not reconstructed because the complete generator and inputs were unavailable
+            \end{itemize}
+            \vspace{0.2cm}
+            {\small\color{midgray}Graphical reconstructions retain extraction uncertainty and unreported source choices.}
+        \end{column}
+        \begin{column}{0.60\textwidth}
+            \centering
+            \includegraphics[width=0.48\linewidth]{../results/begv-two-bond/comparison.png}\hfill
+            \includegraphics[width=0.48\linewidth]{../results/bc-reconstruction/reconstruction.png}
+            \\[0.15cm]
+            {\scriptsize\color{midgray}Selected BEGV2021 and BC2026 graphical reconstructions}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Matched-Service Evidence}
+
+% 10
+\begin{frame}{Main matched-service result}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.63\textwidth}
+            \centering
+            \includegraphics[height=0.55\textheight,keepaspectratio]{../results/service-frontiers/matched-outcomes.png}
+        \end{column}
+        \begin{column}{0.34\textwidth}
+            \metric{Economic objective}{+0.487}{positive}
+            \vspace{0.18cm}
+            \metric{Actual flow cost}{-0.825}{positive}
+            \vspace{0.18cm}
+            \metric{High-cost service}{6.87\% $\rightarrow$ 2.74\%}{teal}
+        \end{column}
+    \end{columns}
+    \vspace{0.08cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.45em,wd=\textwidth]{block body}
+        \small\textbf{Takeaway:} At approximately 15\% attained quality service, quality targeting reallocates fills away from expensive flow and improves forward risk-adjusted economics.
+    \end{beamercolorbox}
+\end{frame}
+
+% 11
+\begin{frame}{Robustness includes positive, neutral, and adverse cases}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.67\textwidth}
+            \centering
+            \includegraphics[width=0.96\linewidth,height=0.49\textheight,keepaspectratio]{../results/service-frontiers/robustness.png}
+        \end{column}
+        \begin{column}{0.30\textwidth}
+            \small
+            \begin{itemize}
+                \item Baseline paired economic mean: \textbf{0.491}
+                \item Higher volatility remains positive
+                \item Equal costs recover identical policies
+                \item Several intervals include zero
+                \item Cost overestimation largely removes the advantage
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.02cm}
+    {\scriptsize\color{deepblue}\textbf{Qualification:} The paired net-PnL interval $[-0.017,0.830]$ includes zero. The strongest conclusion concerns PnL minus inventory risk, not cash PnL alone.}
+\end{frame}
+
+\section{Estimation Robustness}
+
+% 12
+\begin{frame}{Additional contribution: estimation-robustness frontier}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \textbf{Controlled perturbation}
+            \[
+                \begin{gathered}
+                    c_H^{\mathrm{true}}=0.8,\\[-0.1cm]
+                    \widehat c_H\in\{0,0.4,0.8,1.2,1.6,2.0\}
+                \end{gathered}
+            \]
+            \begin{itemize}
+                \item Keep the actual market and true costs fixed.
+                \item Supply the same estimated-cost market to both policy families.
+                \item Match at 15\% reference-quality service.
+                \item Compare PnL, economic objective, flow costs, inventory, and high-cost service.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{block}{Question}
+                How much estimation error can quality targeting tolerate before the advantage disappears?
+            \end{block}
+            \vspace{0.22cm}
+            \begin{block}{Interpretation boundary}
+                This is a deterministic sensitivity experiment. It does not model how dealers learn costs, and its matching remains an offline oracle operation.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 13
+\begin{frame}{Estimation frontier and descriptive crossing}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.67\textwidth}
+            \centering
+            \includegraphics[height=0.54\textheight,keepaspectratio]{../results/estimation-robustness/estimation-robustness.png}
+        \end{column}
+        \begin{column}{0.30\textwidth}
+            \metric{Correct estimate}{+0.487}{positive}
+            \vspace{0.18cm}
+            \metric{Sign-change bracket}{[1.2, 1.6]}{iitblue}
+            \vspace{0.18cm}
+            \metric{Interpolated crossing}{1.2868}{warmgold}
+        \end{column}
+    \end{columns}
+    \vspace{0.06cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.42em,wd=\textwidth]{block body}
+        \small\textbf{Takeaway:} The advantage survives moderate error, but severe overestimation suppresses useful flow and reverses the result. The crossing is interpolation, not an exact threshold or confidence interval.
+    \end{beamercolorbox}
+\end{frame}
+
+% 14
+\begin{frame}{How estimation error changes the policy comparison}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Underestimate}
+                \centering
+                $\widehat c_H < c_H$
+                \vspace{0.12cm}
+
+                \small Quality targeting still redirects some service and can retain a large measured advantage.
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Correct estimate}
+                \centering
+                $\widehat c_H = c_H$
+                \vspace{0.12cm}
+
+                \small Forward economic improvement is 0.487 with lower high-cost-flow service.
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Severe overestimate}
+                \centering
+                $\widehat c_H \gg c_H$
+                \vspace{0.12cm}
+
+                \small The policy suppresses economically useful flow and the advantage becomes negative.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.45cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.8em,wd=\textwidth]{block body}
+        \centering
+        \textbf{Structural zero at $\widehat c_H=0$:} both supplied costs are zero, all quality weights equal one, and the policy families coincide. This is not the practical break-even point.
+    \end{beamercolorbox}
+\end{frame}
+
+\section{Research Artifact and Conclusions}
+
+% 15
+\begin{frame}{Reproducible research artifact and demonstration}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.62\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{../docs/images/research-demo-evidence.png}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+            \begin{itemize}
+                \item Locked Python environment with \texttt{uv}
+                \item Deterministic configurations and result packs
+                \item CLI entry points for every major study
+                \item Streamlit views for quoting, replay, and saved evidence
+                \item \textbf{362 tests passed} in the recorded verification environment
+            \end{itemize}
+            \vspace{0.15cm}
+            {\scriptsize\color{midgray}Python 3.13.13, macOS arm64\\Evidence baseline: \evidencecommit}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 16
+\begin{frame}{Limitations and next research step}
+    \begin{columns}[T,onlytextwidth]
+        \small
+        \begin{column}{0.48\textwidth}
+            \textbf{Current limitations}
+            \begin{itemize}
+                \item Synthetic fill curves and flow costs
+                \item One-bond, two-flow main experiment
+                \item No market impact, partial fills, or live execution
+                \item Some source-paper inputs remain unrecovered
+                \item Offline oracle service calibration
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Proposed MTP-2 direction}
+            \begin{itemize}
+                \item Estimate flow costs from independent pre-period data
+                \item Separate construction and evaluation datasets
+                \item Compare plug-in and upper-confidence-cost baselines
+                \item Develop non-oracle service calibration
+                \item Extend to larger bond universes and empirical RFQ data
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.08cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.45em,wd=\textwidth]{block body}
+        \small\textbf{Takeaway:} The results establish a controlled benchmark and testable empirical direction, not a universal trading claim.
+    \end{beamercolorbox}
+\end{frame}
+
+% 17
+\begin{frame}{Contributions and conclusion}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.50\textwidth}
+            \textbf{What was completed}
+            \begin{enumerate}
+                \item Verified implementation chain across four policy families
+                \item Common accounting and independent evaluation framework
+                \item Matched-service comparison with uncertainty
+                \item Robustness matrix with neutral and adverse cases
+                \item New estimation-sensitivity frontier and reproducible demonstration
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \begin{beamercolorbox}[rounded=true,sep=1em,wd=\linewidth]{block body}
+                {\large\bfseries\color{deepblue}Conditional conclusion}
+
+                \vspace{0.4cm}
+                Quality-aware service allocation can improve risk-adjusted economics at matched service by reducing costly-flow fills.
+
+                \vspace{0.35cm}
+                The advantage is conditional on cost heterogeneity and sufficiently accurate cost information. Net-PnL improvement is less certain.
+            \end{beamercolorbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 18
+{%
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[deepblue] (current page.south west) rectangle (current page.north east);
+        \fill[teal] (current page.south west) rectangle ([xshift=0.11\paperwidth]current page.north west);
+    \end{tikzpicture}
+    \begin{columns}[onlytextwidth]
+        \begin{column}{0.14\textwidth}
+            \centering
+            \includegraphics[width=0.68\linewidth]{IIT_Kharagpur_Logo.png}
+        \end{column}
+        \begin{column}{0.80\textwidth}
+            {\color{white}\fontsize{30}{36}\selectfont\bfseries Thank you}\par
+            \vspace{0.35cm}
+            {\color{lightteal}\Large Questions and discussion}\par
+            \vspace{0.75cm}
+            {\color{white}\normalsize\studentname\quad\textbar\quad\rollnumber}\par
+            \vspace{0.12cm}
+            {\color{lightteal}\small \projecttitle}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+\appendix
+\section{Backup}
+
+\begin{frame}{Backup: control equations}
+    \small
+    \textbf{Inventory-aware value equation}
+    \[
+        0=\partial_t\theta(t,q)-\frac{\gamma\sigma^2q^2}{2}
+        +\sum_j a_j H_j\!\left(\frac{\theta(t,q)-\theta(t,q+\Delta_j)}{\Delta_j}\right).
+    \]
+    \textbf{Raw target dual}
+    \[
+        \frac{\xi}{\kappa}+h_R(\xi)-h_*=0,
+        \qquad
+        \delta_j^*=\widetilde\delta_j(p_j-\xi).
+    \]
+    \textbf{Quality target dual}
+    \[
+        \frac{\xi}{\kappa}+h_Q(\xi)-h_*=0,
+        \qquad
+        \delta_j^*=\widetilde\delta_j(p_j-w_j\xi),
+        \qquad w_j=e^{-s\widehat c_j}.
+    \]
+    \sourcecredit{Hard inventory limits remove infeasible transitions. The scalar dual is solved by a bracketed safeguarded Newton method.}
+\end{frame}
+
+\begin{frame}{Backup: main matched point}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Quantity} & \textbf{Raw target} & \textbf{Quality target}\\
+        \midrule
+        Preferred construction target & 0.158516 & 0.196133\\
+        Attained quality service & 14.997937\% & 15.000087\%\\
+        Net PnL & 0.829350 & 1.262481\\
+        PnL minus inventory risk & 0.447051 & 0.934427\\
+        Actual flow costs & 1.373881 & 0.548723\\
+        Integrated squared inventory & 25.486581 & 21.870242\\
+        Raw expected service & 11.302373\% & 9.427792\%\\
+        Low-cost flow service & 15.735341\% & 16.111969\%\\
+        High-cost flow service & 6.869405\% & 2.743614\%\\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.35cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.55em,wd=0.88\textwidth]{block body}
+        \small Paired economic mean: 0.491079, marginal 95\% interval $[0.056637,0.925521]$. Paired net-PnL interval: $[-0.017121,0.830179]$.
+    \end{beamercolorbox}
+\end{frame}
+
+\begin{frame}{Backup: robustness matrix}
+    \centering
+    \scriptsize
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Case} & \textbf{Forward} & \textbf{Paired mean} & \textbf{Marginal 95\% interval}\\
+        \midrule
+        Baseline & 0.487376 & 0.491079 & $[0.056637,0.925521]$\\
+        Equal costs & 0.000000 & 0.000000 & $[0.000000,0.000000]$\\
+        Smaller cost gap & 0.213973 & 0.010287 & $[-0.540440,0.561015]$\\
+        Higher volatility & 0.532122 & 0.608686 & $[0.074539,1.142833]$\\
+        Smaller requests & 0.372069 & 0.162583 & $[-0.047465,0.372632]$\\
+        Underestimated cost & 1.175621 & 0.750268 & $[0.376042,1.124494]$\\
+        Overestimated cost & 0.043487 & -0.023589 & $[-0.355283,0.308105]$\\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.35cm}
+    \sourcecredit{Quantity shown: quality minus raw PnL minus inventory risk at strength 20 and approximately 15\% attained reference service.}
+\end{frame}
+
+\begin{frame}{Backup: estimation sweep values}
+    \centering
+    \small
+    \begin{tabular}{@{}rrrrr@{}}
+        \toprule
+        \textbf{Supplied cost} & \textbf{Error} & $\boldsymbol{\Delta}$ \textbf{PnL} & $\boldsymbol{\Delta}$ \textbf{economic} & \textbf{Pair mismatch}\\
+        \midrule
+        0.0 & -0.8 & 0.000000 & 0.000000 & 0.000000\\
+        0.4 & -0.4 & 1.123488 & 1.175621 & 0.000094\\
+        0.8 & 0.0 & 0.433131 & 0.487376 & 0.000021\\
+        1.2 & 0.4 & -0.000691 & 0.043487 & 0.000084\\
+        1.6 & 0.8 & -0.189812 & -0.156910 & 0.000059\\
+        2.0 & 1.2 & -0.243457 & -0.220095 & 0.000042\\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.4cm}
+    \takeaway{The descriptive sign change lies between supplied costs 1.2 and 1.6, with linear interpolation at 1.286801.}
+\end{frame}
+
+\begin{frame}{Backup: verification and reproduction}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \textbf{Recorded checks}
+            \begin{itemize}
+                \item Matching tolerance: $10^{-4}$ service fraction
+                \item Maximum pair mismatch: 0.000157191
+                \item Fine dual residual: about $10^{-11}$
+                \item Probability-mass error: about $8.89\times10^{-16}$
+                \item Saved-data reconciliation: $4.44\times10^{-12}$ maximum difference
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Core commands}
+            \begin{beamercolorbox}[rounded=true,sep=0.6em]{block body}
+                \ttfamily\scriptsize
+                uv sync --locked\\
+                uv run --locked pytest -q\\
+                uv run --locked python -m mtp.cli.compare\_frontiers\\
+                uv run --locked python -m mtp.cli.compare\_estimation\_robustness\\
+                uv run --locked streamlit run app.py
+            \end{beamercolorbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: references}
+    \bibliographystyle{apalike}
+    \bibliography{../papers/references}
+\end{frame}
+
+\end{document}

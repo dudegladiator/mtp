@@ -6,6 +6,9 @@
 *.lof
 *.log
 *.lot
+*.nav
 *.out
+*.snm
 *.toc
+*.vrb
 *.synctex.gz

@@ -6,15 +6,27 @@ The title page identifies the author as a Dual Degree student pursuing a B.Tech.
 
 ## Build
 
-From this directory:
+From this directory, build the report with:
 
 ```bash
 make pdf
 ```
 
-The generated file is `report.pdf`.
+Build the Beamer presentation with:
 
-Clean auxiliary files with:
+```bash
+make slides
+```
+
+Build both documents with:
+
+```bash
+make all
+```
+
+The generated files are `report.pdf` and `slides.pdf`.
+
+Clean auxiliary files while preserving the PDFs with:
 
 ```bash
 make clean
