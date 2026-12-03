@@ -21,7 +21,6 @@
 \usepackage{subcaption}
 \usepackage{xcolor}
 \usepackage{microtype}
-\usepackage{longtable}
 
 \onehalfspacing
 \hypersetup{
@@ -137,7 +136,11 @@ An additional estimation-robustness frontier fixes the true high-flow cost at 0.
 \end{abstract}
 
 \newpage
+\begingroup
+\singlespacing
+\small
 \tableofcontents
+\endgroup
 \clearpage
 \pagenumbering{arabic}
 
@@ -333,7 +336,7 @@ The compatible approximation writes
     \theta(t,q)\approx -A(t)q^2-B(t)q-C(t).
     \label{eq:quadratic-value}
 \end{equation}
-Hamiltonians are expanded to second order, producing coefficient equations rather than a value table over every inventory state. The exact quote map is then applied to approximate continuation slopes. The approximation is fastest and most accurate away from hard-cap transitions; its proxy value must be distinguished from achieved forward or replay performance.
+Hamiltonians are expanded to second order, producing coefficient equations rather than a value table over every inventory state. The exact quote map is then applied to approximate continuation slopes. The saved diagnostics show that approximation error worsens under tight capacity and near hard-cap transitions; the proxy value must be distinguished from achieved forward or replay performance.
 
 \subsection{Raw service target}
 
@@ -372,7 +375,7 @@ The weights change the service criterion but do not discount the actual cash cos
     \delta_j^*=\widetilde\delta_j(p_j-w_j\xi).
     \label{eq:quality-dual}
 \end{equation}
-The derivative of the dual equation is positive in the implemented regime, so a bracketed safeguarded Newton method can be used. Equal weights recover raw targeting, and zero target strength recovers the corresponding risk-and-cost control.
+The derivative of the dual equation is positive in the implemented regime, so a bracketed safeguarded Newton method can be used. Unit weights recover raw targeting at the same strength. More generally, if every weight equals a common constant $a>0$, the service ratio equals raw service but the effective raw penalty strength is $a\kappa$. Zero target strength recovers the corresponding risk-and-cost control.
 
 \subsection{Distinct service quantities}
 
@@ -588,7 +591,7 @@ The compact matrix contains only one underestimation and one overestimation case
 \begin{equation}
     \widehat c_H \in \{0,0.4,0.8,1.2,1.6,2.0\}.
 \end{equation}
-Both policy families receive the same supplied-cost market and are matched at 15\% attained reference-quality service with strength 20.
+Both policy families receive the same supplied-cost market and are matched at 15\% attained reference-quality service with strength 20. This matching is an offline oracle benchmark: target calibration and evaluation use the actual synthetic market and reference-quality weights formed from the true costs, while only the costs supplied to policy construction are varied. It therefore does not provide a deployable calibration method for a dealer who does not know the true costs.
 
 \begin{table}[H]
     \centering
@@ -611,7 +614,7 @@ Both policy families receive the same supplied-cost market and are matched at 15
 
 The quality-minus-raw economic difference is positive at supplied cost 1.2 and negative at 1.6, giving the sampled benefit-loss bracket $[1.2,1.6]$. Linear interpolation gives a descriptive crossing at 1.286801, equivalent to overestimating the true high-flow cost by 0.486801. This marker is not an exact solved threshold and has no attached confidence interval.
 
-The exact zero at supplied cost 0 has a different interpretation. With equal supplied costs, the quality weights are equal and the raw and quality policy families coincide. It is a structural unit-weight reduction rather than the practical overestimation threshold. Across the sweep, quality targeting continues to reduce high-cost-flow service, but sufficiently severe overestimation suppresses economically useful flow and reverses the advantage.
+The exact zero at supplied cost 0 has a different interpretation. With both supplied costs equal to zero, every quality weight is one and the raw and quality policy families coincide. It is a structural unit-weight reduction rather than the practical overestimation threshold. Across the sweep, quality targeting continues to reduce high-cost-flow service, but sufficiently severe overestimation suppresses economically useful flow and reverses the advantage.
 
 \begin{figure}[H]
     \centering
@@ -650,7 +653,7 @@ The matched-service experiment completed eight case-strength combinations, twelv
 
 Observed interval half-widths can exceed the pilot projection target because the final budgets are not increased after outcomes are seen. The intervals are marginal rather than simultaneous because cases and metrics reuse seed streams.
 
-The repository contains locked dependencies, source-pinned papers, configurations, deterministic result packs, tests, and command-line entry points. The evidence baseline for this report is commit \codecommit. The complete test suite contained 362 passing tests at the time of the final estimation-frontier integration.
+The repository contains locked dependencies, source-pinned papers, configurations, deterministic result packs, tests, and command-line entry points. The evidence baseline for this report is commit \codecommit. During report verification on 3 December 2026, \texttt{uv run --locked pytest -q} completed with 362 passing tests in 178.72 seconds under Python 3.13.13 on macOS arm64.
 
 The Streamlit application has four views: an overview, static quote laboratory, deterministic RFQ replay, and a catalogue of thirteen saved studies. Batch experiments remain outside the app. The application uses shared model code for small calculations and preserved result packs for full research evidence.
 
@@ -676,7 +679,7 @@ The Streamlit application has four views: an overview, static quote laboratory, 
     \item The complete N2026 20-bond generator, covariance record, and source-table reproduction were not recovered.
     \item Matching expected service does not match inventory exposure, statewise service dispersion, or raw service.
     \item PnL minus inventory risk is a model objective, not a Sharpe ratio or an empirical profitability measure.
-    \item The estimation frontier treats supplied costs as fixed and known during construction. It does not model how estimates are learned or how uncertainty evolves.
+    \item The estimation frontier varies costs supplied to policy construction, but target matching and reference scoring still use the actual synthetic market and true-cost quality weights. It is an offline oracle benchmark, not a dealer-facing calibration method, and it does not model how estimates are learned or how uncertainty evolves.
     \item Graphical reconstruction carries extraction uncertainty and cannot recover unreported source choices uniquely.
 \end{itemize}
 
@@ -724,29 +727,30 @@ uv run --locked streamlit run app.py --server.address 127.0.0.1 \
 
 Research timings are stored separately from deterministic outputs. Historical result packs retain the source fingerprint recorded when they were generated.
 
+\clearpage
 \section{Research Artifact Map}
 
-\begin{longtable}{@{}p{4.5cm}p{10cm}@{}}
-    \caption{Principal repository artifacts used in this report.}\label{tab:artifact-map}\\
-    \toprule
-    \textbf{Artifact} & \textbf{Purpose}\\
-    \midrule
-    \endfirsthead
-    \toprule
-    \textbf{Artifact} & \textbf{Purpose}\\
-    \midrule
-    \endhead
-    \path{docs/model-contract.md} & Signs, units, accounting, and notation\\
-    \path{docs/inventory-control.md} & Numerical HJB derivation and boundary rule\\
-    \path{docs/hit-ratio-targeting.md} & Raw target and scalar dual derivation\\
-    \path{docs/quality-targeting.md} & Quality weights and reduction identities\\
-    \path{docs/service-frontiers.md} & Matched-service comparison contract\\
-    \path{docs/estimation-robustness.md} & Additional estimation-sensitivity experiment\\
-    \path{results/service-frontiers/} & Main matched-service evidence and replay intervals\\
-    \path{results/estimation-robustness/} & Break-even sweep and flow-allocation figure\\
-    \path{app.py} & Professor-facing Streamlit demonstration\\
-    \bottomrule
-\end{longtable}
+\begin{table}[H]
+    \centering
+    \caption{Principal repository artifacts used in this report.}
+    \label{tab:artifact-map}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}p{6.2cm}X@{}}
+        \toprule
+        \textbf{Artifact} & \textbf{Purpose}\\
+        \midrule
+        \path{docs/model-contract.md} & Signs, units, accounting, and notation\\
+        \path{docs/inventory-control.md} & Numerical HJB derivation and boundary rule\\
+        \path{docs/hit-ratio-targeting.md} & Raw target and scalar dual derivation\\
+        \path{docs/quality-targeting.md} & Quality weights and reduction identities\\
+        \path{docs/service-frontiers.md} & Matched-service comparison contract\\
+        \path{docs/estimation-robustness.md} & Additional estimation-sensitivity experiment\\
+        \path{results/service-frontiers/} & Main matched-service evidence and replay intervals\\
+        \path{results/estimation-robustness/} & Break-even sweep and flow-allocation figure\\
+        \path{app.py} & Professor-facing Streamlit demonstration\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 % -----------------------------------------------------------------------------
 % References
