@@ -215,88 +215,102 @@
 \section{Model and Method}
 
 % 5
-\begin{frame}{Common model and accounting}
+\begin{frame}{Mathematical objective: raw service targeting}
+    \small
+    \[
+        \boxed{
+        \begin{aligned}
+            \max_{\delta}\;\mathbb E\Bigg[
+            &\underbrace{\mathrm{PnL}_T}_{\text{trading outcome}}
+            -\underbrace{\frac{\gamma\sigma^2}{2}
+                \int_0^T q_t^2\,dt}_{\text{inventory-risk penalty}}\\[-0.1em]
+            &-\underbrace{\frac{\kappa W_R}{2}
+                \int_0^T\!\bigl(h_R(t,q_t)-h_*\bigr)^2\,dt}_{\text{service-target penalty}}
+            \Bigg]
+        \end{aligned}}
+    \]
+    \vspace{-0.12cm}
+    \[
+        \mathrm{PnL}_T=X_T+q_TS_T-\nu|q_T|,
+        \qquad
+        W_R=\sum_j a_j.
+    \]
+    \vspace{0.02cm}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.51\textwidth}
-            \textbf{RFQ opportunities and executions}
-            \[
-                \begin{aligned}
-                    f_j(\delta)&=\frac{1}{1+\exp(\alpha_j+\beta_j\delta)},\\
-                    \lambda_j f_j(\delta)&=\text{executed-request intensity}.
-                \end{aligned}
-            \]
-            \vspace{-0.25cm}
-            \begin{itemize}
-                \item Requests arrive at quote-independent intensity $\lambda_j$.
-                \item The quote offset $\delta$ controls conditional fill probability $f_j$.
-                \item A fill changes cash and signed inventory.
-                \item Flow category $j$ carries actual cost $c_j$.
-            \end{itemize}
-            \vspace{0.02cm}
-            {\scriptsize\color{midgray}Common signs, units, and accounting are used across all policy families.}
+        \begin{column}{0.31\textwidth}
+            \textbf{Trading outcome}\par
+            {\scriptsize Execution revenue after actual flow costs and terminal liquidation cost.}
         \end{column}
-        \begin{column}{0.45\textwidth}
-            \centering
-            \includegraphics[width=\linewidth]{../results/static-quotes/pricing-curves.png}
-            {\scriptsize\color{midgray}Static logistic quote and conditional fill curves}
+        \begin{column}{0.31\textwidth}
+            \textbf{Inventory risk}\par
+            {\scriptsize Penalizes large inventory exposure throughout the trading horizon.}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \textbf{Client service}\par
+            {\scriptsize Softly penalizes deviations from the preferred instantaneous service $h_*$.}
         \end{column}
     \end{columns}
 \end{frame}
 
 % 6
-\begin{frame}{Policies compared}
+\begin{frame}{Raw versus quality-adjusted targeting}
+    \small
+    \vspace{-0.08cm}
+    \[
+        a_j=z_j\lambda_j,
+        \qquad
+        f_j(\delta)=\frac{1}{1+\exp(\alpha_j+\beta_j\delta)},
+        \qquad
+        I_j(q)\in\{0,1\}.
+    \]
+    \vspace{-0.14cm}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Inventory control}
-                \centering
-                \vspace{0.08cm}
-                \textbf{Risk and cost}\par
-                \vspace{0.18cm}
-                \small Quotes respond to inventory, fill economics, and capacity boundaries.
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Raw service}
+                \[
+                    W_R=\sum_j a_j.
+                \]
+                \vspace{-0.2cm}
+                \[
+                    h_R(t,q)=
+                    \frac{\sum_j a_j I_j(q)f_j(\delta_j)}{W_R}.
+                \]
+                \vspace{-0.2cm}
+                \[
+                    \mathcal P_R=
+                    \frac{\kappa W_R}{2}(h_R-h_*)^2.
+                \]
             \end{block}
         \end{column}
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Raw targeting}
-                \centering
-                \vspace{0.08cm}
-                {\small\textbf{Weight executed volume equally across flows}}\par
-                \vspace{0.18cm}
-                \small Service is filled volume divided by requested volume, without flow-quality weights.
-            \end{block}
-        \end{column}
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Quality targeting}
-                \centering
-                \vspace{0.08cm}
-                \textbf{Weight service by flow}\par
-                \vspace{0.18cm}
-                \small $w_j=\exp(-s\widehat c_j)$ shifts service toward lower-cost flow.
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Quality-adjusted service}
+                \[
+                    w_j=e^{-s\widehat c_j},
+                    \qquad
+                    W_Q=\sum_j a_jw_j,
+                \]
+                \vspace{-0.2cm}
+                \[
+                    h_Q(t,q)=
+                    \frac{\sum_j a_jw_j I_j(q)f_j(\delta_j)}{W_Q}.
+                \]
+                \vspace{-0.2cm}
+                \[
+                    \mathcal P_Q=\frac{\kappa W_Q}{2}(h_Q-h_*)^2.
+                \]
             \end{block}
         \end{column}
     \end{columns}
-    \vspace{0.42cm}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \textbf{Reduction identity}
-            \begin{itemize}
-                \item Unit weights recover raw targeting at the same strength.
-                \item Common weights $a>0$ imply effective raw strength $a\kappa$.
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \textbf{Important distinction}
-            \begin{itemize}
-                \item Quality weights alter the service criterion.
-                \item Actual fill costs remain in cash accounting.
-            \end{itemize}
-        \end{column}
-    \end{columns}
+    \vspace{0.12cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.55em,wd=\textwidth]{block body}
+        \small $w_j=1$ recovers raw targeting at the same strength. Quality weights change the service criterion; the actual fill cost $z_jc_j$ remains fully charged in PnL.
+    \end{beamercolorbox}
 \end{frame}
 
 % 7
 \begin{frame}{Why matched service is necessary}
     \begin{tikzpicture}[
-        flowstep/.style={rounded corners=3pt,fill=softgray,minimum height=1.05cm,text width=2.35cm,align=center,font=\small},
+        flowstep/.style={rounded corners=3pt,fill=softgray,minimum height=0.9cm,text width=2.35cm,align=center,font=\small},
         arrow/.style={-latex,thick,draw=teal}
     ]
         \node[flowstep] (one) {Fix market, costs, risk, and request process};
@@ -307,27 +321,35 @@
         \draw[arrow] (two) -- (three);
         \draw[arrow] (three) -- (four);
     \end{tikzpicture}
-    \vspace{0.55cm}
+    \vspace{0.18cm}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.48\textwidth}
-            \textbf{What matching controls}
-            \begin{itemize}
-                \item Overall attained reference-quality service
-                \item Information and accounting within a pair
-                \item Evaluation penalty, set to zero
-            \end{itemize}
+            \textbf{Matched reference service}
+            \[
+                \overline h_{\mathrm{ref}}^{\,R}(\eta_R)
+                \approx
+                \overline h_{\mathrm{ref}}^{\,Q}(\eta_Q)
+                =h_{\mathrm{match}}.
+            \]
+            \vspace{-0.2cm}
+            {\scriptsize\color{midgray}$\eta_R$ and $\eta_Q$ are calibrated separately for the two policy families.}
         \end{column}
         \begin{column}{0.48\textwidth}
-            \textbf{What matching does not control}
-            \begin{itemize}
-                \item Raw service or flow-specific service
-                \item Inventory exposure
-                \item Statewise service dispersion
-            \end{itemize}
+            \textbf{Economic evaluation}
+            \[
+                \begin{aligned}
+                    \mathcal E&=\mathrm{PnL}-
+                    \frac{\gamma\sigma^2}{2}\int_0^T q_t^2\,dt,\\
+                    \Delta_{\mathrm{econ}}&=\mathcal E_Q-\mathcal E_R.
+                \end{aligned}
+            \]
+            \vspace{-0.2cm}
+            {\scriptsize The service penalty is set to zero when policies are scored.}
         \end{column}
     \end{columns}
-    \begin{beamercolorbox}[rounded=true,sep=0.55em,wd=\textwidth]{block body}
-        \small\textbf{Oracle disclosure:} calibration and reference scoring use the actual synthetic market and true-cost weights. This is an offline benchmark, not dealer-facing calibration.
+    \vspace{0.12cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.42em,wd=\textwidth]{block body}
+        \scriptsize\textbf{Oracle disclosure:} calibration and reference scoring use the actual synthetic market and true-cost weights. This is an offline benchmark, not dealer-facing calibration.
     \end{beamercolorbox}
 \end{frame}
 
