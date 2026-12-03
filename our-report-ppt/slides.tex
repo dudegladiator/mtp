@@ -221,26 +221,27 @@
 \begin{frame}{Common model and accounting}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.51\textwidth}
-            \textbf{RFQ opportunity}
+            \textbf{RFQ opportunities and executions}
             \[
-                \lambda_j(\delta)=\frac{A_j}{1+\exp\!\left(B_j(\delta-M_j)\right)}
+                \begin{aligned}
+                    f_j(\delta)&=\frac{1}{1+\exp(\alpha_j+\beta_j\delta)},\\
+                    \lambda_j f_j(\delta)&=\text{executed-request intensity}.
+                \end{aligned}
             \]
             \vspace{-0.25cm}
             \begin{itemize}
-                \item A quote offset $\delta$ controls fill probability.
+                \item Requests arrive at quote-independent intensity $\lambda_j$.
+                \item The quote offset $\delta$ controls conditional fill probability $f_j$.
                 \item A fill changes cash and signed inventory.
-                \item Inventory incurs terminal or running risk.
                 \item Flow category $j$ carries actual cost $c_j$.
             \end{itemize}
-            \vspace{0.15cm}
-            \begin{beamercolorbox}[rounded=true,sep=0.55em]{block body}
-                \small The same sign, unit, and accounting conventions are used across every policy family.
-            \end{beamercolorbox}
+            \vspace{0.02cm}
+            {\scriptsize\color{midgray}Common signs, units, and accounting are used across all policy families.}
         \end{column}
         \begin{column}{0.45\textwidth}
             \centering
             \includegraphics[width=\linewidth]{../results/static-quotes/pricing-curves.png}
-            {\scriptsize\color{midgray}Static logistic quote and fill curves}
+            {\scriptsize\color{midgray}Static logistic quote and conditional fill curves}
         \end{column}
     \end{columns}
 \end{frame}
@@ -261,9 +262,9 @@
             \begin{block}{Raw targeting}
                 \centering
                 \vspace{0.08cm}
-                \textbf{Count all fills equally}\par
+                {\small\textbf{Weight executed volume equally across flows}}\par
                 \vspace{0.18cm}
-                \small A scalar dual term moves quotes toward a preferred raw service ratio.
+                \small Service is filled volume divided by requested volume, without flow-quality weights.
             \end{block}
         \end{column}
         \begin{column}{0.31\textwidth}
@@ -336,7 +337,7 @@
 % 8
 \begin{frame}{Independent verification strategy}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.48\textwidth}
+        \begin{column}{0.41\textwidth}
             \small
             \begin{itemize}
                 \setlength{\itemsep}{2pt}
@@ -345,12 +346,12 @@
                 \item \textbf{Disjoint seeds:} pilot calibration and final validation use separate random streams.
                 \item \textbf{Numerical checks:} probability conservation, residuals, grid refinement, and saved-data reconciliation.
             \end{itemize}
-            \vspace{0.08cm}
-            {\scriptsize\color{deepblue}\textbf{Takeaway:} Independent forward and replay calculations provide separate evidence.}
         \end{column}
-        \begin{column}{0.48\textwidth}
+        \begin{column}{0.56\textwidth}
             \centering
-            \includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{../results/baseline-validation/validation.png}
+            \includegraphics[width=\linewidth,trim=0 0 410bp 20bp,clip]{../results/baseline-validation/validation.png}
+            \\[0.04cm]
+            {\scriptsize\color{midgray}Net-PnL forward expectation and Monte Carlo interval}
         \end{column}
     \end{columns}
 \end{frame}
@@ -365,15 +366,14 @@
                 \item \textbf{BC2026:} 28 observations
                 \item \textbf{N2026:} policy family implemented, but full 20-bond tables were not reconstructed because the complete generator and inputs were unavailable
             \end{itemize}
-            \vspace{0.2cm}
+            \vspace{0.12cm}
             {\small\color{midgray}Graphical reconstructions retain extraction uncertainty and unreported source choices.}
         \end{column}
         \begin{column}{0.60\textwidth}
             \centering
-            \includegraphics[width=0.48\linewidth]{../results/begv-two-bond/comparison.png}\hfill
-            \includegraphics[width=0.48\linewidth]{../results/bc-reconstruction/reconstruction.png}
-            \\[0.15cm]
-            {\scriptsize\color{midgray}Selected BEGV2021 and BC2026 graphical reconstructions}
+            \includegraphics[height=0.61\textheight,trim=325bp 0 305bp 20bp,clip]{../results/bc-reconstruction/reconstruction.png}
+            \\[0.08cm]
+            {\scriptsize\color{midgray}BC2026 instantaneous expected-service reconstruction}
         \end{column}
     \end{columns}
 \end{frame}
@@ -382,23 +382,20 @@
 
 % 10
 \begin{frame}{Main matched-service result}
+    \centering
+    \includegraphics[width=0.92\textwidth,trim=0 280bp 0 5bp,clip]{../results/service-frontiers/matched-outcomes.png}
+    \vspace{0.08cm}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.63\textwidth}
-            \centering
-            \includegraphics[height=0.55\textheight,keepaspectratio]{../results/service-frontiers/matched-outcomes.png}
-        \end{column}
-        \begin{column}{0.34\textwidth}
+        \begin{column}{0.31\textwidth}
             \metric{Economic objective}{+0.487}{positive}
-            \vspace{0.18cm}
+        \end{column}
+        \begin{column}{0.31\textwidth}
             \metric{Actual flow cost}{-0.825}{positive}
-            \vspace{0.18cm}
+        \end{column}
+        \begin{column}{0.31\textwidth}
             \metric{High-cost service}{6.87\% $\rightarrow$ 2.74\%}{teal}
         \end{column}
     \end{columns}
-    \vspace{0.08cm}
-    \begin{beamercolorbox}[rounded=true,sep=0.45em,wd=\textwidth]{block body}
-        \small\textbf{Takeaway:} At approximately 15\% attained quality service, quality targeting reallocates fills away from expensive flow and improves forward risk-adjusted economics.
-    \end{beamercolorbox}
 \end{frame}
 
 % 11
@@ -457,23 +454,34 @@
 
 % 13
 \begin{frame}{Estimation frontier and descriptive crossing}
+    \centering
+    \includegraphics[width=0.84\textwidth,trim=0 285bp 0 5bp,clip]{../results/estimation-robustness/estimation-robustness.png}
+    \vspace{0.02cm}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.67\textwidth}
-            \centering
-            \includegraphics[height=0.54\textheight,keepaspectratio]{../results/estimation-robustness/estimation-robustness.png}
+        \begin{column}{0.31\textwidth}
+            \begin{beamercolorbox}[rounded=true,sep=0.32em,wd=\linewidth]{block body}
+                {\tiny\color{midgray}ECONOMIC DIFFERENCE AT CORRECT ESTIMATE}\\[-0.08em]
+                {\large\bfseries\color{positive}+0.487}\\[0.08em]
+                {\tiny\color{midgray}ESTIMATION ERROR}\quad\textbf{0.0}
+            \end{beamercolorbox}
         \end{column}
-        \begin{column}{0.30\textwidth}
-            \metric{Correct estimate}{+0.487}{positive}
-            \vspace{0.18cm}
-            \metric{Sign-change bracket}{[1.2, 1.6]}{iitblue}
-            \vspace{0.18cm}
-            \metric{Interpolated crossing}{1.2868}{warmgold}
+        \begin{column}{0.31\textwidth}
+            \begin{beamercolorbox}[rounded=true,sep=0.32em,wd=\linewidth]{block body}
+                {\tiny\color{midgray}SUPPLIED-COST BRACKET}\\[-0.08em]
+                {\large\bfseries\color{iitblue}[1.2, 1.6]}\\[0.08em]
+                {\tiny\color{midgray}ERROR BRACKET}\quad\textbf{[0.4, 0.8]}
+            \end{beamercolorbox}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{beamercolorbox}[rounded=true,sep=0.32em,wd=\linewidth]{block body}
+                {\tiny\color{midgray}SUPPLIED-COST CROSSING}\\[-0.08em]
+                {\large\bfseries\color{warmgold}1.2868}\\[0.08em]
+                {\tiny\color{midgray}ERROR CROSSING}\quad\textbf{0.4868}
+            \end{beamercolorbox}
         \end{column}
     \end{columns}
-    \vspace{0.06cm}
-    \begin{beamercolorbox}[rounded=true,sep=0.42em,wd=\textwidth]{block body}
-        \small\textbf{Takeaway:} The advantage survives moderate error, but severe overestimation suppresses useful flow and reverses the result. The crossing is interpolation, not an exact threshold or confidence interval.
-    \end{beamercolorbox}
+    \vspace{0.02cm}
+    {\tiny\color{deepblue}\textbf{Qualification:} Linear interpolation, not an exact threshold or confidence interval.}
 \end{frame}
 
 % 14
@@ -624,13 +632,28 @@
 \appendix
 \section{Backup}
 
-\begin{frame}{Backup: control equations}
+\begin{frame}{Backup: inventory-control equations}
     \small
-    \textbf{Inventory-aware value equation}
+    For request mark $j$, let $z_j>0$ be the request size and $\Delta_j$ the signed inventory jump. The effective slope is
     \[
-        0=\partial_t\theta(t,q)-\frac{\gamma\sigma^2q^2}{2}
-        +\sum_j a_j H_j\!\left(\frac{\theta(t,q)-\theta(t,q+\Delta_j)}{\Delta_j}\right).
+        p_j=\widehat c_j+
+        \frac{\theta(t,q)-\theta(t,q+\Delta_j)}{z_j}.
     \]
+    The finite-inventory backward equation is
+    \[
+        0=\partial_t\theta(t,q)+\mu q-\frac{\gamma\sigma^2q^2}{2}
+        +\sum_j a_j I_j(q)H_j(p_j),
+        \qquad \theta(T,q)=-\nu|q|,
+    \]
+    where $a_j=z_j\lambda_j$ and $I_j(q)$ is one only when $q+\Delta_j$ remains admissible.
+    \vspace{0.25cm}
+    \begin{beamercolorbox}[rounded=true,sep=0.6em,wd=\textwidth]{block body}
+        \small The denominator is the positive size $z_j$, not the signed jump $\Delta_j$. Flow cost enters once through $\widehat c_j$, and blocked transitions contribute no Hamiltonian term.
+    \end{beamercolorbox}
+\end{frame}
+
+\begin{frame}{Backup: service-target duals}
+    \small
     \textbf{Raw target dual}
     \[
         \frac{\xi}{\kappa}+h_R(\xi)-h_*=0,
@@ -645,6 +668,31 @@
         \qquad w_j=e^{-s\widehat c_j}.
     \]
     \sourcecredit{Hard inventory limits remove infeasible transitions. The scalar dual is solved by a bracketed safeguarded Newton method.}
+\end{frame}
+
+\begin{frame}{Backup: complete validation figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{../results/baseline-validation/validation.png}
+\end{frame}
+
+\begin{frame}{Backup: complete BEGV2021 reconstruction}
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{../results/begv-two-bond/comparison.png}
+\end{frame}
+
+\begin{frame}{Backup: complete BC2026 reconstruction}
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{../results/bc-reconstruction/reconstruction.png}
+\end{frame}
+
+\begin{frame}{Backup: complete matched-service figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{../results/service-frontiers/matched-outcomes.png}
+\end{frame}
+
+\begin{frame}{Backup: complete estimation-frontier figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{../results/estimation-robustness/estimation-robustness.png}
 \end{frame}
 
 \begin{frame}{Backup: main matched point}
