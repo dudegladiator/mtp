@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "estimated_high_cost": 0,
+      "seconds": 35.05121975002112
+    },
+    {
+      "estimated_high_cost": 0.4,
+      "seconds": 32.92957566701807
+    },
+    {
+      "estimated_high_cost": 0.8,
+      "seconds": 30.56473158398876
+    },
+    {
+      "estimated_high_cost": 1.2,
+      "seconds": 27.996554250014015
+    },
+    {
+      "estimated_high_cost": 1.6,
+      "seconds": 28.30453312501777
+    },
+    {
+      "estimated_high_cost": 2.0,
+      "seconds": 32.883336708997376
+    }
+  ],
+  "protocol": "Single observed durations"
+}

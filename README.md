@@ -18,6 +18,7 @@ The project studies how a bond dealer balances spread revenue, inventory risk, a
 - [Raw-target studies](docs/raw-target-studies.md) document the conditional BC2026 reconstruction and controlled heterogeneous-flow comparison.
 - [Quality-adjusted targeting](docs/quality-targeting.md) derives the N2026 weighted dual and equally informed policy comparison.
 - [Matched service frontiers](docs/service-frontiers.md) calibrate attained quality service and separate economic outcomes, numerical error, and paired uncertainty.
+- [Estimation robustness frontier](docs/estimation-robustness.md) sweeps supplied flow-cost estimates and records sampled break-even brackets.
 - [Demonstration guide](docs/demo-guide.md) gives the local app command, presentation route and offline fallback.
 - [Research report draft](docs/research-report.md) brings together the methods, source comparisons, results and limitations.
 - [MTP-2 proposal](docs/mtp2-proposal.md) defines a bounded estimated-cost extension and its relationship to existing literature.
@@ -48,7 +49,7 @@ uv sync --locked
 uv run --locked streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
 ```
 
-Open `http://localhost:8501`. Explore the quote tradeoff, run a small shared-tape replay, or inspect all twelve saved research studies and download their evidence. Input changes apply to the replay when Run is pressed. Its equal preferred targets do not match attained service; the saved matched-service study supports those economic comparisons. See the [guide](docs/demo-guide.md) for a speaking route, service definitions and local fallback figures. Install the locked dependencies before presenting offline.
+Open `http://localhost:8501`. Explore the quote tradeoff, run a small shared-tape replay, or inspect all thirteen saved research studies and download their evidence. Input changes apply to the replay when Run is pressed. Its equal preferred targets do not match attained service; the saved matched-service study supports those economic comparisons. See the [guide](docs/demo-guide.md) for a speaking route, service definitions and local fallback figures. Install the locked dependencies before presenting offline.
 
 ## Run the RFQ simulation
 
@@ -123,6 +124,14 @@ uv run --locked python -m mtp.cli.compare_frontiers
 
 This exports [matched raw/quality policy comparisons](results/service-frontiers/README.md), target-family curves, flow allocation, compact robustness cases, and numerical checks. Matching uses one fixed reference quality metric per comparison. Disjoint pilot seeds choose a fixed final replay budget; paired final confidence intervals exclude the pilot. Economic comparisons use PnL and PnL minus inventory risk, without construction service penalties. These are synthetic curves over the declared policy families.
 
+## Estimation robustness frontier
+
+```bash
+uv run --locked python -m mtp.cli.compare_estimation_robustness
+```
+
+This exports [the additional estimation-sensitivity study](results/estimation-robustness/README.md). Actual costs and attained reference-quality service remain fixed while the high-flow cost supplied to policy construction is swept. The saved grid brackets the loss of the forward economic advantage between supplied costs 1.2 and 1.6; linear interpolation gives a descriptive crossing at 1.2868, not an exact or statistically significant threshold.
+
 ## Verification and static quote example
 
 To solve inventory control and compare all three policies on a shared tape:
@@ -154,4 +163,4 @@ Each PR includes the changed behavior, exact verification commands, observed res
 
 ## Current status
 
-The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. A conditional BC2026 reconstruction agrees with 28 selected graphical observations under declared missing-input assumptions. A controlled heterogeneous-flow experiment separates policy cost information from actual accounting. Quality-adjusted numerical control and equally informed comparisons are available in a declared two-flow scenario. Matched attained-service comparisons and compact robustness experiments are complete with paired uncertainty, numerical checks and a reproducible result pack. The integrated demonstration, report draft, offline fallback and scoped MTP-2 proposal are available. Final slides and a timed spoken rehearsal remain. Empirical validation would require suitable data.
+The implementation includes the model contract, four-paper source audit, static quote optimizer, RFQ event engine, inventory-aware HJB reference, replay policies, reconciled ledgers, and reproducible exports. Forward-law and Monte Carlo validation and a G2017 graphical reconstruction are available. The single-bond quadratic study and two-bond covariance benchmark include selected BEGV graphical comparisons. Raw hit-ratio targeting and common-objective policy comparisons are implemented on a declared synthetic scenario. A conditional BC2026 reconstruction agrees with 28 selected graphical observations under declared missing-input assumptions. A controlled heterogeneous-flow experiment separates policy cost information from actual accounting. Quality-adjusted numerical control and equally informed comparisons are available in a declared two-flow scenario. Matched attained-service comparisons and compact robustness experiments are complete with paired uncertainty, numerical checks and a reproducible result pack. The additional estimation-robustness frontier identifies a sampled benefit-loss bracket while retaining its deterministic and synthetic limitations. The integrated demonstration, report draft, offline fallback and scoped MTP-2 proposal are available. Final slides and a timed spoken rehearsal remain. Empirical validation would require suitable data.

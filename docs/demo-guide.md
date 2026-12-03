@@ -26,7 +26,7 @@ These are speaking-time budgets, not a claim that a human rehearsal has already 
 | 6:00 to 7:30 | Replay, change policy, Play/Pause | Every policy sees the same request and random tape. Playback changes only the display cursor. Explain inventory-dependent quotes and inspect initial quote curves by size and flow. |
 | 7:30 to 8:30 | Replay, change risk or preferred target, Run again | Input changes are pending until Run. Equal preferred targets do not give equal attained service. A single favorable path is not evidence of policy superiority. |
 | 8:30 to 10:30 | Research evidence, matched-service baseline, strength 20 | Compare the saved 15% match. Quality targeting reduces costly fills and raw service while improving expected economics in this case. Show both net PnL and PnL minus inventory risk. |
-| 10:30 to 11:30 | Research evidence, equal costs and cost overestimation | Keep the neutral and adverse results visible. Several intervals include zero. Matching uses actual synthetic reference costs offline, so these estimation-error cases are not a deployable learning procedure. |
+| 10:30 to 11:30 | Research evidence, estimation robustness frontier | Show the sampled [1.2, 1.6] benefit-loss bracket and the descriptive 1.2868 crossing. Keep the neutral and adverse results visible, and state that this deterministic sweep is not a confidence interval or deployable learning procedure. |
 | 11:30 to 13:00 | Report and MTP-2 proposal | Summarize numerical/statistical accuracy and remaining source assumptions. Propose estimated-cost, non-oracle calibration experiments without claiming that robust market making is new. |
 
 The route can be shortened by showing one source benchmark and one matched point, or expanded during questions using the complete research catalogue.
@@ -54,6 +54,7 @@ If the application cannot start, open the [report draft](research-report.md) and
 5. [Matched economics and flow allocation](../results/service-frontiers/matched-outcomes.png).
 6. [Robustness with marginal intervals](../results/service-frontiers/robustness.png).
 7. [Matching and numerical accuracy](../results/service-frontiers/accuracy.png).
+8. [Estimation robustness and costly-flow allocation](../results/estimation-robustness/estimation-robustness.png).
 
 The result packs retain their configurations, seeds, CSV data, summaries and interpretation notes. The app offers their data and figures for download. Keep the repository and installed environment on the presentation laptop; external paper links are not needed for the fallback.
 
@@ -94,6 +95,6 @@ PY
 - Start from the default configuration and confirm that Run records the applied seed and parameters.
 - Check one fill in the ledger against cash, inventory, cost and PnL.
 - Check that Next, Previous, Reset and Play/Pause only change the playback position.
-- Inspect the matched baseline and at least one neutral/adverse robustness case.
+- Inspect the matched baseline and the estimation frontier's positive, near-zero and adverse regions.
 - Open the static fallback and report without an internet connection.
 - Perform and time the spoken presentation on the actual laptop. Technical navigation timings do not establish a speaker's delivery time.

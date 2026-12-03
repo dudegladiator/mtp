@@ -1,0 +1,12 @@
+{
+  "risk_aversion": 0.03,
+  "inventory_step": 1,
+  "time_steps": 240,
+  "forward_steps": 60,
+  "quality_sensitivity": 3,
+  "strength": 20,
+  "levels": [0.02, 0.2, 0.4, 0.6],
+  "service": 0.15,
+  "estimated_high_costs": [0, 0.4, 0.8, 1.2, 1.6, 2.0],
+  "tolerance": 0.0001
+}

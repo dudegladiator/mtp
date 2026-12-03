@@ -3,11 +3,17 @@ from pathlib import Path
 
 import pytest
 
-from mtp.research_results import STUDIES, artifact_path, load_study, matched_rows
+from mtp.research_results import (
+    STUDIES,
+    artifact_path,
+    estimation_rows,
+    load_study,
+    matched_rows,
+)
 
 
-def test_catalog_loads_the_twelve_saved_studies_without_recomputing_them():
-    assert len(STUDIES) == 12
+def test_catalog_loads_the_thirteen_saved_studies_without_recomputing_them():
+    assert len(STUDIES) == 13
     for slug in STUDIES:
         study = load_study(Path("."), slug)
         assert study["title"] and study["source"] and study["status"]
@@ -41,6 +47,21 @@ def test_matched_rows_keep_the_saved_economics_service_and_flow_tradeoffs():
     assert row["quality_service_high"] < row["raw_service_high"]
     assert row["quality_flow_cost"] < row["raw_flow_cost"]
     assert row["quality_inventory_exposure"] < row["raw_inventory_exposure"]
+
+
+def test_estimation_rows_expose_the_break_even_tradeoff_without_recomputing_it():
+    study = load_study(Path("."), "estimation-robustness")
+    rows = estimation_rows(study["summary"])
+
+    assert len(rows) == 6
+    correct = next(row for row in rows if row["estimated_high_cost"] == 0.8)
+    assert correct["economic_difference"] == pytest.approx(0.4873759915510194)
+    assert correct["quality_high_flow_service"] < correct["raw_high_flow_service"]
+    adverse = next(row for row in rows if row["estimated_high_cost"] == 1.6)
+    assert adverse["economic_difference"] == pytest.approx(-0.15691001168539642)
+    crossing = study["summary"]["break_even_crossings"][1]
+    assert crossing["bracket"] == [1.2, 1.6]
+    assert crossing["interpolated_estimate"] == pytest.approx(1.2868011202964875)
 
 
 def test_excluded_points_are_retained_without_fabricated_matches():

@@ -159,13 +159,14 @@ Reconstruct the mechanism with a fully specified small scenario. Exact reproduct
 
 Run the policy matrix in the simulation design. Compare profit and inventory risk at matched attained service over the overlapping feasible range. Hold information about drift and residual costs constant when isolating the effect of target weighting. Add separate ablations for those information inputs.
 
-Vary flow-cost separation, service strength, volatility, order-size mix, and estimation errors using a compact experiment matrix. Use pilot variance estimates to choose Monte Carlo counts. Save all configurations, seeds, metrics, and solver diagnostics.
+Vary flow-cost separation, service strength, volatility, order-size mix, and estimation errors using a compact experiment matrix. Add a forward estimation-robustness frontier that fixes actual costs, sweeps supplied high-flow cost estimates, and records sampled break-even brackets where the quality-minus-raw economic difference changes sign. Treat interpolated crossings as descriptive estimates, without extrapolation or statistical-significance claims. Use pilot variance estimates to choose Monte Carlo counts for replay studies. Save all configurations, seeds, metrics, and solver diagnostics.
 
 **Acceptance evidence**
 
 - Confidence intervals use independent paths as the sampling unit. Paired policy differences use shared event tapes.
 - Frontier matching reports the interpolation or target-search method and excludes extrapolation.
 - Sensitivity results include neutral or adverse outcomes.
+- The estimation sweep retains every crossing or no-crossing outcome and separates true costs from supplied estimates.
 - Tables and report figures can be regenerated from the saved result pack.
 
 ## 11. Streamlit integration, synthesis, and MTP-2 proposal

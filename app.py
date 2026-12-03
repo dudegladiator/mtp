@@ -14,7 +14,13 @@ from matplotlib.figure import Figure
 from mtp.demo import run_demo
 from mtp.quotes import LogisticQuoteModel
 from mtp.reporting import csv_text, json_text, source_hash
-from mtp.research_results import STUDIES, artifact_path, load_study, matched_rows
+from mtp.research_results import (
+    STUDIES,
+    artifact_path,
+    estimation_rows,
+    load_study,
+    matched_rows,
+)
 
 ROOT = Path(__file__).resolve().parent
 DEMO_CONFIG = ROOT / "configs/demo.json"
@@ -441,6 +447,54 @@ def matched_evidence(summary):
     )
 
 
+def estimation_evidence(summary):
+    rows = estimation_rows(summary)
+    matched = pd.DataFrame(row for row in rows if row["status"] == "matched")
+    crossing = next(
+        (item for item in summary["break_even_crossings"] if item["kind"] == "sign_change"),
+        None,
+    )
+    first, second, third, fourth = st.columns(4)
+    first.metric("True high-flow cost", f"{summary['actual_high_cost']:.4f}")
+    if crossing:
+        second.metric(
+            "Sampled crossing bracket",
+            f"{crossing['bracket'][0]:.1f} to {crossing['bracket'][1]:.1f}",
+        )
+        third.metric("Interpolated crossing", f"{crossing['interpolated_estimate']:.4f}")
+        fourth.metric(
+            "Crossing estimation error",
+            f"{crossing['interpolated_estimate'] - summary['actual_high_cost']:+.4f}",
+        )
+    else:
+        second.metric("Sampled crossing bracket", "None")
+        third.metric("Interpolated crossing", "Not available")
+        fourth.metric("Crossing estimation error", "Not available")
+    st.info(
+        "The exact zero at supplied cost 0 is the unit-weight reduction where raw and "
+        "quality policies coincide. The interpolated sign change is descriptive, not a "
+        "confidence interval or an exact solved threshold."
+    )
+    st.dataframe(
+        matched[
+            [
+                "estimated_high_cost",
+                "estimation_error",
+                "pnl_difference",
+                "economic_difference",
+                "raw_high_flow_service",
+                "quality_high_flow_service",
+                "pair_error",
+            ]
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "Deterministic forward expectations at matched attained quality service; quality minus raw."
+    )
+
+
 def research():
     st.header("Inspect the preserved research evidence")
     st.markdown("Select a saved study to inspect its assumptions, results and original artifacts.")
@@ -464,15 +518,18 @@ def research():
         st.caption("Units: " + " · ".join(f"{name}: {value}" for name, value in units.items()))
     else:
         st.caption(f"Units: {summary['price_unit']}; probability and service are fractions.")
-    st.info(
-        "The matched-service comparison uses actual synthetic costs for common offline "
-        "calibration, including cost-error cases. Results concern declared target families; "
-        "they do not establish globally optimal constrained frontiers or an online "
-        "calibration procedure. Neutral, adverse and excluded outcomes are preserved."
-    )
     if slug == "service-frontiers":
+        st.info(
+            "The matched-service comparison uses actual synthetic costs for common offline "
+            "calibration, including cost-error cases. Results concern declared target families; "
+            "they do not establish globally optimal constrained frontiers or an online "
+            "calibration procedure. Neutral, adverse and excluded outcomes are preserved."
+        )
         st.subheader("Matched service, economics and uncertainty")
         matched_evidence(summary)
+    elif slug == "estimation-robustness":
+        st.subheader("Estimation robustness and sampled break-even")
+        estimation_evidence(summary)
     figure_tab, notes_tab, data_tab = st.tabs(
         ["Saved figures", "Interpretation", "Data and provenance"]
     )

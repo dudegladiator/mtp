@@ -64,6 +64,11 @@ STUDIES = {
         source="BC2026 and N2026 policy families",
         status="Declared synthetic matched-service comparison",
     ),
+    "estimation-robustness": dict(
+        title="Estimation robustness frontier",
+        source="Additional analysis of BC2026 and N2026 policy families",
+        status="Declared synthetic forward sensitivity study",
+    ),
 }
 
 _ARTIFACT_SUFFIXES = {".md", ".json", ".csv", ".png", ".npz"}
@@ -104,6 +109,47 @@ def artifact_path(root: Path, slug: str, filename: str) -> Path:
     ):
         raise ValueError("unknown saved research artifact")
     return path
+
+
+def estimation_rows(summary: dict) -> list[dict]:
+    """Flatten the saved estimation sweep without recomputing policy results."""
+    rows = []
+    for case in summary["cases"]:
+        row = {
+            key: case[key]
+            for key in (
+                "estimated_high_cost",
+                "estimation_error",
+                "desired_service",
+                "status",
+            )
+        }
+        if case["status"] != "matched":
+            row["reason"] = case["reason"]
+            rows.append(row)
+            continue
+        differences = case["forward_quality_minus_raw"]
+        row.update(
+            pair_error=case["absolute_pair_service_error"],
+            pnl_difference=differences["pnl"],
+            economic_difference=differences["economic_objective"],
+            flow_cost_difference=differences["flow_cost"],
+            inventory_exposure_difference=differences["inventory_exposure"],
+        )
+        for name in ("raw", "quality"):
+            forward = case["policies"][name]["forward"]
+            row.update(
+                {
+                    name + "_quality_service": forward["time_average_instantaneous_service"],
+                    name + "_raw_service": forward["raw_time_average_instantaneous_service"],
+                    name + "_low_flow_service": forward["by_flow"]["low"]["size_weighted_service"],
+                    name + "_high_flow_service": forward["by_flow"]["high"][
+                        "size_weighted_service"
+                    ],
+                }
+            )
+        rows.append(row)
+    return rows
 
 
 def matched_rows(summary: dict) -> list[dict]:

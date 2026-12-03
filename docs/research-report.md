@@ -232,6 +232,21 @@ Equal costs provide the neutral reduction control. Smaller separation and the di
 
 The baseline was also evaluated at strength 5 and service levels 10%, 15% and 20%, and at strength 20 for those same service levels. Both 10% economic intervals include zero; the selected positive 15% and 20% intervals therefore do not establish uniform superiority. The complete table is retained in the [result pack](../results/service-frontiers/README.md).
 
+### Additional estimation-robustness frontier
+
+The compact robustness matrix contains only one underestimation and one overestimation point. An additional deterministic forward study fixes the true high-flow cost at 0.8 and sweeps the cost supplied to both policy families over 0, 0.4, 0.8, 1.2, 1.6 and 2.0. Each pair is independently matched at 15% attained reference-quality service with strength 20. This is our additional synthetic analysis, not a source-paper reproduction or a learned-cost experiment. [Method and results](../results/estimation-robustness/README.md)
+
+| Supplied high-flow cost | Estimation error | Quality minus raw net PnL | Quality minus raw PnL minus inventory risk |
+| ---: | ---: | ---: | ---: |
+| 0.0 | -0.8 | 0.000000 | 0.000000 |
+| 0.4 | -0.4 | 1.123488 | 1.175621 |
+| 0.8 | 0.0 | 0.433131 | 0.487376 |
+| 1.2 | 0.4 | -0.000691 | 0.043487 |
+| 1.6 | 0.8 | -0.189812 | -0.156910 |
+| 2.0 | 1.2 | -0.243457 | -0.220095 |
+
+The economic advantage remains positive at supplied cost 1.2 and is negative at 1.6, giving a sampled benefit-loss bracket [1.2, 1.6]. Linear interpolation gives a descriptive crossing at 1.286801, or an overestimation of 0.486801 relative to the true cost. This is not an exact threshold or a confidence interval. The exact zero at supplied cost 0 is a separate unit-weight reduction where raw and quality targets coincide. Across the sweep, quality targeting serves less high-cost flow, but sufficiently severe overestimation also suppresses economically useful flow and reverses the advantage.
+
 ## 10. Numerical and statistical accuracy
 
 The main experiment completed eight case/strength combinations, twelve matched pairs, 262 sweep/search target evaluations and 7,404 path-policy rows. These rows contain 384 pilot pairs and 3,318 final validation pairs. [Full verification record](reviews/service-frontiers.md)
@@ -290,6 +305,7 @@ uv run --locked python -m mtp.cli.compare_two_asset --config configs/begv-two-bo
 uv run --locked python -m mtp.cli.reconstruct_raw_target
 uv run --locked python -m mtp.cli.compare_quality
 uv run --locked python -m mtp.cli.compare_frontiers
+uv run --locked python -m mtp.cli.compare_estimation_robustness
 ~~~
 
 These are batch research runs, separate from the interactive presentation. Each pack records effective inputs, units, seed sets, environment and source fingerprint; timings remain separate. Historical packs retain the fingerprints of the code that generated them, rather than claiming that later presentation code produced those bytes.

@@ -220,6 +220,25 @@ def test_empty_saved_source_comparison_is_reported_without_an_exception():
     assert any("no tabular data" in message.value.lower() for message in app.info)
 
 
+def test_estimation_robustness_view_shows_the_sampled_break_even_and_adverse_region():
+    app = page("Research evidence")
+    app.get_by_key("research_study").set_value("estimation-robustness")
+    app.run()
+
+    metrics = {metric.label: metric.value for metric in app.metric}
+    assert metrics["True high-flow cost"] == "0.8000"
+    assert metrics["Interpolated crossing"] == "1.2868"
+    frame = next(
+        item.value for item in app.dataframe if "estimated_high_cost" in item.value.columns
+    )
+    assert list(frame["estimated_high_cost"]) == [0, 0.4, 0.8, 1.2, 1.6, 2]
+    assert frame.iloc[-1]["economic_difference"] < 0
+    visible = "\n".join(block.value for block in (*app.markdown, *app.caption, *app.info))
+    assert "unit-weight reduction" in visible
+    assert "not a confidence interval" in visible
+    assert not app.exception
+
+
 def test_matched_research_filter_keeps_neutral_and_adverse_evidence():
     app = page("Research evidence")
     app.get_by_key("research_study").set_value("service-frontiers")
