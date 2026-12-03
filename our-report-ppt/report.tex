@@ -1,0 +1,759 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{times}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{longtable}
+
+\onehalfspacing
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue!50!black,
+    urlcolor=blue!60!black,
+    pdftitle={Balancing Inventory Risk, Client Service, and Flow Quality in RFQ Market Making},
+    pdfauthor={Harsh Gupta}
+}
+
+\newcommand{\projecttitle}{Balancing Inventory Risk, Client Service, and Flow Quality in RFQ Market Making}
+\newcommand{\studentname}{Harsh Gupta}
+\newcommand{\rollnumber}{22IM3FP29}
+\newcommand{\supervisorname}{Prof. Dripto Bakshi}
+\newcommand{\supervisordepartment}{Department of Humanities and Social Sciences}
+\newcommand{\departmentname}{Department of Industrial and Systems Engineering}
+\newcommand{\institutename}{Indian Institute of Technology Kharagpur}
+\newcommand{\codecommit}{\texttt{85ffe7b}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+
+% -----------------------------------------------------------------------------
+% Title page
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+    \begin{center}
+        \vspace*{0.5cm}
+
+        {\Large \textbf{\projecttitle}}\\[1.6cm]
+
+        {\itshape Thesis submitted to the}\\[0.15cm]
+        {\itshape Indian Institute of Technology Kharagpur}\\[0.15cm]
+        {\itshape In partial fulfilment for the award of the degrees}\\[0.7cm]
+
+        {\itshape of}\\[0.7cm]
+
+        {\large \textbf{Bachelor of Technology in Industrial Engineering}}\\[0.15cm]
+        {\large \textbf{Master of Technology in Financial Engineering}}\\[0.9cm]
+
+        {\itshape by}\\[0.55cm]
+
+        {\large \textbf{\studentname}}\\
+        {\large \textbf{\rollnumber}}\\[0.9cm]
+
+        {Under the guidance of}\\[0.55cm]
+
+        {\large \textbf{\supervisorname}}\\[0.8cm]
+
+        \includegraphics[width=0.16\textwidth]{IIT_Kharagpur_Logo.png}\\[0.45cm]
+
+        {\large \textbf{DEPARTMENT OF INDUSTRIAL AND SYSTEMS ENGINEERING}}\\[0.2cm]
+        {\large \textbf{INDIAN INSTITUTE OF TECHNOLOGY KHARAGPUR}}\\[0.2cm]
+        {\large \textbf{ACADEMIC YEAR 2026--2027}}
+    \end{center}
+\end{titlepage}
+
+\clearpage
+
+% -----------------------------------------------------------------------------
+% Bonafide certificate
+% -----------------------------------------------------------------------------
+\begin{center}
+    \vspace{1cm}
+    {\Large \textbf{Indian Institute of Technology Kharagpur}}\\
+    \vspace{0.5cm}
+    {\large \textbf{Department of Industrial and Systems Engineering}}\\
+    \vspace{1.5cm}
+    {\huge \textbf{Bonafide Certificate}}\\
+    \vspace{1.5cm}
+\end{center}
+
+\noindent This is to certify that the report titled
+
+\begin{center}
+    \textbf{``\projecttitle''}
+\end{center}
+
+\noindent has been prepared by \textbf{\studentname} (Roll No. \textbf{\rollnumber}), a Dual Degree student pursuing a \textbf{B.Tech. in Industrial Engineering} and an \textbf{M.Tech. in Financial Engineering}, and submitted to the Indian Institute of Technology Kharagpur in partial fulfilment of the requirements of the Dual Degree Programme. The work presented herein is an authentic record of research carried out under my supervision during the academic year 2026--2027.
+
+\vspace{3cm}
+
+\begin{flushright}
+    \parbox{8.5cm}{
+        \centering
+        \rule{8.5cm}{0.4pt}\\
+        \textbf{\supervisorname}\\
+        {\supervisordepartment}\\
+        \institutename
+    }
+\end{flushright}
+
+\vspace{2cm}
+
+\noindent \textbf{Place:} IIT Kharagpur\\
+\textbf{Date:} \today
+
+\newpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+% -----------------------------------------------------------------------------
+% Abstract
+% -----------------------------------------------------------------------------
+\begin{abstract}
+Corporate-bond dealers responding to requests for quote must balance spread revenue, inventory risk, client service, and the heterogeneous economic cost of different flow. This thesis develops and verifies a reproducible research system for inventory-aware RFQ market making, beginning with static logistic quoting and progressing through numerical inventory control, quadratic value approximations, raw hit-ratio targeting, and quality-adjusted targeting. The implementation follows a sequence of four source papers while keeping source reconstructions separate from independently specified synthetic experiments.
+
+The central comparison asks whether quality-adjusted targeting improves economic outcomes when raw and quality-target policies attain the same expected quality service and receive the same market and cost information. In the declared one-bond, two-flow experiment, quality targeting reallocates service away from expensive flow. At 15\% attained quality service and target strength 20, expected net PnL rises from 0.829350 to 1.262481 currency and PnL minus inventory risk rises from 0.447051 to 0.934427. The paired risk-adjusted difference has mean 0.491079 with a marginal 95\% interval of $[0.056637,0.925521]$, while the net-PnL interval includes zero. Neutral and adverse cases are retained: equal flow costs recover identical policies, and sufficiently large cost overestimation removes the expected advantage.
+
+An additional estimation-robustness frontier fixes the true high-flow cost at 0.8 and sweeps the cost supplied to policy construction. The quality-minus-raw forward economic difference changes sign between supplied costs 1.2 and 1.6. Linear interpolation gives a descriptive crossing near 1.2868, but this is not an exact threshold or a confidence interval. The thesis contributes a verified implementation chain, selected graphical reconstructions, matched-service comparisons, explicit numerical and statistical checks, preserved research artifacts, and an interactive Streamlit demonstration. The evidence is synthetic rather than empirical, and the proposed continuation studies estimated flow costs without claiming a new robust-control method.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% -----------------------------------------------------------------------------
+% Introduction
+% -----------------------------------------------------------------------------
+\section{Introduction}
+
+\subsection{Background and motivation}
+
+A request for quote (RFQ) asks a dealer to provide a price at which the dealer is willing to buy or sell a specified quantity. A tighter quote increases the probability of execution but reduces the margin earned on a fill. A completed trade also changes inventory, exposing the dealer to future price movements and capacity constraints. In corporate-bond markets, flow may additionally differ in its residual economic cost, so filling equal quantities for different clients or flow categories need not have equal value.
+
+The resulting decision is not simply to maximize immediate spread revenue. A useful quoting policy must account for the probability of execution, the continuation value of inventory, hard position limits, actual execution costs, and any service objective imposed on the dealer. Raw hit-ratio targets count all requested volume equally. Quality-adjusted targets instead weight service by a fixed proxy for flow quality, potentially shifting fills away from expensive flow.
+
+\subsection{Research question}
+
+The central research question is:
+
+\begin{quote}
+When raw and quality-adjusted target policies provide the same attained expected quality service and receive the same market information, does quality targeting improve expected economic outcomes by reallocating service across heterogeneous flows?
+\end{quote}
+
+This question requires matching attained service rather than merely assigning equal preferred target parameters. The two policy families use different service definitions and therefore need not attain the same service when given the same target and penalty strength.
+
+\subsection{Objectives}
+
+The objectives of this work are:
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item establish a consistent model contract for dealer sides, inventory, cash, execution costs, and service denominators;
+    \item implement reproducible RFQ event replay and reconciled economic accounting;
+    \item construct a finite-inventory numerical control and compatible quadratic approximation;
+    \item reproduce selected graphical behavior from the source literature with explicit assumptions and extraction uncertainty;
+    \item implement raw and quality-adjusted service-target mechanisms and verify their limiting identities;
+    \item compare policy families at matched attained service using forward expectations and paired replay evidence;
+    \item study sensitivity to cost separation, volatility, request sizes, and supplied cost estimates;
+    \item preserve configurations, figures, tables, diagnostics, and an interactive demonstration for independent review.
+\end{enumerate}
+
+\subsection{Contributions and scope}
+
+The inventory-control, approximation, raw-target, and quality-target mechanisms are attributed to their respective source papers. The contributions of this thesis are the common implementation, independent verification, controlled comparison design, matched-service evidence, and additional estimation-robustness analysis. The core experiment contains one bond, two synthetic flow types, and request sizes 1, 5, and 20. A bounded two-bond benchmark connects the implementation to the multi-asset approximation literature. The work is not an empirical trading study and does not claim a production execution system.
+
+\subsection{Organization of the report}
+
+Section~\ref{sec:literature} reviews the paper progression. Sections~\ref{sec:model} and~\ref{sec:methods} define the model and control methods. Section~\ref{sec:verification} describes replay and independent validation. Section~\ref{sec:source-results} records source-based reconstructions. Sections~\ref{sec:matched-results} and~\ref{sec:estimation} present the matched-service and estimation-robustness findings. The final sections discuss reproducibility, limitations, future work, and conclusions.
+
+% -----------------------------------------------------------------------------
+% Literature review
+% -----------------------------------------------------------------------------
+\section{Literature Review and Research Progression}
+\label{sec:literature}
+
+The project follows four papers that form a natural methodological progression.
+
+\subsection{Inventory-aware market making}
+
+\citet{gueant2017} develops an optimal market-making framework in which marked wealth is combined with a running inventory-risk penalty. The reduced control problem expresses quote decisions through the continuation value of inventory. This thesis uses that formulation as the foundation for a finite-inventory reference solver and a source-unit graphical comparison.
+
+\subsection{Quadratic value approximation}
+
+\citet{bergault2021} develops closed-form approximations for multi-asset market making by replacing the inventory value function with a quadratic form. The approximation reduces the size of the control problem and exposes covariance-driven cross-inventory effects. This work implements a one-bond accuracy study and a bounded two-bond benchmark.
+
+\subsection{Raw hit-ratio targeting}
+
+\citet{barzykin2026} augments the market-making objective with a soft penalty around an instantaneous size-weighted hit-ratio target. The resulting control introduces a scalar dual variable that shifts quote incentives. This thesis implements the numerical target-aware control, a compatible approximation, and a conditional graphical reconstruction.
+
+\subsection{Quality-adjusted targeting}
+
+\citet{niang2026} introduces quality weights derived from residual flow costs. Expensive flow contributes less to the service numerator and denominator, allowing the target mechanism to reallocate service. The present work implements the weighted scalar dual for one bond and two flows. The source paper's larger universe is not reproduced because a complete executable generator and parameter record were not recovered.
+
+\begin{table}[H]
+    \centering
+    \caption{Role of the source literature in the implemented research chain.}
+    \label{tab:paper-progression}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}p{2.4cm}p{3.3cm}X@{}}
+        \toprule
+        \textbf{Reference} & \textbf{Mechanism used} & \textbf{Implemented scope}\\
+        \midrule
+        \citet{gueant2017} & Inventory-risk HJB & One-bond numerical reference and selected Model B graphical markers\\
+        \citet{bergault2021} & Quadratic value approximation & One-bond error study and bounded two-bond covariance benchmark\\
+        \citet{barzykin2026} & Raw service target and scalar dual & Numerical target control, approximation, and conditional reconstruction\\
+        \citet{niang2026} & Quality-weighted service target & One-bond, two-flow mechanism and matched-service comparisons\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The source-based benchmarks and the harmonized synthetic experiments serve different purposes. A reconstruction checks whether the implementation can reproduce selected published behavior under declared assumptions. A controlled synthetic experiment holds information and accounting conventions fixed so that policy differences can be interpreted consistently.
+
+% -----------------------------------------------------------------------------
+% Model
+% -----------------------------------------------------------------------------
+\section{Common Model and Accounting}
+\label{sec:model}
+
+\subsection{Reference price and RFQ opportunities}
+
+The reference price follows arithmetic Brownian dynamics,
+\begin{equation}
+    dS_t = \mu\,dt + \sigma\,dW_t,
+    \label{eq:price-process}
+\end{equation}
+where $\mu$ is drift and $\sigma$ is volatility. RFQ opportunities arrive with declared intensities. Each request carries a dealer side, size, flow label, and independent execution uniform. Policies observe only the current time, inventory, reference price, and request information.
+
+\subsection{Dealer sides and wealth}
+
+Inventory $q_t$ is positive when the dealer is long. If a client sells quantity $z$ to the dealer, the dealer's bid $S_t-\delta^b$ fills and inventory increases by $z$. If a client buys from the dealer, the ask $S_t+\delta^a$ fills and inventory decreases by $z$. A hard inventory bound suppresses fills that would leave the admissible lattice.
+
+For cash $X_t$, marked wealth is $X_t+q_tS_t$. A per-filled-unit flow cost $c$ is charged once through cash. The implementation reconciles terminal PnL as
+\begin{equation}
+    \mathrm{PnL}
+    = \mathrm{spread\ revenue}
+    - \mathrm{flow\ costs}
+    + \mathrm{inventory\ price\ PnL}
+    - \mathrm{terminal\ cost}.
+    \label{eq:pnl-reconciliation}
+\end{equation}
+The running inventory-risk penalty is part of the optimization objective and is not charged again as a cash debit.
+
+\begin{table}[H]
+    \centering
+    \caption{Principal model quantities in the common synthetic experiment.}
+    \label{tab:notation}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{2.2cm}X p{3.4cm}@{}}
+        \toprule
+        \textbf{Symbol} & \textbf{Meaning} & \textbf{Unit}\\
+        \midrule
+        $X_t,q_t,S_t$ & Cash, signed inventory, and reference price & Currency; asset units; currency per unit\\
+        $T,Q,z_j$ & Horizon, inventory cap, and request size & Day; asset units; asset units\\
+        $\delta^b,\delta^a$ & Bid and ask offsets from reference & Currency per asset unit\\
+        $\lambda_j,f_j(\delta)$ & Opportunity intensity and conditional fill probability & Requests per day; dimensionless\\
+        $c_j,\widehat c_j$ & Actual and supplied flow costs & Currency per filled unit\\
+        $\gamma,\kappa,s$ & Risk aversion, target strength, and quality sensitivity & Model-dependent declared units\\
+        $w_j$ & Fixed quality weight & Dimensionless\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Logistic fill model}
+
+The common fill curve is
+\begin{equation}
+    f(\delta)=\frac{1}{1+\exp(\alpha+\beta\delta)}, \qquad \beta>0.
+    \label{eq:logistic-fill}
+\end{equation}
+Without inventory risk or costs, a quote maximizes $\delta f(\delta)$. More generally, for an effective continuation slope $p$, define
+\begin{equation}
+    H(p)=\sup_{\delta\in\mathbb{R}} f(\delta)(\delta-p).
+    \label{eq:hamiltonian}
+\end{equation}
+The implementation evaluates the analytic logistic optimum through a numerically stable Wright omega representation and checks it against direct optimization.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../results/static-quotes/pricing-curves.png}
+    \caption{Static logistic quote trade-off between margin, fill probability, and expected spread revenue.}
+    \label{fig:static-quotes}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Methods
+% -----------------------------------------------------------------------------
+\section{Inventory and Service-Target Control}
+\label{sec:methods}
+
+\subsection{Finite-inventory numerical control}
+
+Using the linear-wealth ansatz
+\begin{equation}
+    V(t,X,q,S)=X+qS+\theta(t,q),
+\end{equation}
+the effective slope for a request mark $j$ with inventory jump $\epsilon_j z_j$ is
+\begin{equation}
+    p_j = \widehat c_j + \frac{\theta(t,q)-\theta(t,q+\epsilon_jz_j)}{z_j}.
+    \label{eq:effective-slope}
+\end{equation}
+The reduced backward equation is
+\begin{equation}
+    \partial_t\theta + \mu q - \frac{\gamma\sigma^2q^2}{2}
+    + \sum_j a_j I_j(q)H_j(p_j)=0,
+    \qquad \theta(T,q)=-\nu|q|,
+    \label{eq:inventory-hjb}
+\end{equation}
+where $a_j=z_j\lambda_j$ and $I_j(q)$ indicates whether the jump is admissible. Blocked transitions are suppressed rather than reflected or clipped. The simulator enforces the same boundary rule.
+
+\subsection{Quadratic approximation}
+
+The compatible approximation writes
+\begin{equation}
+    \theta(t,q)\approx -A(t)q^2-B(t)q-C(t).
+    \label{eq:quadratic-value}
+\end{equation}
+Hamiltonians are expanded to second order, producing coefficient equations rather than a value table over every inventory state. The exact quote map is then applied to approximate continuation slopes. The approximation is fastest and most accurate away from hard-cap transitions; its proxy value must be distinguished from achieved forward or replay performance.
+
+\subsection{Raw service target}
+
+Raw instantaneous expected service is
+\begin{equation}
+    h_R(t,q)=
+    \frac{\sum_j a_j I_j(q)f_j(\delta_j(t,q))}{W_R},
+    \qquad W_R=\sum_j a_j.
+    \label{eq:raw-service}
+\end{equation}
+The original denominator includes inventory-blocked requests. The target mechanism subtracts the running objective cost
+\begin{equation}
+    \frac{\kappa W_R}{2}(h_R-h_*)^2.
+    \label{eq:raw-penalty}
+\end{equation}
+This is a two-sided preference for instantaneous expected service, not a hard minimum fill commitment and not a terminal realized-ratio penalty.
+
+\subsection{Quality-adjusted target}
+
+For supplied cost estimates $\widehat c_j$, quality weights are
+\begin{equation}
+    w_j=\exp(-s\widehat c_j).
+    \label{eq:quality-weights}
+\end{equation}
+Quality-adjusted service is
+\begin{equation}
+    h_Q(t,q)=
+    \frac{\sum_j a_jw_j I_j(q)f_j(\delta_j(t,q))}{W_Q},
+    \qquad W_Q=\sum_j a_jw_j.
+    \label{eq:quality-service}
+\end{equation}
+The weights change the service criterion but do not discount the actual cash cost of a fill. For positive strength, the scalar dual $\xi$ solves
+\begin{equation}
+    \frac{\xi}{\kappa}+h_Q(\xi)-h_*=0,
+    \qquad
+    \delta_j^*=\widetilde\delta_j(p_j-w_j\xi).
+    \label{eq:quality-dual}
+\end{equation}
+The derivative of the dual equation is positive in the implemented regime, so a bracketed safeguarded Newton method can be used. Equal weights recover raw targeting, and zero target strength recovers the corresponding risk-and-cost control.
+
+\subsection{Distinct service quantities}
+
+The preferred target $h_*$, forward expected time-average service, and a realized path ratio are different quantities. In particular,
+\begin{equation}
+    \overline h_Q = \frac{1}{T}\mathbb{E}\int_0^T h_Q(t,q_t)\,dt
+\end{equation}
+need not equal the mean of realized filled-to-requested ratios. Paths with zero requested denominator remain undefined rather than being replaced with zero.
+
+% -----------------------------------------------------------------------------
+% Verification
+% -----------------------------------------------------------------------------
+\section{Simulation and Independent Verification}
+\label{sec:verification}
+
+\subsection{Shared-tape replay}
+
+The event engine samples opportunities independently of the policy. A tape fixes request times, sides, sizes, flow labels, price innovations, and execution uniforms. Every compared policy replays the same tape, so paired path differences isolate policy behavior. Policies cannot observe future innovations or execution uniforms.
+
+Hand-worked tests cover accepted and rejected fills, bid and ask inventory signs, execution costs, hard limits, terminal marking, and spread/price PnL reconciliation. Re-running a command with the same configuration and seed reproduces deterministic research artifacts, excluding timings.
+
+\subsection{Forward law and Monte Carlo}
+
+For supported price-independent policies, an independent forward inventory law propagates state probabilities and additive rewards. Agreement between the forward law and Monte Carlo provides a separate check from replaying the same simulator.
+
+In the saved 512-path baseline study, inventory-aware control reduces expected inventory exposure while slightly reducing expected net PnL relative to static quoting. The risk-adjusted objective improves because the exposure reduction exceeds the PnL loss.
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline forward comparison.}
+    \label{tab:baseline-forward}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Quantity} & \textbf{Static quote} & \textbf{Inventory control}\\
+        \midrule
+        Net PnL & 34.144120 & 33.184784\\
+        Integrated squared inventory & 200.674431 & 87.125385\\
+        PnL minus inventory risk & 24.110398 & 28.828514\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The paired control-minus-static risk-adjusted difference has mean 4.423026 with marginal 95\% interval $[2.935655,5.910397]$. The corresponding net-PnL interval $[-2.738871,0.065135]$ includes zero. A higher penalized objective therefore does not imply higher cash profit.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../results/baseline-validation/validation.png}
+    \caption{Baseline forward-law and Monte Carlo validation with saved uncertainty diagnostics.}
+    \label{fig:baseline-validation}
+\end{figure}
+
+\subsection{Approximation accuracy}
+
+The quadratic approximation is evaluated using quote error, achieved forward objective, paired replay, runtime, and storage rather than coefficient fit alone.
+
+\begin{table}[H]
+    \centering
+    \caption{Selected one-bond approximation results.}
+    \label{tab:approximation-results}
+    \small
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        \textbf{Regime} & \textbf{Weighted RMSE} & \textbf{Max. error} & \textbf{Reference obj.} & \textbf{Quadratic obj.}\\
+        \midrule
+        Baseline & 0.051709 & 0.702347 & 28.931603 & 28.886481\\
+        Tight capacity & 0.503462 & 0.920352 & 23.852331 & 22.724352\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../results/approximation-comparison/accuracy.png}
+    \caption{Quote and value accuracy of the single-bond quadratic approximation.}
+    \label{fig:approximation-accuracy}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Source reconstructions
+% -----------------------------------------------------------------------------
+\section{Source Reconstructions and Benchmarks}
+\label{sec:source-results}
+
+\begin{table}[H]
+    \centering
+    \caption{Recorded source-comparison evidence and unresolved inputs.}
+    \label{tab:source-evidence}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}p{2cm}p{5cm}X@{}}
+        \toprule
+        \textbf{Benchmark} & \textbf{Recorded evidence} & \textbf{Principal limitation}\\
+        \midrule
+        G2017 & 16 selected Figure 8--9 markers agree within graphical tolerance & Exact numerical terminal-cost convention remains unconfirmed\\
+        BEGV & 24 selected observations from Figures 8--11 agree with their corresponding curves & Full ordinate set and Monte Carlo PnL histograms remain outside scope\\
+        BC2026 & 28 selected observations from Figures 1--3 and 5 agree under declared assumptions & Volatility, normalization, grid, and stationary interpretation are not fully specified\\
+        N2026 & Weighted mechanism and reduction identities are implemented & Complete 20-bond generator and exact larger-table reproduction were not recovered\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Graphical agreement does not identify missing source inputs uniquely. Each result pack records the source version, parameter choices, extraction markers, tolerances, and sensitivity checks needed to interpret the match.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{../results/begv-two-bond/comparison.png}
+    \caption{Selected two-bond numerical and approximation comparisons against BEGV graphical markers.}
+    \label{fig:begv-comparison}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{../results/bc-reconstruction/reconstruction.png}
+    \caption{Conditional BC2026 reconstruction under explicit missing-input assumptions.}
+    \label{fig:bc-reconstruction}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Matched-service results
+% -----------------------------------------------------------------------------
+\section{Matched-Service Comparison}
+\label{sec:matched-results}
+
+\subsection{Why matching is necessary}
+
+Equal preferred targets and strengths do not imply equal attained service because the raw and quality policy families optimize different service definitions. To isolate allocation effects, the comparison fixes one reference quality metric and calibrates each family separately:
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item hold the request process, fill curves, costs, inventory limits, volatility, and risk settings fixed within each pair;
+    \item form reference weights from the actual synthetic costs before target search;
+    \item sweep preferred targets and compute attained reference service with the forward law;
+    \item restrict comparisons to the sampled overlapping service range;
+    \item select the first adjacent crossing and use bracketed bisection without extrapolation;
+    \item compare net PnL and PnL minus inventory risk with zero evaluation service penalty.
+\end{enumerate}
+
+Matching expected service does not match inventory exposure, statewise service dispersion, or raw service. It also does not prove a globally optimal constrained frontier.
+
+\subsection{Main matched point}
+
+The baseline experiment uses a one-day horizon, inventory cap 20, request sizes 1, 5, and 20, equal flow probabilities, volatility 1, risk aversion 0.03, actual low/high costs 0 and 0.8, and quality sensitivity 3.
+
+\begin{table}[H]
+    \centering
+    \caption{Forward outcomes at approximately 15\% attained quality service and strength 20.}
+    \label{tab:main-matched-result}
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Quantity} & \textbf{Raw target} & \textbf{Quality target}\\
+        \midrule
+        Preferred construction target & 0.158516 & 0.196133\\
+        Attained quality service & 14.997937\% & 15.000087\%\\
+        Net PnL & 0.829350 & 1.262481\\
+        PnL minus inventory risk & 0.447051 & 0.934427\\
+        Actual flow costs & 1.373881 & 0.548723\\
+        Integrated squared inventory & 25.486581 & 21.870242\\
+        Raw expected service & 11.302373\% & 9.427792\%\\
+        Low-cost flow service & 15.735341\% & 16.111969\%\\
+        High-cost flow service & 6.869405\% & 2.743614\%\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Quality targeting slightly increases low-cost flow service and substantially reduces expensive-flow fills. Gross spread revenue falls, but actual flow costs fall by more. The final paired quality-minus-raw economic mean is 0.491079 with marginal 95\% interval $[0.056637,0.925521]$. The paired net-PnL interval $[-0.017121,0.830179]$ includes zero, so the stronger conclusion concerns the risk-adjusted objective rather than cash PnL alone.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{../results/service-frontiers/matched-outcomes.png}
+    \caption{Matched baseline economics and flow-level service allocation.}
+    \label{fig:matched-outcomes}
+\end{figure}
+
+\subsection{Compact robustness matrix}
+
+\begin{table}[H]
+    \centering
+    \caption{Quality-minus-raw PnL minus inventory risk at strength 20 and approximately 15\% attained reference service.}
+    \label{tab:robustness-matrix}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Case} & \textbf{Forward difference} & \textbf{Paired mean} & \textbf{Marginal 95\% interval}\\
+        \midrule
+        Baseline & 0.487376 & 0.491079 & $[0.056637,0.925521]$\\
+        Equal costs & 0.000000 & 0.000000 & $[0.000000,0.000000]$\\
+        Smaller cost gap & 0.213973 & 0.010287 & $[-0.540440,0.561015]$\\
+        Higher volatility & 0.532122 & 0.608686 & $[0.074539,1.142833]$\\
+        Smaller requests & 0.372069 & 0.162583 & $[-0.047465,0.372632]$\\
+        Underestimated cost & 1.175621 & 0.750268 & $[0.376042,1.124494]$\\
+        Overestimated cost & 0.043487 & -0.023589 & $[-0.355283,0.308105]$\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Equal costs provide the neutral reduction control. Several marginal intervals include zero, and overestimation largely removes the expected benefit. The quality policy's lower raw and high-cost-flow service are material trade-offs rather than missing outcomes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{../results/service-frontiers/robustness.png}
+    \caption{Forward and paired robustness outcomes, including neutral and adverse cases.}
+    \label{fig:robustness}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Estimation robustness
+% -----------------------------------------------------------------------------
+\section{Additional Estimation-Robustness Frontier}
+\label{sec:estimation}
+
+The compact matrix contains only one underestimation and one overestimation case. The additional analysis fixes the actual high-flow cost at 0.8 and sweeps the supplied high-flow cost over the grid
+\begin{equation}
+    \widehat c_H \in \{0,0.4,0.8,1.2,1.6,2.0\}.
+\end{equation}
+Both policy families receive the same supplied-cost market and are matched at 15\% attained reference-quality service with strength 20.
+
+\begin{table}[H]
+    \centering
+    \caption{Deterministic forward estimation-robustness sweep.}
+    \label{tab:estimation-frontier}
+    \footnotesize
+    \begin{tabular}{@{}rrrrr@{}}
+        \toprule
+        \textbf{Supplied} & \textbf{Error} & $\boldsymbol{\Delta}$ \textbf{PnL} & $\boldsymbol{\Delta}$ \textbf{economic} & \textbf{Pair mismatch}\\
+        \midrule
+        0.0 & -0.8 & 0.000000 & 0.000000 & 0.000000\\
+        0.4 & -0.4 & 1.123488 & 1.175621 & 0.000094\\
+        0.8 & 0.0 & 0.433131 & 0.487376 & 0.000021\\
+        1.2 & 0.4 & -0.000691 & 0.043487 & 0.000084\\
+        1.6 & 0.8 & -0.189812 & -0.156910 & 0.000059\\
+        2.0 & 1.2 & -0.243457 & -0.220095 & 0.000042\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The quality-minus-raw economic difference is positive at supplied cost 1.2 and negative at 1.6, giving the sampled benefit-loss bracket $[1.2,1.6]$. Linear interpolation gives a descriptive crossing at 1.286801, equivalent to overestimating the true high-flow cost by 0.486801. This marker is not an exact solved threshold and has no attached confidence interval.
+
+The exact zero at supplied cost 0 has a different interpretation. With equal supplied costs, the quality weights are equal and the raw and quality policy families coincide. It is a structural unit-weight reduction rather than the practical overestimation threshold. Across the sweep, quality targeting continues to reduce high-cost-flow service, but sufficiently severe overestimation suppresses economically useful flow and reverses the advantage.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../results/estimation-robustness/estimation-robustness.png}
+    \caption{Estimation robustness of forward economics and high-cost-flow service allocation.}
+    \label{fig:estimation-robustness}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Accuracy and reproducibility
+% -----------------------------------------------------------------------------
+\section{Numerical Accuracy, Reproducibility, and Demonstration}
+\label{sec:reproducibility}
+
+The matched-service experiment completed eight case-strength combinations, twelve matched pairs, 262 target evaluations, and 7,404 path-policy rows. Pilot seeds and final validation seeds are disjoint. Each pair uses a 32-path variance pilot, then fixes a validation budget before observing the final outcomes.
+
+\begin{table}[H]
+    \centering
+    \caption{Selected numerical and statistical diagnostics.}
+    \label{tab:accuracy-diagnostics}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{4.2cm}p{3.5cm}X@{}}
+        \toprule
+        \textbf{Check} & \textbf{Recorded result} & \textbf{Interpretation}\\
+        \midrule
+        Per-policy matching tolerance & $10^{-4}$ service fraction & Target-search accuracy\\
+        Maximum pair mismatch & 0.000157191 & Below twice the per-policy tolerance\\
+        Forward-step halving & About $2.20\times10^{-8}$ maximum service change & Same policy evaluated more tightly\\
+        Doubling HJB steps & About $1.33\times10^{-5}$ maximum service change & Finer policy at fixed target\\
+        Fine dual residual & About $1.00\times10^{-11}$ & Scalar control solve diagnostic\\
+        Probability-mass error & About $8.89\times10^{-16}$ & Forward-law conservation diagnostic\\
+        Saved-data reconciliation & $4.44\times10^{-12}$ maximum difference & Independent accounting and interval check\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Observed interval half-widths can exceed the pilot projection target because the final budgets are not increased after outcomes are seen. The intervals are marginal rather than simultaneous because cases and metrics reuse seed streams.
+
+The repository contains locked dependencies, source-pinned papers, configurations, deterministic result packs, tests, and command-line entry points. The evidence baseline for this report is commit \codecommit. The complete test suite contained 362 passing tests at the time of the final estimation-frontier integration.
+
+The Streamlit application has four views: an overview, static quote laboratory, deterministic RFQ replay, and a catalogue of thirteen saved studies. Batch experiments remain outside the app. The application uses shared model code for small calculations and preserved result packs for full research evidence.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{../docs/images/research-demo-evidence.png}
+    \caption{Research-evidence view of the Streamlit demonstration.}
+    \label{fig:streamlit-evidence}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Limitations and future work
+% -----------------------------------------------------------------------------
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\subsection{Limitations}
+
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+    \item The costs and logistic fill curves are synthetic assumptions, not estimates from RFQ and post-trade markout data.
+    \item The one-bond, two-flow setting does not establish performance for large universes, partial fills, correlated client behaviour, market impact, or live execution.
+    \item G2017's exact numerical terminal-cost convention and several BC2026 numerical inputs remain unconfirmed.
+    \item The complete N2026 20-bond generator, covariance record, and source-table reproduction were not recovered.
+    \item Matching expected service does not match inventory exposure, statewise service dispersion, or raw service.
+    \item PnL minus inventory risk is a model objective, not a Sharpe ratio or an empirical profitability measure.
+    \item The estimation frontier treats supplied costs as fixed and known during construction. It does not model how estimates are learned or how uncertainty evolves.
+    \item Graphical reconstruction carries extraction uncertainty and cannot recover unreported source choices uniquely.
+\end{itemize}
+
+\subsection{Proposed MTP-2 direction}
+
+The proposed continuation asks whether useful service allocation survives when flow costs must be estimated and target calibration cannot access true generating costs. The smallest experiment retains the one-bond, two-flow model, uses independent pre-period cost observations, separates construction and metric datasets, and compares plug-in and upper-confidence-cost baselines.
+
+A static confidence-box objective has an important limitation: for a fixed policy, expected filled volumes are non-negative and independent of charged costs, so the worst case lies at the upper cost corner. A simple upper-confidence-cost policy is therefore an essential baseline. The proposal does not claim a new robust HJB, and implementation should proceed only after supervisor review of the research question and related literature.
+
+\subsection{Presentation and empirical continuation}
+
+The remaining thesis work is final supervisor review, report formatting, presentation slides, presentation-laptop checks, and a timed spoken rehearsal. Empirical validation would require suitable RFQ, execution, and residual-markout data with careful treatment of selection effects and public credit factors.
+
+% -----------------------------------------------------------------------------
+% Conclusion
+% -----------------------------------------------------------------------------
+\section{Conclusion}
+
+This thesis developed a coherent and reproducible implementation chain for inventory-aware RFQ market making with raw and quality-adjusted service targets. The work connects static logistic quoting, finite-inventory control, quadratic approximation, raw hit-ratio targeting, and weighted service control. Independent checks include analytic identities, direct optimization, hand-worked accounting, forward-law validation, Monte Carlo uncertainty, numerical refinement, graphical marker comparisons, and deterministic artifact reproduction.
+
+The main synthetic comparison supports a conditional conclusion. At matched expected quality service, quality targeting can improve expected economics by reallocating fills away from expensive flow. In the baseline regime, the forward risk-adjusted advantage is approximately 0.4874 currency and the paired marginal interval excludes zero. The result is not uniform: equal costs recover identical policies, several robustness intervals include zero, and sufficiently large cost overestimation reverses the forward advantage. The additional estimation frontier places that reversal within the sampled supplied-cost bracket $[1.2,1.6]$.
+
+These findings demonstrate the importance of separating service quantity from service allocation and of evaluating target policies under common information and accounting. They do not establish empirical profitability or a universal advantage. The preserved limitations, neutral cases, and adverse cases are therefore part of the research result rather than exceptions to it.
+
+% -----------------------------------------------------------------------------
+% Reproduction appendix
+% -----------------------------------------------------------------------------
+\appendix
+\section{Reproduction Commands}
+
+From the repository root, install the locked environment and run:
+
+\begin{verbatim}
+uv sync --locked
+uv run --locked pytest -q
+uv run --locked ruff check src tests app.py
+uv run --locked ruff format --check src tests app.py
+uv run --locked python -m mtp.cli.validate_baseline
+uv run --locked python -m mtp.cli.compare_approximation
+uv run --locked python -m mtp.cli.compare_frontiers
+uv run --locked python -m mtp.cli.compare_estimation_robustness
+uv run --locked streamlit run app.py --server.address 127.0.0.1 \
+  --server.port 8501 --browser.gatherUsageStats false
+\end{verbatim}
+
+Research timings are stored separately from deterministic outputs. Historical result packs retain the source fingerprint recorded when they were generated.
+
+\section{Research Artifact Map}
+
+\begin{longtable}{@{}p{4.5cm}p{10cm}@{}}
+    \caption{Principal repository artifacts used in this report.}\label{tab:artifact-map}\\
+    \toprule
+    \textbf{Artifact} & \textbf{Purpose}\\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Artifact} & \textbf{Purpose}\\
+    \midrule
+    \endhead
+    \path{docs/model-contract.md} & Signs, units, accounting, and notation\\
+    \path{docs/inventory-control.md} & Numerical HJB derivation and boundary rule\\
+    \path{docs/hit-ratio-targeting.md} & Raw target and scalar dual derivation\\
+    \path{docs/quality-targeting.md} & Quality weights and reduction identities\\
+    \path{docs/service-frontiers.md} & Matched-service comparison contract\\
+    \path{docs/estimation-robustness.md} & Additional estimation-sensitivity experiment\\
+    \path{results/service-frontiers/} & Main matched-service evidence and replay intervals\\
+    \path{results/estimation-robustness/} & Break-even sweep and flow-allocation figure\\
+    \path{app.py} & Professor-facing Streamlit demonstration\\
+    \bottomrule
+\end{longtable}
+
+% -----------------------------------------------------------------------------
+% References
+% -----------------------------------------------------------------------------
+\newpage
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{apalike}
+\bibliography{../papers/references}
+
+\end{document}

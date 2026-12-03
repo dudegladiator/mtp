@@ -1,0 +1,237 @@
+\documentclass[a4paper,11pt]{article} 
+\usepackage[utf8]{inputenc} 
+\usepackage{graphicx} 
+\usepackage{lmodern} 
+\usepackage{tcolorbox} 
+\usepackage{setspace} 
+\usepackage{booktabs} 
+\usepackage{amsmath, amssymb} 
+\usepackage{float} 
+\usepackage{textcomp} 
+\usepackage[margin=1in]{geometry} % For setting margins 
+\usepackage{tabularx}             % For the tabularx environment 
+\usepackage{array}                % For advanced column specifications 
+\usepackage{hyperref}             % For links 
+\usepackage{natbib} 
+\usepackage{times} 
+\usepackage{enumitem} 
+\usepackage{caption} 
+\usepackage{subcaption}  
+
+\onehalfspacing  
+
+\begin{document}  
+
+% -------------------------- 
+% Title Page 
+% -------------------------- 
+\begin{titlepage}     
+    \begin{center}         
+        % Logo (Ensure you have the IIT_Kharagpur_Logo.png in your folder)
+        \includegraphics[width=0.22\textwidth]{IIT_Kharagpur_Logo.png}\\[1cm]
+
+        % Institute and department
+        {\large \textbf{Indian Institute of Technology Kharagpur}}\\[0.2cm]
+        {\large Department of Industrial and Systems Engineering}\\[1.5cm]
+
+        % Thesis title box
+        \begin{tcolorbox}[colback=white, colframe=black, boxrule=1pt, width=0.9\textwidth, arc=2mm, before upper=\centering]
+            {\Large \textbf{An Adaptive Exploration-Exploitation Switching Metaheuristic for Multi-Objective Task Scheduling in Cloud Data Centers}}
+        \end{tcolorbox}
+
+        \vspace{1.5cm}
+
+        % Project type
+        {\large \textbf{Bachelor Thesis Project}}\\[0.4cm]
+        {\large Submitted in partial fulfilment of the requirements for the award of the degree of}\\[0.2cm]
+        {\large \textbf{Bachelor of Technology}}\\[1.5cm]
+
+        % Student details
+        \textbf{Submitted by}\\[0.2cm]
+        {\large Harsh Gupta}\\
+        {\large Roll No: 22IM3FP29}\\[1.5cm]
+
+        % Supervisor
+        \textbf{Supervisor:}\\[0.2cm]
+        {\large Prof. Goutam Sen}\\
+        {Assistant Professor}\\
+        { Department of Industrial and Systems Engineering}\\
+        Indian Institute of Technology, Kharagpur     
+    \end{center} 
+\end{titlepage}  
+
+\clearpage  
+
+% -------------------------- 
+% Bonafide Certificate 
+% -------------------------- 
+\begin{center}
+    \vspace{1cm}
+    {\Large \textbf{Indian Institute Of Technology, Kharagpur}} \\
+    \vspace{0.5cm}
+    {\large \textbf{Department of Industrial and Systems Engineering}} \\
+    \vspace{1.5cm}
+    {\huge \textbf{Bonafide Certificate}} \\
+    \vspace{1.5cm}
+\end{center}
+
+\noindent This is to certify that the report titled:
+
+\begin{center}
+    \textbf{``An Adaptive Exploration-Exploitation Switching Metaheuristic for Multi-Objective Task Scheduling in Cloud Data Centers''}
+\end{center}
+
+\noindent has been prepared by \textbf{Harsh Gupta} (Roll No. \textbf{22IM3FP29}) and submitted to the Indian Institute of Technology Kharagpur in partial fulfilment of the requirements for the degree of \textbf{Bachelor of Technology in Industrial and Systems Engineering}. The work presented herein is an authentic record of research carried out under my supervision during the academic year 2025--2026.
+
+\vspace{3cm}
+
+\begin{flushright}
+    \parbox{6cm}{
+        \centering
+        \rule{6cm}{0.4pt} \\
+        \textbf{Prof. Goutam Sen} \\
+        {Assistant Professor}\\
+        {Department of Industrial and Systems Engineering}\\
+        Indian Institute of Technology, Kharagpur
+    }
+\end{flushright}  
+
+\vspace{2cm}  
+
+\noindent \textbf{Place:} IIT Kharagpur \\ 
+\textbf{Date:} \today 
+
+% --------------------------
+% Table of Contents
+% --------------------------
+\newpage
+\tableofcontents
+\newpage
+
+%---------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+%---------------------------------------------------
+\begin{abstract}
+% Add your abstract text here.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+% Add your background and motivation here.
+
+\subsection{Problem Statement}
+% Add your problem statement here.
+
+% Example Figure Template
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{your-image-file.png}
+%     \caption{Your caption here.}
+%     \label{fig:example}
+% \end{figure}
+
+\subsection{Research Gap and Proposed Work}
+% Add your research gap and proposed work here.
+
+\subsection{Objectives of the Study}
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item % Objective 1
+    \item % Objective 2
+    \item % Objective 3
+\end{itemize}
+
+\noindent \textbf{Organization.} % Brief outline of the report structure.
+
+%---------------------------------------------------
+% CHAPTER 2: LITERATURE REVIEW
+%---------------------------------------------------
+\section{Literature Review}
+
+\subsection{Heuristic Approaches}
+% Add literature review on heuristics here.
+
+\subsection{Metaheuristic Approaches}
+% Add literature review on metaheuristics here.
+
+\subsection{Hybrid Approaches}
+% Add literature review on hybrid algorithms here.
+
+\subsection{Summary of Reviewed Literature}
+% Add summary text here.
+
+% Example Table Template
+% \begin{table}[H]
+% \centering
+% \caption{Summary comparison of reviewed literature.}
+% \label{tab:lit_summary}
+% \footnotesize
+% \renewcommand{\arraystretch}{1.2}
+% \begin{tabular}{@{} p{3.2cm} c c c c @{}}
+% \toprule
+% \textbf{Paper} & \textbf{Year} & \textbf{Algorithm} & \textbf{Dataset} & \textbf{Key Result} \\
+% \midrule
+% Author et al. & Year & Algo & Data & Result \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+\subsection{Research Gaps}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Gap 1:} % Description
+    \item \textbf{Gap 2:} % Description
+\end{enumerate}
+
+%---------------------------------------------------
+% CHAPTER 3: METHODOLOGY
+%---------------------------------------------------
+\section{Methodology}
+
+\subsection{Dataset and Experimental Setup}
+% Add details about your dataset and setup here.
+
+\subsection{Implemented Baseline Algorithms}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Algorithm 1:} % Description
+    \item \textbf{Algorithm 2:} % Description
+\end{itemize}
+
+\subsection{Proposed Algorithm: HGW-PSO}
+% Add details about your proposed algorithm here.
+
+% Example Equation Template
+% \begin{equation}
+%     E_{\text{total}} = \sum_{j=1}^{M} E_j
+% \end{equation}
+
+%---------------------------------------------------
+% CHAPTER 4: RESULTS AND ANALYSIS
+%---------------------------------------------------
+\section{Results and Analysis}
+% Add your results and analysis here.
+
+%---------------------------------------------------
+% CHAPTER 5: CONCLUSION AND FUTURE WORK
+%---------------------------------------------------
+\section{Conclusion and Future Work}
+
+% Add your conclusion here.
+
+\textbf{Remaining work} for the final evaluation includes:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item % Future work 1
+    \item % Future work 2
+\end{itemize}
+
+%--------------------------------------------------- 
+% REFERENCES
+%--------------------------------------------------- 
+\newpage
+% Adds the references to the Table of Contents
+\addcontentsline{toc}{section}{References}
+
+\bibliographystyle{apalike}  
+% Tells LaTeX which .bib file to use for the references 
+\bibliography{reference} % Ensure you have a reference.bib file in the same directory
+
+\end{document}
